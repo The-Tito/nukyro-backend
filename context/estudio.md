@@ -91,3 +91,13 @@ El informe cerrado guarda un solo resultado. Analítica carece de permiso para p
 
 **¿Cuándo se muestran los caminos del escenario?**
 Solo si todos los grupos del desglose alcanzan diez participantes y hay al menos dos grupos. Una cifra total combinada con categorías visibles podría permitir deducir una categoría suprimida (RN-20).
+## T-02 · Términos y Condiciones
+
+**¿En qué momento se registran el Aviso y los Términos?**
+Antes de la primera sesión en ambos modos. RF-073 pide la confirmación de edad, la lectura del Aviso y la aceptación de los Términos, con versiones, fecha y hora.
+
+**¿Qué efecto tiene borrar la cookie de reanudación?**
+Se pierde el acceso al avance sin cuenta. Su desvinculación ocurre al cumplirse 30 días sin actividad (RET-06). Si la persona vincula su avance a una cuenta, puede continuar con esa cuenta.
+
+**¿Qué permite la publicación del código?**
+Los Términos permiten consultar el código en el repositorio oficial. Los permisos aplicables y la legislación rigen su reutilización (DOC-TYC11 §4).

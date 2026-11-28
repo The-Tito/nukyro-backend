@@ -145,3 +145,14 @@ Solo peticiones que deciden algo, inician una tarea o corrigen el rumbo.
 **Prompt:** «continua».
 **Resultado:** Puerta B delegada con EV-06. Reporte técnico v2.1 compilado, diagramas revisados y modelo sincronizado con PostgreSQL. El documento permanece local.
 **Revisión humana:** pendiente.
+## 2026-11-28: borrador de Términos v1.1 (T-02, D-37)
+**Modelo:** GPT-6 en Codex (identificador exacto de la sesión no registrado)
+**Prompt:** «Sí, preparar los Términos v1.1» y «Sí, mantenerlos diferidos».
+**Resultado:** DOC-TYC11, cotejado con la v1.0 y el Aviso 2.2, con aceptación previa en ambos modos, reanudación sin cuenta, consulta del repositorio y control de cambios. D-37 registrada en el KG y en su vista.
+**Revisión humana:** el usuario aprobó el alcance del borrador y los diferimientos. Pendiente que apruebe el texto.
+
+## 2026-11-28: aprobación y cierre de T-02 (D-38)
+**Modelo:** GPT-6 en Codex (identificador exacto de la sesión no registrado)
+**Prompt:** «apruebo continua».
+**Resultado:** v1.1 aprobada en un PDF local, con el cuerpo cotejado y las nueve páginas revisadas. T-02, CONF-14 y CONF-20 cerrados en el KG y sus vistas.
+**Revisión humana:** el usuario aprobó el texto y el commit local.

@@ -307,3 +307,14 @@ Lo más reciente va al final. Formato de cada entrada:
 - **Revisión:** evidencia local desde una base vacía, auditoría de criterios en `context/etapas/etapa-6.md`, renderizado visual del PDF, huellas de las dos versiones y escaneos de secretos y datos personales. La revisión humana de los cambios técnicos está pendiente.
 - **Decisiones:** D-31, D-32, D-39.
 - **Evidencia:** EV-06, `./scripts/verify` en `5aa1901`: 312 SQL, 265 unitarias, 465 de integración y 90 de caja negra. 79 de 87 RF en alcance local.
+## 2026-11-28: T-02, borrador de Términos v1.1
+- **Resultado:** DOC-TYC11 agrega aceptación antes de la primera sesión con o sin cuenta, cita el Aviso 2.2, describe la cookie de reanudación y permite consultar el código publicado. El borrador incluye control de cambios.
+- **Revisión:** cotejo con DOC-TYC y las secciones pertinentes del Aviso, validación de texto, renderizado de nueve páginas y comprobación de la huella del PDF v1.0. Falta que el usuario apruebe el texto. DOC-TYC sigue vigente.
+- **Decisiones:** D-37. CONF-14 y CONF-20 tienen una propuesta de redacción. CONF-18 queda para antes del piloto y CONF-19 para la interfaz.
+- **Evidencia:** DOC-TYC11 y su huella en el KG. PDF local en `docs/`.
+
+## 2026-11-28: T-02, aprobación del texto y cierre
+- **Resultado:** DOC-TYC11 sustituye a DOC-TYC. Se guardó la v1.1 aprobada en un archivo local nuevo y se registró su huella. El borrador y la v1.0 se conservaron.
+- **Revisión:** cinco criterios de T-02 respaldados. El texto cotejado coincide con el borrador aprobado tras descontar los rótulos de estado. Se inspeccionaron las nueve páginas. El usuario aprobó el texto y el cierre en un commit local.
+- **Decisiones:** D-38, CONF-14 y CONF-20 resueltos. CONF-18 y CONF-19 siguen diferidos según D-37.
+- **Evidencia:** DOC-TYC11, sus secciones 1, 4, 7.4 y el control de cambios. `python3 context/validar_kg.py`.

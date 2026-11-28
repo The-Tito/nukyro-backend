@@ -93,7 +93,8 @@ Del 2 al 9: reproducidos y corregidos en la base (`bd/pruebas/evidencia-rojo.md`
 
 ### T-02 · Términos y Condiciones v1.1
 - Etapa: E1
-- Estado: pendiente
+- Estado: cerrada
+- Evidencia: DOC-TYC11 aprobado por el usuario (D-38), con CONF-14 y CONF-20 resueltos.
 - Entregable: versión nueva en docs/, sin sobrescribir la 1.0
 - Criterios de cierre:
   - cita el Aviso 2.2
