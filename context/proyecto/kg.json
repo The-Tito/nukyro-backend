@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.43.0",
+    "version": "1.45.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -15,7 +15,8 @@
       "REPORTE-BD",
       "DOC-AVP22",
       "REPORTE-BD-V2",
-      "REPORTE-BD-V21"
+      "REPORTE-BD-V21",
+      "DOC-TYC11"
     ],
     "convenciones": {
       "nodos": "Cada nodo tiene id único, tipo, nombre, propiedades y 'fuente' (lista de {doc, seccion}) que indica de dónde proviene.",
@@ -321,6 +322,16 @@
         "version": "1.43.0",
         "fecha": "2026-11-28",
         "cambio": "E6 cerrada por delegación con EV-06, 79 de 87 RF en el alcance local. Reporte técnico v2.1 y diagramas conforme a D-31."
+      },
+      {
+        "version": "1.44.0",
+        "fecha": "2026-11-28",
+        "cambio": "Fusiona T-02 sobre develop v1.43.0: D-37 y DOC-TYC11: borrador de Términos v1.1 para T-02; CONF-14 y CONF-20 pendientes de aprobar el texto. CONF-18 y CONF-19 diferidos. D-38: usuario aprueba DOC-TYC11. Sustituye DOC-TYC; T-02 cerrada y CONF-14 y CONF-20 resueltos."
+      },
+      {
+        "version": "1.45.0",
+        "fecha": "2026-11-28",
+        "cambio": "D-40: excepción del commit 0c85f8c (merge del PR #24 con el botón de GitHub); A-04 la incluye."
       }
     ]
   },
@@ -471,13 +482,13 @@
     ]
   },
   "estadisticas": {
-    "nodos": 506,
-    "aristas": 857,
+    "nodos": 510,
+    "aristas": 870,
     "conflictos": 21,
     "conflictos_por_estado": {
-      "resuelto": 17,
+      "resuelto": 19,
       "propuesta": 0,
-      "pendiente": 4
+      "pendiente": 2
     },
     "por_tipo": {
       "ADR": 9,
@@ -492,11 +503,11 @@
       "ConjuntoPrincipios": 1,
       "Contacto": 1,
       "Cookie": 2,
-      "Decision": 59,
+      "Decision": 62,
       "Degradado": 2,
       "Descargo": 4,
       "DisenoEvaluacion": 1,
-      "Documento": 10,
+      "Documento": 11,
       "EntidadDominio": 18,
       "Escenario": 1,
       "Etapa": 9,
@@ -590,10 +601,11 @@
       "marco": "Legislación mexicana",
       "sha256": "21e28c8a053d3c327d15f210b1a08037fd8d8ca9297df1adf96859f6e9601c74",
       "fuente": [],
-      "estado": "vigente",
+      "estado": "reemplazado",
       "copias_identicas": [
         "docs/*_TerminosyCondiciones copy.pdf"
-      ]
+      ],
+      "reemplazado_por": "DOC-TYC11"
     },
     {
       "id": "PROY",
@@ -4195,7 +4207,15 @@
         {
           "doc": "DOC-TYC",
           "seccion": "4.1"
+        },
+        {
+          "doc": "DOC-TYC11",
+          "seccion": "4.1"
         }
+      ],
+      "modalidades": [
+        "con cuenta",
+        "sin cuenta"
       ]
     },
     {
@@ -4206,8 +4226,13 @@
         {
           "doc": "DOC-TYC",
           "seccion": "4.2"
+        },
+        {
+          "doc": "DOC-TYC11",
+          "seccion": "4.1 y 4.2"
         }
-      ]
+      ],
+      "texto": "Se restringe la ingeniería inversa, descompilación, desensamblaje u obtención de código fuente no publicado, salvo lo que la ley permita expresamente. Se permite consultar el código publicado en el repositorio oficial."
     },
     {
       "id": "PROH-02",
@@ -6939,8 +6964,8 @@
       "tipo": "Tarea",
       "nombre": "Términos y Condiciones v1.1",
       "texto": "versión nueva en docs/, sin sobrescribir la 1.0",
-      "estado": "pendiente",
-      "fecha": "2026-11-22",
+      "estado": "cerrada",
+      "fecha": "2026-11-28",
       "ruta": "context/plan.md",
       "buscar": "### T-02 ·",
       "fuente": [
@@ -6948,7 +6973,8 @@
           "doc": "D-12",
           "seccion": "propuesta del asistente, aprobada por el usuario"
         }
-      ]
+      ],
+      "nota": "DOC-TYC11 aprobado y registrado; CONF-14 y CONF-20 resueltos (D-38)."
     },
     {
       "id": "T-03",
@@ -8153,7 +8179,7 @@
       "id": "D-26",
       "tipo": "Decision",
       "nombre": "Excepción del commit de fusión del PR #10",
-      "texto": "El commit e8dbae5, fusionado por el usuario con el botón de GitHub, expone datos de su perfil. El usuario decidió dejarlo: no se reescribe develop. Es la única excepción a D-09 y D-10; el escáner previo al push excluye solo ese commit (^e8dbae5) y lo anterior, ya revisado. El asistente sigue creando y fusionando los PR (D-11), sin botón.",
+      "texto": "El commit e8dbae5, fusionado por el usuario con el botón de GitHub, expone datos de su perfil. El usuario decidió dejarlo: no se reescribe develop. Es la primera excepción (la segunda es D-40) a D-09 y D-10; el escáner previo al push excluye solo ese commit (^e8dbae5) y lo anterior, ya revisado. El asistente sigue creando y fusionando los PR (D-11), sin botón.",
       "quien": "usuario",
       "estado": "tomada",
       "fecha": "2026-11-22",
@@ -8292,7 +8318,7 @@
       "id": "A-04",
       "tipo": "Decision",
       "nombre": "Release a main con el commit expuesto",
-      "texto": "El release aprobado (D-27) llevaría e8dbae5, con datos personales (D-26), a main, que hoy no los tiene. Falta que el usuario elija: fusionar con esa consecuencia, publicar en main solo el árbol sin ese historial, o no hacer release.",
+      "texto": "El release aprobado (D-27) llevaría e8dbae5 (D-26) y 0c85f8c (D-40), con datos personales, a main, que hoy no los tiene. Falta que el usuario elija: fusionar con esa consecuencia, publicar en main solo el árbol sin ese historial, o no hacer release.",
       "estado": "abierta",
       "fecha": "2026-11-22",
       "ruta": "context/decisiones.md",
@@ -8546,6 +8572,89 @@
         {
           "doc": "EV-06",
           "seccion": "esquema y verificación"
+        }
+      ]
+    },
+    {
+      "id": "D-37",
+      "tipo": "Decision",
+      "nombre": "Borrador de Términos v1.1 y revisiones diferidas",
+      "texto": "Preparar los Términos v1.1 para cubrir el uso sin cuenta, citar el Aviso 2.2 y permitir consultar el código del repositorio público (CONF-14 y CONF-20). El texto queda en borrador hasta la aprobación de T-02. El envío de correos se decide antes del piloto (CONF-18) y el banner con la interfaz (CONF-19).",
+      "quien": "usuario",
+      "estado": "tomada",
+      "fecha": "2026-11-28",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-37 |",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-28"
+        }
+      ],
+      "cita": "Sí, preparar los Términos v1.1. Sí, mantenerlos diferidos."
+    },
+    {
+      "id": "DOC-TYC11",
+      "tipo": "Documento",
+      "nombre": "Términos y Condiciones con Descargo de Responsabilidad de Nukyro",
+      "version": "1.1",
+      "fecha": "2026-11-28",
+      "estado": "vigente",
+      "marco": "Legislación mexicana",
+      "archivo": "docs/Nukyro_Terminos_y_Condiciones_v1.1.pdf",
+      "sha256": "048f3721b5a9ae70e36125b403118f7488a045f40f12d78cf791372a17b2ea86",
+      "nota": "Texto aprobado por el usuario en D-38. Documento local (D-09).",
+      "fuente": [
+        {
+          "doc": "DOC-TYC",
+          "seccion": "versión 1.0"
+        },
+        {
+          "doc": "DOC-AVP22",
+          "seccion": "proceso 1, §5.3, §6, §8, §10 y §11"
+        },
+        {
+          "doc": "D-37",
+          "seccion": "alcance aprobado"
+        },
+        {
+          "doc": "D-38",
+          "seccion": "aprobación del texto"
+        }
+      ]
+    },
+    {
+      "id": "D-38",
+      "tipo": "Decision",
+      "nombre": "Aprobación de Términos v1.1",
+      "texto": "El usuario aprueba el texto de Términos v1.1 (DOC-TYC11) y el commit local de cierre de T-02. La v1.1 sustituye la v1.0 como documento vigente del proyecto. Se resuelven CONF-14 y CONF-20.",
+      "quien": "usuario",
+      "estado": "tomada",
+      "fecha": "2026-11-28",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-38 |",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-28"
+        }
+      ],
+      "cita": "apruebo continua"
+    },
+    {
+      "id": "D-40",
+      "tipo": "Decision",
+      "nombre": "Excepción del commit de fusión del PR #24",
+      "texto": "El commit 0c85f8c («Merge pull request #24», T-22), fusionado con el botón de GitHub, expone nombre y correo del perfil del usuario en el remoto público. El usuario decidió dejarlo: no se reescribe develop. Es la segunda excepción a D-09 y D-10, junto con D-26; el escáner previo al push excluye también ese commit (^0c85f8c) y lo anterior, ya revisado. Se mantiene la regla: el asistente fusiona en local con git merge --no-ff, nunca con el botón ni con gh pr merge (D-11).",
+      "quien": "usuario",
+      "estado": "tomada",
+      "fecha": "2026-11-28",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-40 |",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-28"
         }
       ]
     }
@@ -12854,6 +12963,71 @@
       "origen": "D-31",
       "relacion": "afecta",
       "destino": "REPORTE-BD-V21"
+    },
+    {
+      "origen": "D-37",
+      "relacion": "basado_en",
+      "destino": "D-31"
+    },
+    {
+      "origen": "D-37",
+      "relacion": "afecta",
+      "destino": "T-02"
+    },
+    {
+      "origen": "D-37",
+      "relacion": "afecta",
+      "destino": "DOC-TYC11"
+    },
+    {
+      "origen": "DOC-TYC11",
+      "relacion": "basado_en",
+      "destino": "DOC-TYC"
+    },
+    {
+      "origen": "D-38",
+      "relacion": "basado_en",
+      "destino": "D-37"
+    },
+    {
+      "origen": "D-38",
+      "relacion": "afecta",
+      "destino": "T-02"
+    },
+    {
+      "origen": "D-38",
+      "relacion": "afecta",
+      "destino": "DOC-TYC11"
+    },
+    {
+      "origen": "DOC-TYC11",
+      "relacion": "reemplaza",
+      "destino": "DOC-TYC"
+    },
+    {
+      "origen": "D-40",
+      "relacion": "afecta",
+      "destino": "D-09"
+    },
+    {
+      "origen": "D-40",
+      "relacion": "afecta",
+      "destino": "D-10"
+    },
+    {
+      "origen": "D-40",
+      "relacion": "afecta",
+      "destino": "D-11"
+    },
+    {
+      "origen": "D-40",
+      "relacion": "depende_de",
+      "destino": "D-26"
+    },
+    {
+      "origen": "A-04",
+      "relacion": "depende_de",
+      "destino": "D-40"
     }
   ],
   "conflictos": [
@@ -13314,7 +13488,7 @@
     {
       "id": "CONF-14",
       "tema": "Los Términos y Condiciones citan el Aviso 2.1 y no cubren el uso sin cuenta",
-      "estado": "pendiente",
+      "estado": "resuelto",
       "posturas": [
         {
           "doc": "DOC-TYC",
@@ -13327,12 +13501,13 @@
           "afirma": "Aviso v2.2: la aceptación ocurre antes de cualquier sesión, con o sin cuenta; existe el uso sin cuenta."
         }
       ],
-      "resolucion": "Pendiente: emitir Términos y Condiciones v1.1 que citen el Aviso 2.2 y cubran el uso sin cuenta (aceptación previa a la primera sesión, licencia y responsabilidades sin cuenta, pérdida del avance al borrar la cookie).",
+      "resolucion": "DOC-TYC11, vigente por D-38, cita el Aviso 2.2 y cubre aceptación previa a la primera sesión, licencia, responsabilidades, pérdida de acceso al borrar la cookie y vinculación, con o sin cuenta.",
       "afecta": [
         "DOC-TYC",
         "DOC-AVP22",
         "MODO-ANONIMO",
-        "RF-073"
+        "RF-073",
+        "DOC-TYC11"
       ]
     },
     {
@@ -13432,7 +13607,7 @@
           "afirma": "Solo se requieren los correos de Cognito."
         }
       ],
-      "resolucion": "Pendiente. No bloquea el backend local (D-18). Se decide al agregar correos o antes del piloto.",
+      "resolucion": "Pendiente hasta antes del piloto, según lo confirmado por el usuario (D-18, D-37).",
       "afecta": [
         "RIC-03",
         "FIN-S01",
@@ -13456,7 +13631,7 @@
           "afirma": "Ningún RF lo pide."
         }
       ],
-      "resolucion": "Pendiente. No bloquea el backend local. Se decide con la interfaz (A-01).",
+      "resolucion": "Pendiente hasta decidir la interfaz, según lo confirmado por el usuario (A-01, D-37).",
       "afecta": [
         "FIN-S03",
         "COOK-ANALITICAS"
@@ -13465,7 +13640,7 @@
     {
       "id": "CONF-20",
       "tema": "Código público frente a los Términos",
-      "estado": "pendiente",
+      "estado": "resuelto",
       "posturas": [
         {
           "doc": "DOC-TYC",
@@ -13478,11 +13653,12 @@
           "afirma": "El repositorio es público."
         }
       ],
-      "resolucion": "Pendiente. No bloquea el backend local. Se decide al redactar los Términos v1.1 (T-02).",
+      "resolucion": "DOC-TYC11, vigente por D-38, permite consultar el código del repositorio oficial. Su reutilización se rige por los permisos aplicables y la legislación correspondiente. La restricción se refiere al código fuente no publicado y respeta lo que la ley permita.",
       "afecta": [
         "DOC-TYC",
         "PROH-01",
-        "LIC-USO"
+        "LIC-USO",
+        "DOC-TYC11"
       ]
     },
     {
