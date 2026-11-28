@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.44.0",
+    "version": "1.45.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -327,6 +327,11 @@
         "version": "1.44.0",
         "fecha": "2026-11-28",
         "cambio": "Fusiona T-02 sobre develop v1.43.0: D-37 y DOC-TYC11: borrador de Términos v1.1 para T-02; CONF-14 y CONF-20 pendientes de aprobar el texto. CONF-18 y CONF-19 diferidos. D-38: usuario aprueba DOC-TYC11. Sustituye DOC-TYC; T-02 cerrada y CONF-14 y CONF-20 resueltos."
+      },
+      {
+        "version": "1.45.0",
+        "fecha": "2026-11-28",
+        "cambio": "D-40: excepción del commit 0c85f8c (merge del PR #24 con el botón de GitHub); A-04 la incluye."
       }
     ]
   },
@@ -477,8 +482,8 @@
     ]
   },
   "estadisticas": {
-    "nodos": 509,
-    "aristas": 865,
+    "nodos": 510,
+    "aristas": 870,
     "conflictos": 21,
     "conflictos_por_estado": {
       "resuelto": 19,
@@ -498,7 +503,7 @@
       "ConjuntoPrincipios": 1,
       "Contacto": 1,
       "Cookie": 2,
-      "Decision": 61,
+      "Decision": 62,
       "Degradado": 2,
       "Descargo": 4,
       "DisenoEvaluacion": 1,
@@ -8174,7 +8179,7 @@
       "id": "D-26",
       "tipo": "Decision",
       "nombre": "Excepción del commit de fusión del PR #10",
-      "texto": "El commit e8dbae5, fusionado por el usuario con el botón de GitHub, expone datos de su perfil. El usuario decidió dejarlo: no se reescribe develop. Es la única excepción a D-09 y D-10; el escáner previo al push excluye solo ese commit (^e8dbae5) y lo anterior, ya revisado. El asistente sigue creando y fusionando los PR (D-11), sin botón.",
+      "texto": "El commit e8dbae5, fusionado por el usuario con el botón de GitHub, expone datos de su perfil. El usuario decidió dejarlo: no se reescribe develop. Es la primera excepción (la segunda es D-40) a D-09 y D-10; el escáner previo al push excluye solo ese commit (^e8dbae5) y lo anterior, ya revisado. El asistente sigue creando y fusionando los PR (D-11), sin botón.",
       "quien": "usuario",
       "estado": "tomada",
       "fecha": "2026-11-22",
@@ -8313,7 +8318,7 @@
       "id": "A-04",
       "tipo": "Decision",
       "nombre": "Release a main con el commit expuesto",
-      "texto": "El release aprobado (D-27) llevaría e8dbae5, con datos personales (D-26), a main, que hoy no los tiene. Falta que el usuario elija: fusionar con esa consecuencia, publicar en main solo el árbol sin ese historial, o no hacer release.",
+      "texto": "El release aprobado (D-27) llevaría e8dbae5 (D-26) y 0c85f8c (D-40), con datos personales, a main, que hoy no los tiene. Falta que el usuario elija: fusionar con esa consecuencia, publicar en main solo el árbol sin ese historial, o no hacer release.",
       "estado": "abierta",
       "fecha": "2026-11-22",
       "ruta": "context/decisiones.md",
@@ -8635,6 +8640,23 @@
         }
       ],
       "cita": "apruebo continua"
+    },
+    {
+      "id": "D-40",
+      "tipo": "Decision",
+      "nombre": "Excepción del commit de fusión del PR #24",
+      "texto": "El commit 0c85f8c («Merge pull request #24», T-22), fusionado con el botón de GitHub, expone nombre y correo del perfil del usuario en el remoto público. El usuario decidió dejarlo: no se reescribe develop. Es la segunda excepción a D-09 y D-10, junto con D-26; el escáner previo al push excluye también ese commit (^0c85f8c) y lo anterior, ya revisado. Se mantiene la regla: el asistente fusiona en local con git merge --no-ff, nunca con el botón ni con gh pr merge (D-11).",
+      "quien": "usuario",
+      "estado": "tomada",
+      "fecha": "2026-11-28",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-40 |",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-28"
+        }
+      ]
     }
   ],
   "aristas": [
@@ -12981,6 +13003,31 @@
       "origen": "DOC-TYC11",
       "relacion": "reemplaza",
       "destino": "DOC-TYC"
+    },
+    {
+      "origen": "D-40",
+      "relacion": "afecta",
+      "destino": "D-09"
+    },
+    {
+      "origen": "D-40",
+      "relacion": "afecta",
+      "destino": "D-10"
+    },
+    {
+      "origen": "D-40",
+      "relacion": "afecta",
+      "destino": "D-11"
+    },
+    {
+      "origen": "D-40",
+      "relacion": "depende_de",
+      "destino": "D-26"
+    },
+    {
+      "origen": "A-04",
+      "relacion": "depende_de",
+      "destino": "D-40"
     }
   ],
   "conflictos": [

@@ -318,3 +318,9 @@ Lo más reciente va al final. Formato de cada entrada:
 - **Revisión:** cinco criterios de T-02 respaldados. El texto cotejado coincide con el borrador aprobado tras descontar los rótulos de estado. Se inspeccionaron las nueve páginas. El usuario aprobó el texto y el cierre en un commit local.
 - **Decisiones:** D-38, CONF-14 y CONF-20 resueltos. CONF-18 y CONF-19 siguen diferidos según D-37.
 - **Evidencia:** DOC-TYC11, sus secciones 1, 4, 7.4 y el control de cambios. `python3 context/validar_kg.py`.
+
+## 2026-11-28: T-02, rebase sobre develop y excepción del PR #24
+- **Resultado:** T-02 se rebasó sobre `origin/develop` (v1.43.0). El KG se fusionó por id (nodos, aristas, conflictos) y quedó en v1.44.0; las vistas conservaron ambos lados.
+- **Hallazgo:** el escáner de datos personales falló en develop: 0c85f8c (PR #24) se fusionó con el botón de GitHub y expone nombre y correo del perfil. Ya estaba en el remoto antes de este cambio.
+- **Decisiones:** D-40 (el usuario deja el commit, sin reescribir historia; escáner con `^0c85f8c`). KG v1.45.0. A-04 incluye ambos commits.
+- **Evidencia:** `python3 context/validar_kg.py`, escáner y gitleaks del historial.
