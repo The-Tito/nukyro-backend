@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.45.0",
+    "version": "1.46.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -332,6 +332,11 @@
         "version": "1.45.0",
         "fecha": "2026-11-28",
         "cambio": "D-40: excepción del commit 0c85f8c (merge del PR #24 con el botón de GitHub); A-04 la incluye."
+      },
+      {
+        "version": "1.46.0",
+        "fecha": "2026-11-28",
+        "cambio": "E7 planeada (propuesta, Puerta A pendiente): A-08 a A-11 abiertas. D-41: el usuario fusiona los PR en GitHub y reemplaza D-11."
       }
     ]
   },
@@ -482,8 +487,8 @@
     ]
   },
   "estadisticas": {
-    "nodos": 510,
-    "aristas": 870,
+    "nodos": 515,
+    "aristas": 883,
     "conflictos": 21,
     "conflictos_por_estado": {
       "resuelto": 19,
@@ -503,7 +508,7 @@
       "ConjuntoPrincipios": 1,
       "Contacto": 1,
       "Cookie": 2,
-      "Decision": 62,
+      "Decision": 67,
       "Degradado": 2,
       "Descargo": 4,
       "DisenoEvaluacion": 1,
@@ -7117,7 +7122,7 @@
       "nombre": "PR y fusión delegados",
       "texto": "Hasta que el usuario diga que se regresa a «el usuario revisa y fusiona», el asistente crea y fusiona los PR. La fusión es local (git merge --no-ff) y se sube a develop: única excepción al push directo, solo con un PR ya abierto, además del push inicial de main y develop. Releases, etiquetas y entregas se siguen preguntando (D-06).",
       "quien": "usuario",
-      "estado": "tomada",
+      "estado": "reemplazada",
       "fecha": "2026-11-22",
       "ruta": "context/decisiones.md",
       "buscar": "| D-11 |",
@@ -8657,6 +8662,88 @@
           "seccion": "2026-11-28"
         }
       ]
+    },
+    {
+      "id": "A-08",
+      "tipo": "Decision",
+      "nombre": "Calendario de días inhábiles de ARCO",
+      "texto": "D-30 pide el calendario oficial de días inhábiles sin decir cuál ni para qué años. Recomendación: el usuario entrega la lista de fechas y el sistema la carga como datos; mientras tanto solo fines de semana y fechas ficticias en pruebas.",
+      "estado": "abierta",
+      "fecha": "2026-11-28",
+      "ruta": "context/decisiones.md",
+      "buscar": "| A-08 |",
+      "fuente": [
+        {
+          "doc": "E7",
+          "seccion": "context/etapas/etapa-7.md"
+        }
+      ]
+    },
+    {
+      "id": "A-09",
+      "tipo": "Decision",
+      "nombre": "Prevención y ampliación de plazos de ARCO",
+      "texto": "RF-085 no dice si la prevención de 10 días suspende o reinicia el plazo de 20, ni cuánto dura la ampliación única. Recomendación: seguir el régimen aplicable que confirme el usuario; por defecto, la ampliación suma un periodo igual al plazo que amplía.",
+      "estado": "abierta",
+      "fecha": "2026-11-28",
+      "ruta": "context/decisiones.md",
+      "buscar": "| A-09 |",
+      "fuente": [
+        {
+          "doc": "E7",
+          "seccion": "context/etapas/etapa-7.md"
+        }
+      ]
+    },
+    {
+      "id": "A-10",
+      "tipo": "Decision",
+      "nombre": "Granularidad de la API de contenido",
+      "texto": "Opción 1 (recomendada): el borrador se reemplaza como un documento con el formato del importador. Opción 2: rutas por cada elemento, más de 40, hasta que A-01 defina qué necesita la interfaz.",
+      "estado": "abierta",
+      "fecha": "2026-11-28",
+      "ruta": "context/decisiones.md",
+      "buscar": "| A-10 |",
+      "fuente": [
+        {
+          "doc": "E7",
+          "seccion": "context/etapas/etapa-7.md"
+        }
+      ]
+    },
+    {
+      "id": "A-11",
+      "tipo": "Decision",
+      "nombre": "Almacén y límites del documento de identidad",
+      "texto": "Recomendación: archivo local detrás de una interfaz (D-15), PDF, JPG o PNG, hasta 5 MB, con comprobación de la firma del archivo; se borra al cerrar la solicitud (RF-086).",
+      "estado": "abierta",
+      "fecha": "2026-11-28",
+      "ruta": "context/decisiones.md",
+      "buscar": "| A-11 |",
+      "fuente": [
+        {
+          "doc": "E7",
+          "seccion": "context/etapas/etapa-7.md"
+        }
+      ]
+    },
+    {
+      "id": "D-41",
+      "tipo": "Decision",
+      "nombre": "El usuario fusiona los PR en GitHub",
+      "texto": "El usuario revisa y fusiona los PR directamente en GitHub, con el botón. Revoca D-11 en lo que toca a la fusión por el asistente: el asistente sube la rama y abre el PR, y no fusiona. El usuario acepta que esas fusiones muestren nombre y correo de su perfil (D-26, D-40); no cambia D-09 ni D-10 para el resto de commits, que siguen con firma noreply. El escáner previo al push se acota a los commits de la rama respecto de origin/develop. Releases, etiquetas y entregas se siguen preguntando (D-06).",
+      "quien": "usuario",
+      "estado": "tomada",
+      "fecha": "2026-11-28",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-41 |",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-28"
+        }
+      ],
+      "cita": "a partir de ahora yo fusiono los PRs directamente en github"
     }
   ],
   "aristas": [
@@ -13026,6 +13113,71 @@
     },
     {
       "origen": "A-04",
+      "relacion": "depende_de",
+      "destino": "D-40"
+    },
+    {
+      "origen": "A-08",
+      "relacion": "afecta",
+      "destino": "T-25"
+    },
+    {
+      "origen": "A-08",
+      "relacion": "afecta",
+      "destino": "RF-085"
+    },
+    {
+      "origen": "A-08",
+      "relacion": "depende_de",
+      "destino": "D-30"
+    },
+    {
+      "origen": "A-09",
+      "relacion": "afecta",
+      "destino": "T-25"
+    },
+    {
+      "origen": "A-09",
+      "relacion": "afecta",
+      "destino": "RF-085"
+    },
+    {
+      "origen": "A-09",
+      "relacion": "depende_de",
+      "destino": "D-30"
+    },
+    {
+      "origen": "A-10",
+      "relacion": "afecta",
+      "destino": "T-24"
+    },
+    {
+      "origen": "A-10",
+      "relacion": "afecta",
+      "destino": "RF-082"
+    },
+    {
+      "origen": "A-10",
+      "relacion": "depende_de",
+      "destino": "A-01"
+    },
+    {
+      "origen": "A-11",
+      "relacion": "afecta",
+      "destino": "T-25"
+    },
+    {
+      "origen": "A-11",
+      "relacion": "afecta",
+      "destino": "RF-086"
+    },
+    {
+      "origen": "D-41",
+      "relacion": "reemplaza",
+      "destino": "D-11"
+    },
+    {
+      "origen": "D-41",
       "relacion": "depende_de",
       "destino": "D-40"
     }

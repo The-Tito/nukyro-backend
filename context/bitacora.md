@@ -324,3 +324,9 @@ Lo más reciente va al final. Formato de cada entrada:
 - **Hallazgo:** el escáner de datos personales falló en develop: 0c85f8c (PR #24) se fusionó con el botón de GitHub y expone nombre y correo del perfil. Ya estaba en el remoto antes de este cambio.
 - **Decisiones:** D-40 (el usuario deja el commit, sin reescribir historia; escáner con `^0c85f8c`). KG v1.45.0. A-04 incluye ambos commits.
 - **Evidencia:** `python3 context/validar_kg.py`, escáner y gitleaks del historial.
+
+## 2026-11-28: E7, planear (propuesta)
+- **Resultado:** `context/etapas/etapa-7.md` con dictamen «Con ajuste». Puerta A pendiente: A-08 a A-11 esperan al usuario y D-24 no delega plazos ni textos legales. T-23 y T-24 pueden empezar; T-25 espera A-08 y A-09.
+- **Revisión:** `./scripts/verify` desde cero en `develop` `2973272`: SQL 312, unitarias 265, integración 465 y caja negra 90, sin fallos. Faltan 8 RF (RF-069, RF-081 a RF-087). El defecto 13 exige cambio de esquema; RET-07 (purga de solicitudes cerradas a los 12 meses) no está implementada.
+- **Decisiones:** D-41, el usuario fusiona los PR en GitHub y reemplaza D-11. KG v1.46.0.
+- **Evidencia:** `python3 context/validar_kg.py`; baseline igual a EV-06.
