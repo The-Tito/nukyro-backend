@@ -10,6 +10,10 @@ id_ed25519
 # Cachés
 __pycache__/
 
+# Estado local de la sesión (D-03)
+/HANDOFF.md
+/HISTORIAL.md
+
 # Sistema y editores
 .DS_Store
 .idea/
@@ -34,3 +38,6 @@ __pycache__/
 *.out
 *.toc
 *.synctex.gz
+
+# Seguro del límite de uso (local)
+/.claude/seguro/

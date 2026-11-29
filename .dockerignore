@@ -1,0 +1,15 @@
+*
+!pyproject.toml
+!uv.lock
+!src
+!migrations
+!alembic.ini
+!demo/documents.json
+!demo/scenario-becas.json
+!tests/conftest.py
+!tests/recorridos.py
+!tests/evaluaciones.py
+!tests/demo_spec.py
+!tests/blackbox
+**/__pycache__
+!devtools/issuer
