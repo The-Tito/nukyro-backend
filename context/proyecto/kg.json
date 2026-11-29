@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.52.0",
+    "version": "1.53.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -367,6 +367,11 @@
         "version": "1.52.0",
         "fecha": "2026-11-29",
         "cambio": "D-46: Puerta A de E8 aprobada; A-12 y A-13 cerradas; A-14 cierra con el recorrido a cargo del asistente y cambia un criterio de T-28. D-47 declara el modelo de carga y los ajustes de rendimiento. E8, T-26, T-27 y T-28 en curso."
+      },
+      {
+        "version": "1.53.0",
+        "fecha": "2026-11-29",
+        "cambio": "T-26, T-27 y T-28 cerradas por delegación (D-32). EV-08: verify dos veces desde un clon limpio en 1af9b8f y 5 de 5 sabotajes detectados. Puerta B de E8 delegada; E8 cerrada y backend local terminado según D-15. El release a main queda pendiente del usuario."
       }
     ]
   },
@@ -517,8 +522,8 @@
     ]
   },
   "estadisticas": {
-    "nodos": 528,
-    "aristas": 919,
+    "nodos": 529,
+    "aristas": 920,
     "conflictos": 21,
     "conflictos_por_estado": {
       "resuelto": 19,
@@ -547,7 +552,7 @@
       "Escenario": 1,
       "Etapa": 9,
       "Evaluacion": 1,
-      "Evidencia": 7,
+      "Evidencia": 8,
       "Finalidad": 14,
       "FlujoExperiencia": 1,
       "FueraDeAlcance": 23,
@@ -7570,7 +7575,7 @@
           "seccion": "plan del backend propuesto por el asistente, aprobado por el usuario"
         }
       ],
-      "estado": "en_curso",
+      "estado": "cerrada",
       "fecha": "2026-11-22",
       "ruta": "context/plan.md",
       "buscar": "| E8 |",
@@ -7584,6 +7589,11 @@
           "T-27",
           "T-28"
         ]
+      },
+      "puerta_b": {
+        "estado": "delegada",
+        "fecha": "2026-11-29",
+        "decision": "D-32"
       }
     },
     {
@@ -8005,10 +8015,12 @@
           "seccion": "plan del backend propuesto por el asistente, aprobado por el usuario"
         }
       ],
-      "estado": "en_curso",
-      "fecha": "2026-11-22",
+      "estado": "cerrada",
+      "fecha": "2026-11-29",
       "ruta": "context/plan.md",
-      "buscar": "### T-26 ·"
+      "buscar": "### T-26 ·",
+      "evidencia": "tests/trazabilidad-e8.md",
+      "nota": "Cierre delegado (D-32). Matriz con los 151 requerimientos del KG comprobada en verify; los 87 RF con prueba ejecutada. Sabotajes: 5 de 5 detectados."
     },
     {
       "id": "T-27",
@@ -8025,10 +8037,12 @@
           "seccion": "plan del backend propuesto por el asistente, aprobado por el usuario"
         }
       ],
-      "estado": "en_curso",
-      "fecha": "2026-11-22",
+      "estado": "cerrada",
+      "fecha": "2026-11-29",
       "ruta": "context/plan.md",
-      "buscar": "### T-27 ·"
+      "buscar": "### T-27 ·",
+      "evidencia": "tests/trazabilidad-e8.md",
+      "nota": "Cierre delegado (D-32). P95 de 13 a 15 ms con 150 usuarios y pausa (D-47); restaurar no devuelve bajas (A-12); registros sin datos personales; imágenes por digest; Dependabot."
     },
     {
       "id": "T-28",
@@ -8046,10 +8060,12 @@
           "seccion": "plan del backend propuesto por el asistente, aprobado por el usuario"
         }
       ],
-      "estado": "en_curso",
-      "fecha": "2026-11-22",
+      "estado": "cerrada",
+      "fecha": "2026-11-29",
       "ruta": "context/plan.md",
-      "buscar": "### T-28 ·"
+      "buscar": "### T-28 ·",
+      "evidencia": "tests/trazabilidad-e8.md",
+      "nota": "Cierre delegado (D-32). verify pasa dos veces desde un clon limpio; GUIA-LOCAL.md; contrato/openapi.json; recorrido guiado de 16 pasos hecho por el asistente (D-46)."
     },
     {
       "id": "S-03",
@@ -9083,6 +9099,29 @@
         {
           "doc": "D-46",
           "seccion": "T-27"
+        }
+      ]
+    },
+    {
+      "id": "EV-08",
+      "tipo": "Evidencia",
+      "nombre": "E8 comprobada",
+      "estado": "vigente",
+      "fecha": "2026-11-29",
+      "commit": "1af9b8f",
+      "comando": "./scripts/verify (dos veces desde un clon limpio) y python3 scripts/sabotear.py",
+      "texto": "Clon limpio, base vacía en PostgreSQL 16, API por HTTPS con el emisor simulado y matriz de aceptación.",
+      "resultado": "sql=359, unit=288, integration=785, blackbox=91 en las dos corridas; 87 de 87 RF con prueba ejecutada (59 demostrados, 22 con interfaz pendiente, 6 simulados); sabotajes 5 de 5 detectados; recorrido guiado de 16 pasos; auditoría en la sesión sin hallazgos que bloqueen",
+      "ruta": "context/bitacora.md",
+      "buscar": "EV-08",
+      "fuente": [
+        {
+          "doc": "D-32",
+          "seccion": "verificación delegada"
+        },
+        {
+          "doc": "D-46",
+          "seccion": "E8"
         }
       ]
     }
@@ -13701,6 +13740,11 @@
       "origen": "D-47",
       "relacion": "depende_de",
       "destino": "D-46"
+    },
+    {
+      "origen": "EV-08",
+      "relacion": "respalda",
+      "destino": "E8"
     }
   ],
   "conflictos": [

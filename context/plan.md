@@ -23,7 +23,7 @@ E1 va aparte y no bloquea el backend local. Cada RF tiene una sola fase principa
 | E5 | Identidad y aislamiento | Con o sin cuenta, cada persona accede solo a lo suyo | 074-077 | E4 | cerrada |
 | E6 | Ciclo de datos y estadísticas | Borrar sin perder agregados ni reidentificar | 070, 072, 078-080 | E5 | cerrada |
 | E7 | Administración y ARCO | API del panel para operar sin SQL manual | 069, 081-087 | E6 | cerrada |
-| E8 | Aceptación del backend | Backend funcional demostrado de punta a punta | regresión de los 87 | E7 | en_curso |
+| E8 | Aceptación del backend | Backend funcional demostrado de punta a punta | regresión de los 87 | E7 | cerrada |
 
 ## Control de cada fase (D-22)
 
@@ -338,7 +338,7 @@ Del 2 al 9: reproducidos y corregidos en la base (`bd/pruebas/evidencia-rojo.md`
 
 ### T-26 · Matriz de aceptación
 - Etapa: E8
-- Estado: en_curso
+- Estado: cerrada
 - Entregable: matriz de RF, RN, RNF, OR e interfaces, y sabotajes
 - Criterios de cierre:
   - los 87 RF tienen prueba ejecutada y estado declarado
@@ -346,7 +346,7 @@ Del 2 al 9: reproducidos y corregidos en la base (`bd/pruebas/evidencia-rojo.md`
 
 ### T-27 · Seguridad y operación local
 - Etapa: E8
-- Estado: en_curso
+- Estado: cerrada
 - Entregable: seguridad, carga, logs, respaldo y restauración
 - Criterios de cierre:
   - P5 cumple P95 menor de 200 ms con 150 usuarios
@@ -354,7 +354,7 @@ Del 2 al 9: reproducidos y corregidos en la base (`bd/pruebas/evidencia-rojo.md`
 
 ### T-28 · Entrega del backend
 - Etapa: E8
-- Estado: en_curso
+- Estado: cerrada
 - Entregable: guía local, OpenAPI y procedimiento de dependencias
 - Criterios de cierre:
   - la guía funciona desde un clon limpio

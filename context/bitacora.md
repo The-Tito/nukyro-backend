@@ -369,3 +369,13 @@ Lo más reciente va al final. Formato de cada entrada:
 - **Revisión:** `./scripts/verify` desde cero en `develop` `3ecad71`: sql=359, unit=288, integration=782 y blackbox=91, sin fallos.
 - **Decisiones:** A-12 (restaurar sin devolver bajas), A-13 (responsable de dependencias) y A-14 (recorrido manual) abiertas para la Puerta A. KG v1.51.0.
 - **Evidencia:** `python3 context/validar_kg.py`.
+
+## 2026-11-29 · E8, aceptación del backend, y cierre
+- **T-26:** `tests/aceptacion/matriz.json` y `scripts/matriz.py` en `verify`. Sin resultados de pruebas, el comprobador falla; en verde, los 87 RF quedan con prueba ejecutada. `scripts/sabotear.py` detectó 5 de 5 sabotajes.
+- **T-27:**
+  - Carga: con un solo proceso, el P95 sin pausa era de 1 269 ms. Con varios procesos se encontró que `uvicorn --workers` no activa TCP_NODELAY y cada petición sumaba unos 40 ms; se corrigió con `src/nukyro/serve.py`. Se agregó la caché del contenido publicado y el pool acotado. Con pausa, el P95 quedó en 13 a 15 ms (D-47).
+  - Registro de bajas y `scripts/respaldo` y `scripts/restaurar` (A-12).
+  - Prueba de que los registros no guardan datos personales, imágenes fijadas por digest y Dependabot con alertas activadas (A-13).
+- **T-28:** `GUIA-LOCAL.md`, `contrato/openapi.json` comprobado en `verify` y recorrido guiado de 16 pasos (A-14, D-46).
+- **EV-08:** `verify` dos veces desde un clon limpio en `1af9b8f`: sql=359, unit=288, integration=785, blackbox=91.
+- **Decisiones:** D-46 y D-47. KG v1.53.0. Release a `main` pendiente del usuario.

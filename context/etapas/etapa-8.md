@@ -1,6 +1,6 @@
 # E8 · Aceptación del backend: análisis y plan
 
-> Estado: aprobado el 2026-11-29 (D-46). Tareas: T-26, T-27 y T-28. Decisiones: A-12, A-13 y A-14. Supuestos: S-03, S-04 y S-05.
+> Estado: cerrada el 2026-11-29. Puerta A aprobada (D-46); Puerta B delegada (D-32) con EV-08. Tareas: T-26, T-27 y T-28. Decisiones: A-12, A-13 y A-14. Supuestos: S-03, S-04 y S-05.
 
 ## Objetivo
 
@@ -141,6 +141,10 @@ Aprobada el 2026-11-29 (D-46), con las recomendaciones de A-12 y A-13. En A-14 e
 
 ## Puerta B
 
-Evidencia prevista: EV-08 con `verify` dos veces desde un clon limpio, la salida de los sabotajes y de la carga, la
-restauración, la auditoría total y tu confirmación del recorrido. Lo no probado: AWS, Cognito real, la interfaz y
-los efectos legales. Al cerrar se pregunta por el release a `main` (D-44), porque no está delegado.
+Delegada el 2026-11-29 (D-32), con revisión humana pendiente. EV-08 registra dos corridas de `./scripts/verify` en `1af9b8f` desde un clon limpio, las dos con sql=359, unit=288, integration=785 y blackbox=91. Los 87 RF tienen prueba ejecutada: 59 demostrados, 22 con interfaz pendiente y 6 simulados. Los cinco sabotajes se detectaron. El recorrido guiado completó sus 16 pasos y la auditoría en la sesión no tuvo hallazgos que bloqueen. Detalle en `tests/trazabilidad-e8.md`.
+
+**Cómo comprobarlo:** `./scripts/verify` (resultado esperado: `verify OK` y el estado de los 87 RF), `python3 scripts/sabotear.py` (resultado esperado: «5 de 5») y `uv run --frozen python scripts/recorrido.py` con el entorno local levantado.
+
+**Lo no probado:** AWS, Cognito real, la interfaz y los efectos legales de los plazos. Sin pausa entre decisiones, el P95 es de 211 a 238 ms (D-47).
+
+**Pendiente del usuario:** el release a `main` (D-44), que no está delegado, y la revisión humana de las puertas delegadas y de D-45 y D-47.

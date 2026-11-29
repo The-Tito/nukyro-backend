@@ -131,3 +131,17 @@ los 20 vuelven a correr completos al día siguiente; si no, la solicitud queda c
 Limitar es pedir que se usen menos los datos, no eliminarlos. La cuenta conserva su historial, pero queda fuera de
 reportes, estadísticas, encuesta y archivo agregado (`exclude_from_stats`). Lo ya archivado es anónimo y no se
 puede retirar (D-30, ADR-007).
+
+## E8 · Aceptación del backend
+
+**¿Cómo se sabe que cada RF está probado y no solo declarado?**
+`scripts/matriz.py` corre dentro de `verify` y cruza cada RF del KG con pruebas que pasaron en esa misma ejecución.
+Si una prueba se borra o se renombra, `verify` falla (T-26).
+
+**¿Por qué los sabotajes?**
+Porque el mismo asistente escribió el código y las pruebas. Romper a propósito cinco reglas clave y ver que la suite
+falla demuestra que las pruebas detectan el error y no solo confirman lo que ya hace el código.
+
+**¿Cómo se evita que restaurar un respaldo devuelva a quien se dio de baja?**
+Cada baja se anota fuera del respaldo, solo con uuid, tipo y fecha, antes de confirmarse. Al restaurar se vuelve a
+aplicar y luego corre la retención. El registro se conserva 7 días, lo mismo que el respaldo (A-12).
