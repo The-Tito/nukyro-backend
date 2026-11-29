@@ -10,6 +10,7 @@ from uuid import uuid4
 
 from sqlalchemy import Connection, Engine, text
 
+from nukyro.modules.publishing import queries
 from nukyro.modules.publishing.service import publish
 
 SEED_SUB = "seed-demo"  # administrador técnico de la siembra (sin datos personales)
@@ -32,14 +33,14 @@ def _day(value: str | None) -> date | None:
     return date.fromisoformat(value) if value else None
 
 
-def _version(conn: Connection, spec: dict, admin) -> tuple:
-    """Escenario (se crea si falta) y un borrador nuevo. No borra: RN-16 rechaza un segundo."""
-    scenario = conn.execute(
-        text("SELECT id FROM nukyro.scenarios WHERE key = :k"), {"k": spec["key"]}
-    ).scalar_one_or_none()
-    if scenario is None:
-        scenario = uuid4()
-        _insert(conn, "scenarios", id=scenario, key=spec["key"], title=spec["title"])
+def create_scenario(conn: Connection, spec: dict):
+    scenario = uuid4()
+    _insert(conn, "scenarios", id=scenario, key=spec["key"], title=spec["title"])
+    return scenario
+
+
+def insert_draft(conn: Connection, scenario, spec: dict, admin, *, based_on=None):
+    """Crea un borrador bajo el bloqueo del escenario, o en un escenario recién insertado."""
     number = conn.execute(
         text(
             "SELECT coalesce(max(version_number), 0) + 1 FROM nukyro.scenario_versions "
@@ -54,96 +55,124 @@ def _version(conn: Connection, spec: dict, admin) -> tuple:
         id=version,
         scenario_id=scenario,
         version_number=number,
+        based_on_version_id=based_on,
         title=spec["title"],
         introduction=spec["introduction"],
+        rubric_version=spec.get("rubric_version", "1"),
         created_by=admin,
     )
+    write_content(conn, version, spec)
     return version
 
 
 def import_draft(engine: Engine, spec: dict, admin) -> object:
     """Crea el borrador del escenario descrito por `spec`. Una transacción; devuelve la versión."""
     with engine.begin() as conn:
-        v = _version(conn, spec, admin)
-        ids = {
-            "objective": {o["key"]: uuid4() for o in spec["objectives"]},
-            "node": {n["key"]: uuid4() for n in spec["nodes"]},
-            "reference": {r["key"]: uuid4() for r in spec["references"]},
-        }
-        for i, o in enumerate(spec["objectives"]):
-            _insert(
-                conn,
-                "learning_objectives",
-                id=ids["objective"][o["key"]],
-                version_id=v,
-                key=o["key"],
-                description=o["description"],
-                position=i,
-            )
-        for x in spec["variables"]:
-            _insert(
-                conn,
-                "state_variables",
-                version_id=v,
-                key=x["key"],
-                label=x["label"],
-                initial_value=x["initial"],
-                min_value=x.get("min"),
-                max_value=x.get("max"),
-            )
-        for r in spec["references"]:
-            _insert(
-                conn,
-                "educational_references",
-                id=ids["reference"][r["key"]],
-                version_id=v,
-                key=r["key"],
-                ref_category=r["category"],
-                title=r["title"],
-                source=r["source"],
-                section=r.get("section"),
-                version_label=r.get("version_label"),
-                jurisdiction=r.get("jurisdiction"),
-                consulted_on=_day(r.get("consulted_on")),
-                valid_from=_day(r.get("valid_from")),
-            )
-        for i, n in enumerate(spec["nodes"]):
-            _insert(
-                conn,
-                "nodes",
-                id=ids["node"][n["key"]],
-                version_id=v,
-                key=n["key"],
-                node_type=n["type"],
-                title=n["title"],
-                body=n["body"],
-                project_phase=n.get("phase"),
-                position=i,
-                default_next_node_id=ids["node"][n["next"]] if n.get("next") else None,
-            )
-        for n in spec["nodes"]:
-            if n["type"] == "decision":
-                _decision(conn, v, ids, n)
-        for r in spec["rules"]:
-            _insert(
-                conn,
-                "rules",
-                version_id=v,
-                key=r["key"],
-                rule_type=r["type"],
-                from_node_id=ids["node"][r["from"]],
-                condition=r["condition"],
-                target_node_id=ids["node"][r["target"]],
-                relation_type=r["relation"],
-                priority=r["priority"],
-                explanation=r["explanation"],
-            )
-        for set_type, questions in spec["question_sets"].items():
-            _questions(conn, v, ids, set_type, questions)
-    return v
+        scenario = conn.execute(
+            text("SELECT id FROM nukyro.scenarios WHERE key = :k"), {"k": spec["key"]}
+        ).scalar_one_or_none()
+        if scenario is None:
+            scenario = create_scenario(conn, spec)
+        else:
+            queries.lock_scenario(conn, scenario)
+        return insert_draft(conn, scenario, spec, admin)
 
 
-def _decision(conn: Connection, v, ids: dict, n: dict) -> None:
+def write_content(conn: Connection, v, spec: dict) -> None:
+    ids = {
+        "objective": {o["key"]: uuid4() for o in spec["objectives"]},
+        "node": {n["key"]: uuid4() for n in spec["nodes"]},
+        "reference": {r["key"]: uuid4() for r in spec["references"]},
+    }
+    for i, o in enumerate(spec["objectives"]):
+        _insert(
+            conn,
+            "learning_objectives",
+            id=ids["objective"][o["key"]],
+            version_id=v,
+            key=o["key"],
+            description=o["description"],
+            position=i,
+        )
+    for x in spec["variables"]:
+        _insert(
+            conn,
+            "state_variables",
+            version_id=v,
+            key=x["key"],
+            label=x["label"],
+            indicator_label=x.get("indicator_label"),
+            initial_value=x["initial"],
+            min_value=x.get("min"),
+            max_value=x.get("max"),
+        )
+    for r in spec["references"]:
+        _insert(
+            conn,
+            "educational_references",
+            id=ids["reference"][r["key"]],
+            version_id=v,
+            key=r["key"],
+            ref_category=r["category"],
+            title=r["title"],
+            source=r["source"],
+            url=r.get("url"),
+            section=r.get("section"),
+            version_label=r.get("version_label"),
+            jurisdiction=r.get("jurisdiction"),
+            consulted_on=_day(r.get("consulted_on")),
+            valid_from=_day(r.get("valid_from")),
+        )
+    for i, n in enumerate(spec["nodes"]):
+        _insert(
+            conn,
+            "nodes",
+            id=ids["node"][n["key"]],
+            version_id=v,
+            key=n["key"],
+            node_type=n["type"],
+            title=n["title"],
+            body=n["body"],
+            project_phase=n.get("phase"),
+            position=i,
+            default_next_node_id=ids["node"][n["next"]] if n.get("next") else None,
+        )
+    options = {}
+    for n in spec["nodes"]:
+        if n["type"] == "decision":
+            _decision(conn, v, ids, n, options)
+    for n in spec["nodes"]:
+        for i, f in enumerate(n.get("feedback", [])):
+            _insert(
+                conn,
+                "feedback_items",
+                version_id=v,
+                node_id=ids["node"][n["key"]],
+                option_id=options[f["option"]] if f.get("option") else None,
+                category=f["category"],
+                body=f["body"],
+                position=i,
+            )
+    for r in spec["rules"]:
+        _insert(
+            conn,
+            "rules",
+            version_id=v,
+            key=r["key"],
+            rule_type=r["type"],
+            from_node_id=ids["node"][r["from"]],
+            condition=r["condition"],
+            target_node_id=ids["node"][r["target"]],
+            relation_type=r["relation"],
+            priority=r["priority"],
+            explanation=r["explanation"],
+        )
+    for set_type, questions in spec["question_sets"].items():
+        requires_all = spec.get("question_set_requirements", {}).get(set_type, True)
+        _questions(conn, v, ids, set_type, questions, requires_all)
+
+
+def _decision(conn: Connection, v, ids: dict, n: dict, options: dict) -> None:
     node = ids["node"][n["key"]]
     _insert(
         conn,
@@ -164,24 +193,18 @@ def _decision(conn: Connection, v, ids: dict, n: dict) -> None:
             node_id=node,
             reference_id=ids["reference"][ref],
         )
-    for i, f in enumerate(n["feedback"]):
-        _insert(
-            conn,
-            "feedback_items",
-            version_id=v,
-            node_id=node,
-            category=f["category"],
-            body=f["body"],
-            position=i,
-        )
     for i, o in enumerate(n["options"]):
+        option = uuid4()
+        options[o["key"]] = option
         _insert(
             conn,
             "options",
+            id=option,
             version_id=v,
             node_id=node,
             key=o["key"],
             label=o["label"],
+            description=o.get("description", ""),
             effects=o["effects"],
             position=i,
             next_node_id=ids["node"][o["next"]] if o.get("next") else None,
@@ -199,9 +222,18 @@ def _decision(conn: Connection, v, ids: dict, n: dict) -> None:
         )
 
 
-def _questions(conn: Connection, v, ids: dict, set_type: str, questions: list) -> None:
+def _questions(
+    conn: Connection, v, ids: dict, set_type: str, questions: list, requires_all
+) -> None:
     qset = uuid4()
-    _insert(conn, "question_sets", id=qset, version_id=v, set_type=set_type)
+    _insert(
+        conn,
+        "question_sets",
+        id=qset,
+        version_id=v,
+        set_type=set_type,
+        requires_all_answers=requires_all,
+    )
     for i, q in enumerate(questions):
         qid = uuid4()
         assesses = ids["node"][q["assesses"]] if q.get("assesses") else None

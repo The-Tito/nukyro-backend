@@ -330,3 +330,16 @@ Lo más reciente va al final. Formato de cada entrada:
 - **Revisión:** `./scripts/verify` desde cero en `develop` `2973272`: SQL 312, unitarias 265, integración 465 y caja negra 90, sin fallos. Faltan 8 RF (RF-069, RF-081 a RF-087). El defecto 13 exige cambio de esquema; RET-07 (purga de solicitudes cerradas a los 12 meses) no está implementada.
 - **Decisiones:** D-41, el usuario fusiona los PR en GitHub y reemplaza D-11. KG v1.46.0.
 - **Evidencia:** `python3 context/validar_kg.py`; baseline igual a EV-06.
+
+## 2026-11-28 · Acceso y contenido del panel (T-23 y T-24)
+
+- D-42 registra la aprobación del usuario para estos trabajos. A-10 queda cerrada con edición del
+  borrador como documento. La API comparte el importador y la publicación de T-12.
+- Completados los pasos 1 a 4 del plan. El token de administrador habilita el panel y la bitácora
+  se escribe en la transacción de cada acción. Un borrador se crea, lee, reemplaza, valida, copia,
+  publica, retira o borra según su estado.
+- En la primera verificación, Docker excluyó `tests/demo_spec.py` del contexto de la imagen de
+  caja negra. Se corrigió la inclusión del archivo y se repitió la verificación desde cero.
+- `./scripts/verify` pasó con SQL 312, unitarias 265, integración 596 y caja negra 91. La auditoría
+  respaldó los cuatro criterios de cierre en `tests/trazabilidad-e7.md`. El KG v1.48.0 registra el
+  cierre delegado (D-32) de T-23 y T-24. El flujo ARCO de T-25 sigue pendiente.

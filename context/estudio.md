@@ -101,3 +101,17 @@ Se pierde el acceso al avance sin cuenta. Su desvinculación ocurre al cumplirse
 
 **¿Qué permite la publicación del código?**
 Los Términos permiten consultar el código en el repositorio oficial. Los permisos aplicables y la legislación rigen su reutilización (DOC-TYC11 §4).
+
+## T-23 y T-24 · Acceso administrativo y contenido
+
+**¿Qué habilita el panel y qué aporta la tabla de administradores?**
+El token validado acredita el grupo `admins`. La fila local permite atribuir las acciones y
+deshabilitar el acceso de un administrador (RF-081, ADR-002).
+
+**¿Qué pasa con la bitácora si falla un reemplazo?**
+El reemplazo se revierte y el error queda en el registro técnico. Las operaciones confirmadas
+registran su acción y los identificadores en la bitácora con detalle vacío (RF-087).
+
+**¿Qué versión usa una sesión al publicarse un nuevo borrador?**
+La sesión conserva la versión que fijó al inicio. Las sesiones nuevas usan la recién publicada
+(RF-083, RN-15).

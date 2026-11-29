@@ -1,6 +1,6 @@
 # E7 · Administración y ARCO: análisis y plan
 
-> Estado: propuesto el 2026-11-28, a la espera de la Puerta A. Tareas: T-23, T-24, T-25. Decisiones abiertas: A-08 a A-11. Aporta RF-069 y RF-081 a RF-087; con ellas los 87 RF quedarían comprobados en el alcance local.
+> Estado: Puerta A aprobada el 2026-11-28 para T-23 y T-24 (D-42). T-23 y T-24 comprobadas y cerradas por delegación (D-32). T-25 pendiente. Decisiones abiertas: A-08, A-09, A-11 y el efecto de la limitación en la encuesta (D-30). Aporta RF-069 y RF-081 a RF-087; con ellas los 87 RF quedarían comprobados en el alcance local.
 
 ## Objetivo
 
@@ -18,7 +18,7 @@ Que el equipo opere Nukyro sin SQL manual desde una API de administración (`/ap
 
 ## Dictamen
 
-**Con ajuste.** Sin regresión ni conflicto. Cambia el cómo: el esquema se modifica (defecto 13, con pruebas SQL primero en rojo), T-25 incluye la purga de solicitudes cerradas (RET-07) y T-24 y T-25 esperan decisiones del usuario (A-08 a A-11). T-23 puede empezar sin esperarlas.
+**Con ajuste.** La verificación de referencia pasó. El plan de ARCO se ajusta: el esquema se modifica (defecto 13, con pruebas SQL primero en rojo) y T-25 incluye la purga de solicitudes cerradas (RET-07). D-42 aprueba T-23 y T-24. T-25 espera las decisiones de ARCO.
 
 ## Análisis
 
@@ -30,7 +30,7 @@ Que el equipo opere Nukyro sin SQL manual desde una API de administración (`/ap
 - Recomendación: lo anterior. Riesgo: que `detail` filtre datos personales; se prueba con un contrato de claves y una búsqueda de patrones.
 
 **T-24 · API de contenido (RF-082 a RF-084).** La decisión es A-10.
-- **Opción 1 (recomendada): el borrador como documento.** `PUT` reemplaza todo el contenido del borrador con el mismo formato que ya usa el importador (`spec`: objetivos, nodos, decisiones, reglas, referencias, preguntas), en una transacción. Las claves son estables (ADR-001) y las referencias internas se validan juntas, sin estados intermedios inválidos. Reutiliza `import_draft` y `validate`.
+- **Opción 1 (recomendada): el borrador como documento.** `PUT` reemplaza todo el contenido del borrador con el mismo formato que ya usa el importador (`spec`: objetivos, nodos, decisiones, reglas, referencias, preguntas), en una transacción. Las claves son estables (ADR-001) y la escritura valida juntas las referencias entre filas. El panel comparte la escritura del importador y la validación de publicación con P12.
 - **Opción 2: CRUD por cada elemento.** Más de 40 rutas y validación en cada paso. Conviene hasta que A-01 defina qué necesita la interfaz.
 - Rutas: listar y leer escenarios y versiones; crear escenario con su borrador; crear borrador desde la versión publicada (copiar, RF-084); reemplazar borrador; validar sin publicar (RF-066); publicar (reutiliza `publish`, que retira la anterior, RF-083); retirar sin borrar (RF-084); borrar un borrador (RN-17).
 - Reglas que ya impone la base y que la API traduce a 409: un solo borrador y una sola publicada por escenario (RN-16), lo publicado no se edita (trigger), ciclo `draft → published → retired`. Retirar la única versión publicada deja al escenario sin versión jugable para sesiones nuevas; se permite y se devuelve en la respuesta.
@@ -47,13 +47,13 @@ Que el equipo opere Nukyro sin SQL manual desde una API de administración (`/ap
 - Reproducir primero el defecto 13 en rojo (una solicitud ejecutada sin verificación ni regla de limitación), luego corregirlo (`bd/pruebas/evidencia-rojo.md`).
 - Riesgos: el documento de identidad es un dato personal sensible y vive poco tiempo; la descripción de la solicitud es texto libre del solicitante (límite de longitud y 12 meses de conservación); borrar el archivo y confirmar la base no son atómicos (se resuelve con el borrado idempotente).
 
-**Decisiones abiertas para la Puerta A**
+**Decisiones para la Puerta A**
 
 | Id | Pregunta | Recomendación | Bloquea |
 |---|---|---|---|
 | A-08 | ¿Qué calendario oficial de días inhábiles se usa y para qué años? (D-30 dice «oficial» sin fuente.) | Que el usuario entregue la lista de fechas; el sistema la carga como datos. Mientras tanto, solo fines de semana y fechas ficticias en las pruebas. | T-25, cierre de plazos |
 | A-09 | ¿La prevención de 10 días suspende o reinicia el plazo de 20? ¿Cuánto dura la ampliación única? (RF-085 no lo dice.) | Seguir el régimen aplicable que confirme el usuario. Por defecto: la ampliación suma un periodo igual al plazo que amplía. | T-25 |
-| A-10 | Granularidad de la API de contenido. | Opción 1, el borrador como documento. | T-24 |
+| A-10 | Granularidad de la API de contenido. | Aprobada la opción 1, el borrador como documento (D-42). | Resuelta |
 | A-11 | Almacén y límites del documento de identidad. | Archivo local; PDF, JPG o PNG; hasta 5 MB; comprobación de firma del archivo. | T-25 |
 
 ## Criterios por RF
@@ -100,7 +100,7 @@ Esquema (T-25, con las pruebas SQL primero en rojo): tres columnas de verificaci
 | 2 | T-24: exportar el borrador como documento y comparar con la entrada | Función de exportación y prueba de ida y vuelta | Viaje de ida y vuelta idéntico |
 | 3 | T-24: rutas de lectura, creación, copia, reemplazo y validación | Rutas del contrato | Casos de RF-082 y RF-084 |
 | 4 | T-24: publicar, retirar y borrar borrador | Rutas del contrato | Un escenario creado solo por API se juega completo con la API de participantes |
-| 5 | T-25 (tras A-08 y A-09): defecto 13 en rojo y migración del esquema | Pruebas SQL, columnas, calendario y guarda | Rojo y luego verde, sin romper las 312 pruebas SQL |
+| 5 | T-25 (tras aprobar su Puerta A): defecto 13 en rojo y migración del esquema | Pruebas SQL, columnas, calendario y guarda | Rojo y luego verde, sin romper las 312 pruebas SQL |
 | 6 | T-25: calendario hábil y plazos con fecha inyectable | Servicio de plazos | Fronteras de 10, 15 y 20 días, fines de semana, inhábiles y ampliación |
 | 7 | T-25: registro, listado y transiciones | Rutas del contrato | Transiciones válidas e inválidas, concurrencia |
 | 8 | T-25: ejecución de los seis derechos y almacén de documentos | Rutas `execute` e `identity-document` | Cada derecho en su plazo límite; al cerrar no queda archivo |
@@ -109,8 +109,17 @@ Esquema (T-25, con las pruebas SQL primero en rojo): tres columnas de verificaci
 
 ## Puerta A
 
-Pendiente. Qué se aprueba: los criterios de T-23 a T-25 (fijos una vez aprobados), A-10 y A-11, y la respuesta del usuario a A-08 y A-09. D-24 no delega textos legales ni plazos del régimen, así que mientras A-08 y A-09 no tengan respuesta el asistente puede construir los pasos 1 a 4 (T-23 y T-24) y debe detenerse antes del paso 5. Permisos: ninguno nuevo; Docker local, sin AWS ni gasto. Quién y cuándo: el usuario.
+Aprobada el 2026-11-28 para los criterios de T-23 y T-24 y la opción 1 de A-10 (D-42). Se habilitan los pasos 1 a 4. Los pasos de T-25 esperan A-08, A-09, A-11 y la confirmación del efecto de la limitación (D-30). La verificación se hace en Docker local.
 
 ## Puerta B
 
-Pendiente. Evidencia: EV-07 con `./scripts/verify` desde una base vacía, trazabilidad de los 8 RF, auditoría en la sesión sin hallazgos que bloqueen y escaneos limpios. Lo no probado: Cognito y S3 reales, la interfaz del panel y los efectos legales de los plazos.
+Pendiente de T-25. Evidencia prevista: EV-07 con `./scripts/verify` desde una base vacía, trazabilidad de los 8 RF, auditoría en la sesión sin hallazgos que bloqueen y escaneos limpios. Lo no probado: Cognito y S3 reales, la interfaz del panel y los efectos legales de los plazos.
+
+## Verificación de T-23 y T-24
+
+`./scripts/verify` terminó desde una base vacía con 312 comprobaciones SQL, 265 pruebas unitarias,
+596 de integración y 91 de caja negra. El recorrido por HTTPS completó un escenario creado por
+el panel después de que su versión fuera reemplazada y retirada. La
+[trazabilidad](../../tests/trazabilidad-e7.md) registra los casos de acceso, rollback, publicación,
+copia concurrente y purga de la bitácora. La auditoría de los cuatro criterios de cierre de T-23
+y T-24 los encontró respaldados. La revisión humana sigue pendiente (D-32).

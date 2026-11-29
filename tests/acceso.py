@@ -8,14 +8,32 @@ de CSRF y de cuenta bloqueada (`tests/integration/test_aislamiento.py`).
 - ENTRADA: sin credenciales crea un participante nuevo y solo suyo; con ellas, usa el propio.
 - PROPIA: el recurso es de quien llama y la ruta no recibe el id de otra persona. El caso de acceso
   ajeno es que cada quien ve lo suyo y nada más.
+- ADMIN: requiere el grupo de administradores, nunca credenciales de participante.
 - SESION: lleva `session_id`; lo ajeno y lo inexistente dan 404.
 """
 
-PUBLICA, ENTRADA, PROPIA, SESION = "publica", "entrada", "propia", "sesion"
+PUBLICA, ENTRADA, PROPIA, SESION, ADMIN = "publica", "entrada", "propia", "sesion", "admin"
 
 ACCEPT = {"age_confirmed": True, "privacy_notice_version": "DEMO-1", "terms_version": "DEMO-1"}
 SCENARIO = {"scenario_key": "DEMO-BECAS", "self_reported_first": True}
 S = "/api/v1/sessions/{session_id}"
+A = "/api/v1/admin"
+V = A + "/scenario-versions/{version_id}"
+ADMIN_IDS = {
+    "scenario_id": "00000000-0000-4000-8000-000000000000",
+    "version_id": "00000000-0000-4000-8000-000000000000",
+}
+SPEC = {
+    "key": "prueba-acceso",
+    "title": "Prueba de acceso",
+    "introduction": "",
+    "objectives": [],
+    "variables": [],
+    "references": [],
+    "nodes": [],
+    "rules": [],
+    "question_sets": {},
+}
 
 # (método, ruta) -> (tipo, cuerpo de una petición válida en forma). {question_key} y {option_key}
 # se completan con los del pre-test de la sesión de quien consulta.
@@ -45,6 +63,16 @@ RUTAS = {
     ("GET", S + "/survey"): (SESION, None),
     ("POST", S + "/survey"): (SESION, {"usefulness": 3}),
     ("GET", S + "/summary"): (SESION, None),
+    ("GET", A + "/me"): (ADMIN, None),
+    ("GET", A + "/scenarios"): (ADMIN, None),
+    ("POST", A + "/scenarios"): (ADMIN, SPEC),
+    ("POST", A + "/scenarios/{scenario_id}/draft"): (ADMIN, None),
+    ("GET", V): (ADMIN, None),
+    ("PUT", V): (ADMIN, SPEC),
+    ("POST", V + "/validate"): (ADMIN, None),
+    ("POST", V + "/publish"): (ADMIN, None),
+    ("POST", V + "/retire"): (ADMIN, None),
+    ("DELETE", V): (ADMIN, None),
 }
 
 

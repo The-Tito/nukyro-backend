@@ -2,10 +2,11 @@
 
 import inspect
 
-from acceso import ENTRADA, PROPIA, PUBLICA, RUTAS, SESION, rutas_de
+from acceso import ADMIN, ENTRADA, PROPIA, PUBLICA, RUTAS, SESION, rutas_de
 from fastapi.routing import APIRoute
 
 from nukyro.main import create_app
+from nukyro.modules.admin.access import require_admin_identity
 
 
 def api_routes(routes):
@@ -48,6 +49,12 @@ def test_toda_ruta_que_no_es_publica_autentica_en_su_manejador():
     reales = rutas_reales()
     for key, (tipo, _body) in RUTAS.items():
         if tipo == PUBLICA:
+            continue
+        if tipo == ADMIN:
+            assert any(
+                dependency.call is require_admin_identity
+                for dependency in reales[key].dependant.dependencies
+            ), key
             continue
         source = inspect.getsource(reales[key].endpoint)
         assert "authenticate(" in source or "require_identity(" in source, key

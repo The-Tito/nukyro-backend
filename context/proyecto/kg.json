@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.46.0",
+    "version": "1.48.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -337,6 +337,16 @@
         "version": "1.46.0",
         "fecha": "2026-11-28",
         "cambio": "E7 planeada (propuesta, Puerta A pendiente): A-08 a A-11 abiertas. D-41: el usuario fusiona los PR en GitHub y reemplaza D-11."
+      },
+      {
+        "version": "1.47.0",
+        "fecha": "2026-11-28",
+        "cambio": "D-42: Puerta A de E7 aprobada para T-23 y T-24; A-10 tomada. T-25 permanece pendiente."
+      },
+      {
+        "version": "1.48.0",
+        "fecha": "2026-11-28",
+        "cambio": "Cierre delegado de T-23 y T-24 (D-32, D-42) con verificación local y trazabilidad. E7 en curso, T-25 pendiente."
       }
     ]
   },
@@ -487,8 +497,8 @@
     ]
   },
   "estadisticas": {
-    "nodos": 515,
-    "aristas": 883,
+    "nodos": 516,
+    "aristas": 886,
     "conflictos": 21,
     "conflictos_por_estado": {
       "resuelto": 19,
@@ -508,7 +518,7 @@
       "ConjuntoPrincipios": 1,
       "Contacto": 1,
       "Cookie": 2,
-      "Decision": 67,
+      "Decision": 68,
       "Degradado": 2,
       "Descargo": 4,
       "DisenoEvaluacion": 1,
@@ -7500,10 +7510,20 @@
           "seccion": "plan del backend propuesto por el asistente, aprobado por el usuario"
         }
       ],
-      "estado": "pendiente",
+      "estado": "en_curso",
       "fecha": "2026-11-22",
       "ruta": "context/plan.md",
-      "buscar": "| E7 |"
+      "buscar": "| E7 |",
+      "puerta_a": {
+        "estado": "aprobada",
+        "fecha": "2026-11-28",
+        "decision": "D-42",
+        "plan": "context/etapas/etapa-7.md",
+        "alcance": [
+          "T-23",
+          "T-24"
+        ]
+      }
     },
     {
       "id": "E8",
@@ -7874,10 +7894,12 @@
           "seccion": "plan del backend propuesto por el asistente, aprobado por el usuario"
         }
       ],
-      "estado": "pendiente",
-      "fecha": "2026-11-22",
+      "estado": "cerrada",
+      "fecha": "2026-11-28",
       "ruta": "context/plan.md",
-      "buscar": "### T-23 ·"
+      "buscar": "### T-23 ·",
+      "nota": "Cierre delegado (D-32). La API exige el grupo admins y guarda la acción y los identificadores en la bitácora. RF-087 se completa con las acciones ARCO en T-25.",
+      "evidencia": "tests/trazabilidad-e7.md"
     },
     {
       "id": "T-24",
@@ -7894,10 +7916,12 @@
           "seccion": "plan del backend propuesto por el asistente, aprobado por el usuario"
         }
       ],
-      "estado": "pendiente",
-      "fecha": "2026-11-22",
+      "estado": "cerrada",
+      "fecha": "2026-11-28",
       "ruta": "context/plan.md",
-      "buscar": "### T-24 ·"
+      "buscar": "### T-24 ·",
+      "nota": "Cierre delegado (D-32). Borrador como documento (A-10, D-42). Un escenario creado por la API se juega hasta completar las evaluaciones.",
+      "evidencia": "tests/trazabilidad-e7.md"
     },
     {
       "id": "T-25",
@@ -8699,8 +8723,8 @@
       "id": "A-10",
       "tipo": "Decision",
       "nombre": "Granularidad de la API de contenido",
-      "texto": "Opción 1 (recomendada): el borrador se reemplaza como un documento con el formato del importador. Opción 2: rutas por cada elemento, más de 40, hasta que A-01 defina qué necesita la interfaz.",
-      "estado": "abierta",
+      "texto": "La API reemplaza el borrador como documento completo con el formato del importador, en una sola transacción.",
+      "estado": "cerrada",
       "fecha": "2026-11-28",
       "ruta": "context/decisiones.md",
       "buscar": "| A-10 |",
@@ -8708,8 +8732,13 @@
         {
           "doc": "E7",
           "seccion": "context/etapas/etapa-7.md"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-28"
         }
-      ]
+      ],
+      "quien": "usuario"
     },
     {
       "id": "A-11",
@@ -8744,6 +8773,24 @@
         }
       ],
       "cita": "a partir de ahora yo fusiono los PRs directamente en github"
+    },
+    {
+      "id": "D-42",
+      "tipo": "Decision",
+      "nombre": "Puerta A parcial de E7",
+      "texto": "Aprueba la Puerta A de E7 para T-23 y T-24, con el borrador como documento completo (A-10). T-25 sigue pendiente de A-08, A-09, A-11 y de confirmar cómo se aplica la limitación de D-30.",
+      "quien": "usuario",
+      "estado": "tomada",
+      "fecha": "2026-11-28",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-42 |",
+      "cita": "avanza con eso",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-28"
+        }
+      ]
     }
   ],
   "aristas": [
@@ -13157,11 +13204,6 @@
       "destino": "RF-082"
     },
     {
-      "origen": "A-10",
-      "relacion": "depende_de",
-      "destino": "A-01"
-    },
-    {
       "origen": "A-11",
       "relacion": "afecta",
       "destino": "T-25"
@@ -13180,6 +13222,26 @@
       "origen": "D-41",
       "relacion": "depende_de",
       "destino": "D-40"
+    },
+    {
+      "origen": "D-42",
+      "relacion": "afecta",
+      "destino": "E7"
+    },
+    {
+      "origen": "D-42",
+      "relacion": "afecta",
+      "destino": "T-23"
+    },
+    {
+      "origen": "D-42",
+      "relacion": "afecta",
+      "destino": "T-24"
+    },
+    {
+      "origen": "D-42",
+      "relacion": "afecta",
+      "destino": "A-10"
     }
   ],
   "conflictos": [
