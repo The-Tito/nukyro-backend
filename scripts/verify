@@ -83,7 +83,9 @@ if [[ ! -f "$SQL_RUNNER" ]]; then
   echo "No existe $SQL_RUNNER: las pruebas SQL no se pueden omitir" >&2
   exit 1
 fi
-bash "$SQL_RUNNER" 2>&1 | tee "$TMP/sql.out"
+# GUARDAR conserva el detalle de cada suite: la matriz lee de ahí cada «PASS <id>» (T-26)
+GUARDAR="$TMP/sql-logs" bash "$SQL_RUNNER" 2>&1 | tee "$TMP/sql.out"
+cat "$TMP"/sql-logs/*.log > "$TMP/sql-detalle.out"
 # El ejecutor sale con error si algo falla; además se exige el resumen de las tres suites sin FAIL
 suites="$(grep -cE '^-- [a-z]+: [0-9]+ PASS, 0 FAIL ' "$TMP/sql.out" || true)"
 if [[ "$suites" -ne 3 ]]; then
@@ -100,7 +102,7 @@ run_pytest integration uv run --frozen pytest tests/integration
 run_pytest blackbox "${COMPOSE[@]}" --profile test run --rm -T --build -e PYTEST_ADDOPTS=-rp blackbox
 
 step "matriz de aceptación (T-26)"
-python3 scripts/matriz.py "$TMP/sql.out" "$TMP/unit.out" "$TMP/integration.out" "$TMP/blackbox.out" | tee "$TMP/matriz.out"
+python3 scripts/matriz.py "$TMP/sql-detalle.out" "$TMP/unit.out" "$TMP/integration.out" "$TMP/blackbox.out" | tee "$TMP/matriz.out"
 
 echo
 echo "== verify OK"
