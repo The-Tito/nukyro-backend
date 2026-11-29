@@ -6,7 +6,7 @@ Vista del KG: si difieren, manda el KG. E0 y E1 aprobadas con D-12; E2 a E8, con
 
 - **Se entrega:** el backend y la base de datos del MVP 1.0 (FUN-01 a FUN-11), funcionales en Docker local (D-15), y su documentación.
 - **Para quién:** estudiantes de TI mayores de 18 años; piloto de hasta 50 participantes y un escenario (DEC-VOLUMEN).
-- **Fuera de este plan:** FA-01 a FA-23, interfaz y panel visual (A-01), AWS y Cognito real (CA-01), correos (CA-02), contenido real (CA-03) y piloto.
+- **Fuera de este plan:** FA-01 a FA-23, interfaz y panel visual (otro integrante, D-48), AWS y Cognito real (CA-01), correos (CA-02), contenido real (CA-03) y piloto.
 - **Sin fechas** por ahora (D-16).
 
 ## Etapas

@@ -379,3 +379,9 @@ Lo más reciente va al final. Formato de cada entrada:
 - **T-28:** `GUIA-LOCAL.md`, `contrato/openapi.json` comprobado en `verify` y recorrido guiado de 16 pasos (A-14, D-46).
 - **EV-08:** `verify` dos veces desde un clon limpio en `1af9b8f`: sql=359, unit=288, integration=785, blackbox=91.
 - **Decisiones:** D-46 y D-47. KG v1.53.0. Release a `main` pendiente del usuario.
+
+## 2026-11-29 · Frontend de otro integrante, guía de integración y release 1.0.0
+- **Revisión del frontend:** `nukyro-frontend` (rama `dev`, PR #13, `6df04c5`) tiene 15 vistas con datos fijos y ninguna llamada a la API. Choques con el backend: correo y contraseña en lugar del token del proveedor (D-35), una sola casilla frente a las tres de RF-073, un `textarea` de reflexión libre (D-06) y el desenlace fijo en el cliente. Falta la vista de la evaluación `causal`.
+- **Resultado:** `contrato/INTEGRACION-FRONTEND.md`, con las reglas, la conexión en el mismo origen (CSRF y cookie `__Host-`), el mapa de vistas a rutas, los problemas y el orden sugerido. La configuración local con `rewrites` de Next.js no está probada y así se declara.
+- **Decisiones:** D-48 (frontend de otro integrante; cierra A-01) y D-49 (release 1.0.0). Versión 1.0.0 en `pyproject.toml` y `uv.lock`. KG v1.54.0.
+- **Evidencia:** `python3 context/validar_kg.py` y `python3 context/pruebas/probar_validador.py`.

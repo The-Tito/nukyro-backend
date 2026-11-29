@@ -96,4 +96,4 @@ nunca en el repositorio.
 ## 7. Qué no está probado
 
 AWS (RDS, S3) y Cognito real se simulan en local (D-15). La interfaz y el panel gráfico dependen del
-frontend (A-01). Los efectos legales de los plazos de ARCO son una interpretación declarada (D-45, S-05).
+frontend, que lleva otro integrante (D-48; ver `contrato/INTEGRACION-FRONTEND.md`). Los efectos legales de los plazos de ARCO son una interpretación declarada (D-45, S-05).

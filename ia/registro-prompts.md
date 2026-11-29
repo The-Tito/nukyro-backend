@@ -191,3 +191,10 @@ verificación local y auditoría de criterios en `tests/trazabilidad-e7.md`.
 - Imágenes por digest, Dependabot, `GUIA-LOCAL.md`, `contrato/openapi.json` y `scripts/recorrido.py`.
 - EV-08 y E8 cerrada. KG v1.53.0.
 **Revisión humana:** el usuario aprobó la Puerta A y delegó el recorrido. Quedan pendientes la Puerta B delegada, D-47 (modelo de carga) y el release a `main`.
+
+## 2026-11-29 · Cierre de sesión, guía para el frontend y release 1.0.0 (D-48, D-49)
+
+**Modelo:** Claude Opus 5.5 (claude-opus-5-5), Claude Code, sesión principal sin agentes (D-33).
+**Prompt:** «/cerrar en el backend», luego «revisa el repositorio del frontend ya tiene avances y no me corresponde a mi trabajarlo, a mi el backend» y «sí, regístralo en el KG y cierra A-01, en este momento ya esta finalizado el backend? si es asi realiza el relaese completo, y crea un documento que indique a mi compañero lo faltante o problemas que tiene con respecto al backend […]».
+**Resultado:** HANDOFF e HISTORIAL al día. Revisión de solo lectura de `nukyro-frontend`. D-48 y D-49, A-01 cerrada y KG v1.54.0. `contrato/INTEGRACION-FRONTEND.md`. Rama `release/1.0.0` con PR a `main` y a `develop`.
+**Revisión humana:** pendiente. El usuario fusiona los PR del release y alguien del equipo revisa la guía con quien lleva el frontend.
