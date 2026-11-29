@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.48.0",
+    "version": "1.49.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -347,6 +347,11 @@
         "version": "1.48.0",
         "fecha": "2026-11-28",
         "cambio": "Cierre delegado de T-23 y T-24 (D-32, D-42) con verificación local y trazabilidad. E7 en curso, T-25 pendiente."
+      },
+      {
+        "version": "1.49.0",
+        "fecha": "2026-11-29",
+        "cambio": "D-43: reglas de ARCO investigadas en la LFPDPPP, su Reglamento y el acuerdo de la SABG; cierra A-08, A-09 y A-11 y aprueba la Puerta A de T-25. D-44: el nombre del usuario en el historial no es problema; cierra A-04 y reemplaza D-26 y D-40. A-05 cerrada, S-02 confirmado, S-05 nuevo."
       }
     ]
   },
@@ -497,8 +502,8 @@
     ]
   },
   "estadisticas": {
-    "nodos": 516,
-    "aristas": 886,
+    "nodos": 521,
+    "aristas": 903,
     "conflictos": 21,
     "conflictos_por_estado": {
       "resuelto": 19,
@@ -518,7 +523,7 @@
       "ConjuntoPrincipios": 1,
       "Contacto": 1,
       "Cookie": 2,
-      "Decision": 68,
+      "Decision": 70,
       "Degradado": 2,
       "Descargo": 4,
       "DisenoEvaluacion": 1,
@@ -535,7 +540,7 @@
       "Gesto": 5,
       "GrupoRequerimientos": 8,
       "Hipotesis": 7,
-      "Ley": 1,
+      "Ley": 3,
       "Licencia": 1,
       "Logotipo": 1,
       "Marca": 1,
@@ -563,7 +568,7 @@
       "RequerimientoInterfaz": 18,
       "RequerimientoNoFuncional": 19,
       "Rol": 2,
-      "Supuesto": 4,
+      "Supuesto": 5,
       "Tarea": 28,
       "Tipografia": 1,
       "TonoVoz": 1
@@ -7213,7 +7218,7 @@
       "tipo": "Supuesto",
       "nombre": "Copia externa de los documentos locales",
       "texto": "Los documentos que solo existen en local (D-09) tienen una copia fuera de esta máquina.",
-      "estado": "por_verificar",
+      "estado": "confirmado",
       "fecha": "2026-11-22",
       "ruta": "context/supuestos.md",
       "buscar": "| S-02 |",
@@ -7221,8 +7226,13 @@
         {
           "doc": "D-09",
           "seccion": "respaldo por otro medio, sin comprobar"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
         }
-      ]
+      ],
+      "evidencia": "El usuario confirmó el 2026-11-29 que existe la copia externa; no se registra dónde."
     },
     {
       "id": "D-15",
@@ -7516,13 +7526,15 @@
       "buscar": "| E7 |",
       "puerta_a": {
         "estado": "aprobada",
-        "fecha": "2026-11-28",
-        "decision": "D-42",
+        "fecha": "2026-11-29",
+        "decision": "D-43",
         "plan": "context/etapas/etapa-7.md",
         "alcance": [
           "T-23",
-          "T-24"
-        ]
+          "T-24",
+          "T-25"
+        ],
+        "decision_previa": "D-42"
       }
     },
     {
@@ -7940,7 +7952,7 @@
           "seccion": "plan del backend propuesto por el asistente, aprobado por el usuario"
         }
       ],
-      "estado": "pendiente",
+      "estado": "en_curso",
       "fecha": "2026-11-22",
       "ruta": "context/plan.md",
       "buscar": "### T-25 ·"
@@ -8210,7 +8222,7 @@
       "nombre": "Excepción del commit de fusión del PR #10",
       "texto": "El commit e8dbae5, fusionado por el usuario con el botón de GitHub, expone datos de su perfil. El usuario decidió dejarlo: no se reescribe develop. Es la primera excepción (la segunda es D-40) a D-09 y D-10; el escáner previo al push excluye solo ese commit (^e8dbae5) y lo anterior, ya revisado. El asistente sigue creando y fusionando los PR (D-11), sin botón.",
       "quien": "usuario",
-      "estado": "tomada",
+      "estado": "reemplazada",
       "fecha": "2026-11-22",
       "ruta": "context/decisiones.md",
       "buscar": "| D-26 |",
@@ -8347,8 +8359,8 @@
       "id": "A-04",
       "tipo": "Decision",
       "nombre": "Release a main con el commit expuesto",
-      "texto": "El release aprobado (D-27) llevaría e8dbae5 (D-26) y 0c85f8c (D-40), con datos personales, a main, que hoy no los tiene. Falta que el usuario elija: fusionar con esa consecuencia, publicar en main solo el árbol sin ese historial, o no hacer release.",
-      "estado": "abierta",
+      "texto": "Cerrada por D-44: el release a main se hace fusionando develop con su historial, incluidos e8dbae5 y 0c85f8c. El usuario acepta que su nombre y correo aparezcan en el historial público. Hacer el release se sigue preguntando (D-41).",
+      "estado": "cerrada",
       "fecha": "2026-11-22",
       "ruta": "context/decisiones.md",
       "buscar": "| A-04 |",
@@ -8356,15 +8368,20 @@
         {
           "doc": "D-26",
           "seccion": "consecuencia no prevista al aprobar el release"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
         }
-      ]
+      ],
+      "quien": "usuario"
     },
     {
       "id": "A-05",
       "tipo": "Decision",
       "nombre": "Preguntas de opción de la encuesta",
-      "texto": "EVAL-DISENO cambia las preguntas abiertas (decisiones difíciles, consecuencias poco claras) por opciones predefinidas, pero el modelo aprobado solo guarda seis escalas. Recomendación: dejar las seis escalas; agregar preguntas es recabar datos nuevos.",
-      "estado": "abierta",
+      "texto": "Cerrada: se conservan las seis escalas de la encuesta; no se agregan preguntas de opción (no se recaban datos nuevos).",
+      "estado": "cerrada",
       "fecha": "2026-11-22",
       "ruta": "context/decisiones.md",
       "buscar": "| A-05 |",
@@ -8372,8 +8389,13 @@
         {
           "doc": "EVAL-DISENO",
           "seccion": "encuesta frente a survey_responses"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
         }
-      ]
+      ],
+      "quien": "usuario"
     },
     {
       "id": "EV-04",
@@ -8676,7 +8698,7 @@
       "nombre": "Excepción del commit de fusión del PR #24",
       "texto": "El commit 0c85f8c («Merge pull request #24», T-22), fusionado con el botón de GitHub, expone nombre y correo del perfil del usuario en el remoto público. El usuario decidió dejarlo: no se reescribe develop. Es la segunda excepción a D-09 y D-10, junto con D-26; el escáner previo al push excluye también ese commit (^0c85f8c) y lo anterior, ya revisado. Se mantiene la regla: el asistente fusiona en local con git merge --no-ff, nunca con el botón ni con gh pr merge (D-11).",
       "quien": "usuario",
-      "estado": "tomada",
+      "estado": "reemplazada",
       "fecha": "2026-11-28",
       "ruta": "context/decisiones.md",
       "buscar": "| D-40 |",
@@ -8691,8 +8713,8 @@
       "id": "A-08",
       "tipo": "Decision",
       "nombre": "Calendario de días inhábiles de ARCO",
-      "texto": "D-30 pide el calendario oficial de días inhábiles sin decir cuál ni para qué años. Recomendación: el usuario entrega la lista de fechas y el sistema la carga como datos; mientras tanto solo fines de semana y fechas ficticias en pruebas.",
-      "estado": "abierta",
+      "texto": "Cerrada por D-43. El usuario delegó la elección en el asistente. Calendario: el acuerdo de días inhábiles de la Secretaría Anticorrupción y Buen Gobierno (ACU-SABG-2026), por la supletoriedad de la LFPA (LFPDPPP art. 4; LFPA art. 28). Se carga como datos en non_business_days. Donde no haya acuerdo publicado (diciembre de 2026 en adelante, al 2026-11-29) solo cuentan sábados y domingos y el sistema marca el calendario como incompleto.",
+      "estado": "cerrada",
       "fecha": "2026-11-28",
       "ruta": "context/decisiones.md",
       "buscar": "| A-08 |",
@@ -8700,15 +8722,20 @@
         {
           "doc": "E7",
           "seccion": "context/etapas/etapa-7.md"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
         }
-      ]
+      ],
+      "quien": "usuario"
     },
     {
       "id": "A-09",
       "tipo": "Decision",
       "nombre": "Prevención y ampliación de plazos de ARCO",
-      "texto": "RF-085 no dice si la prevención de 10 días suspende o reinicia el plazo de 20, ni cuánto dura la ampliación única. Recomendación: seguir el régimen aplicable que confirme el usuario; por defecto, la ampliación suma un periodo igual al plazo que amplía.",
-      "estado": "abierta",
+      "texto": "Cerrada por D-43. Plazos en días hábiles (LFPDPPP art. 3 fr. VIII): 20 para comunicar la determinación desde la recepción y 15 para hacerla efectiva desde la respuesta (art. 31); cada uno se amplía una sola vez por un periodo igual, con justificación notificada dentro del plazo original (art. 31; Reglamento art. 97). Requerimiento de información: una vez, dentro de los 5 días siguientes a la recepción; el titular tiene 10 días; sin respuesta, la solicitud se tiene por no presentada; si responde, el plazo de 20 se interrumpe y vuelve a correr completo al día siguiente (Reglamento arts. 95 y 96).",
+      "estado": "cerrada",
       "fecha": "2026-11-28",
       "ruta": "context/decisiones.md",
       "buscar": "| A-09 |",
@@ -8716,8 +8743,13 @@
         {
           "doc": "E7",
           "seccion": "context/etapas/etapa-7.md"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
         }
-      ]
+      ],
+      "quien": "usuario"
     },
     {
       "id": "A-10",
@@ -8744,8 +8776,8 @@
       "id": "A-11",
       "tipo": "Decision",
       "nombre": "Almacén y límites del documento de identidad",
-      "texto": "Recomendación: archivo local detrás de una interfaz (D-15), PDF, JPG o PNG, hasta 5 MB, con comprobación de la firma del archivo; se borra al cerrar la solicitud (RF-086).",
-      "estado": "abierta",
+      "texto": "Cerrada por D-43: archivo local detrás de una interfaz (D-15), solo PDF, JPG o PNG, hasta 5 MB, con comprobación de la firma del archivo; se borra al cerrar la solicitud (RF-086).",
+      "estado": "cerrada",
       "fecha": "2026-11-28",
       "ruta": "context/decisiones.md",
       "buscar": "| A-11 |",
@@ -8753,8 +8785,13 @@
         {
           "doc": "E7",
           "seccion": "context/etapas/etapa-7.md"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
         }
-      ]
+      ],
+      "quien": "usuario"
     },
     {
       "id": "D-41",
@@ -8789,6 +8826,88 @@
         {
           "doc": "DECISION-USUARIO",
           "seccion": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "LEY-REG-LFPDPPP",
+      "tipo": "Ley",
+      "nombre": "Reglamento de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares",
+      "publicacion": "DOF 21-12-2011",
+      "jurisdiccion": "México",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LFPDPPP.pdf",
+      "texto": "Arts. 95 a 97: interrupción del plazo, requerimiento de información (5 y 10 días) y ampliación. Al 2026-11-29 no se encontró un reglamento nuevo de la ley de 2025; se aplica este en lo que no se oponga (supuesto S-05).",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "ACU-SABG-2026",
+      "tipo": "Ley",
+      "nombre": "Acuerdo por el que se dan a conocer los días del año 2026 que no se consideran hábiles por la Secretaría Anticorrupción y Buen Gobierno",
+      "publicacion": "DOF 27-11-2025",
+      "jurisdiccion": "México",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5774134&fecha=27%2F11%2F2025",
+      "texto": "Inhábiles en 2026, además de sábados y domingos: 1 al 6 de enero, 2 de febrero, 16 de marzo, 2 y 3 de abril, 1 y 5 de mayo, 16 de septiembre, 2 y 16 de noviembre. Diciembre de 2026 se dará a conocer por separado.",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "S-05",
+      "tipo": "Supuesto",
+      "nombre": "El Reglamento de 2011 sigue aplicando a la ley de 2025",
+      "texto": "Mientras no se publique un reglamento nuevo, los plazos de requerimiento y ampliación del Reglamento de 2011 aplican a la LFPDPPP de 2025. No se encontró publicación nueva al 2026-11-29. No es una opinión legal.",
+      "estado": "por_verificar",
+      "fecha": "2026-11-29",
+      "ruta": "context/supuestos.md",
+      "buscar": "| S-05 |",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "D-43",
+      "tipo": "Decision",
+      "nombre": "Reglas de ARCO y Puerta A de T-25",
+      "texto": "El usuario aprueba las reglas de ARCO de T-25 y con ello su Puerta A: calendario y plazos según A-08 y A-09; documento de identidad según A-11; «limitación» (D-30) conserva los datos y excluye a los participantes de la cuenta de reportes, estadísticas, encuesta y archivo agregado (exclude_from_stats), sin retirar lo ya anónimo (ADR-007). Se habilitan los pasos 5 a 9 de etapa-7.",
+      "quien": "usuario",
+      "estado": "tomada",
+      "fecha": "2026-11-29",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-43 |",
+      "cita": "sí a todo, a excepcion de A-04",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "D-44",
+      "tipo": "Decision",
+      "nombre": "El nombre del usuario en el historial no es problema",
+      "texto": "El usuario retira la restricción: que su nombre y correo aparezcan en commits de fusión o en el historial público no es un problema ni requiere excepciones. Reemplaza D-26 y D-40 y cierra A-04 (release a main con historial). Siguen vigentes D-09 para el contenido y los datos de otras personas, y D-10 para los commits del asistente (firma noreply).",
+      "quien": "usuario",
+      "estado": "tomada",
+      "fecha": "2026-11-29",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-44 |",
+      "cita": "quita esa regla de tener problemas si hago fusion y sale mi nombre, no hay problema",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
         }
       ]
     }
@@ -13242,6 +13361,91 @@
       "origen": "D-42",
       "relacion": "afecta",
       "destino": "A-10"
+    },
+    {
+      "origen": "D-43",
+      "relacion": "cierra",
+      "destino": "A-08"
+    },
+    {
+      "origen": "D-43",
+      "relacion": "cierra",
+      "destino": "A-09"
+    },
+    {
+      "origen": "D-43",
+      "relacion": "cierra",
+      "destino": "A-11"
+    },
+    {
+      "origen": "D-43",
+      "relacion": "concreta",
+      "destino": "D-30"
+    },
+    {
+      "origen": "D-43",
+      "relacion": "afecta",
+      "destino": "E7"
+    },
+    {
+      "origen": "D-43",
+      "relacion": "afecta",
+      "destino": "T-25"
+    },
+    {
+      "origen": "D-43",
+      "relacion": "depende_de",
+      "destino": "D-42"
+    },
+    {
+      "origen": "D-43",
+      "relacion": "se_basa_en",
+      "destino": "LEY-LFPDPPP"
+    },
+    {
+      "origen": "D-43",
+      "relacion": "se_basa_en",
+      "destino": "LEY-REG-LFPDPPP"
+    },
+    {
+      "origen": "D-43",
+      "relacion": "se_basa_en",
+      "destino": "ACU-SABG-2026"
+    },
+    {
+      "origen": "D-43",
+      "relacion": "depende_de",
+      "destino": "S-05"
+    },
+    {
+      "origen": "D-44",
+      "relacion": "cierra",
+      "destino": "A-04"
+    },
+    {
+      "origen": "D-44",
+      "relacion": "reemplaza",
+      "destino": "D-26"
+    },
+    {
+      "origen": "D-44",
+      "relacion": "reemplaza",
+      "destino": "D-40"
+    },
+    {
+      "origen": "D-44",
+      "relacion": "afecta",
+      "destino": "D-41"
+    },
+    {
+      "origen": "D-44",
+      "relacion": "afecta",
+      "destino": "D-09"
+    },
+    {
+      "origen": "LEY-REG-LFPDPPP",
+      "relacion": "desarrolla",
+      "destino": "LEY-LFPDPPP"
     }
   ],
   "conflictos": [

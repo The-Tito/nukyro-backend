@@ -343,3 +343,9 @@ Lo más reciente va al final. Formato de cada entrada:
 - `./scripts/verify` pasó con SQL 312, unitarias 265, integración 596 y caja negra 91. La auditoría
   respaldó los cuatro criterios de cierre en `tests/trazabilidad-e7.md`. El KG v1.48.0 registra el
   cierre delegado (D-32) de T-23 y T-24. El flujo ARCO de T-25 sigue pendiente.
+
+## 2026-11-29 · Reglas de ARCO y Puerta A de T-25
+
+- **Investigación (A-08, A-09):** texto vigente de la LFPDPPP (DOF 20-03-2025, última reforma 14-11-2025), arts. 3 fr. VIII, 4 y 31; Reglamento de 2011, arts. 95 a 97; acuerdo de días inhábiles de 2026 de la SABG (DOF 27-11-2025). No se encontró reglamento nuevo ni acuerdo para diciembre de 2026 o 2027 (S-05).
+- **Decisiones:** D-43 (reglas de ARCO y Puerta A de T-25; cierra A-08, A-09 y A-11; la limitación queda como en D-30). D-44 (el nombre del usuario en el historial no es problema; cierra A-04 y reemplaza D-26 y D-40). A-05 cerrada con las seis escalas. S-02 confirmado. KG v1.49.0.
+- **Evidencia:** `python3 context/validar_kg.py` y `python3 context/pruebas/probar_validador.py` en verde.

@@ -328,7 +328,7 @@ Del 2 al 9: reproducidos y corregidos en la base (`bd/pruebas/evidencia-rojo.md`
 
 ### T-25 · API de derechos ARCO
 - Etapa: E7
-- Estado: pendiente
+- Estado: en_curso
 - Entregable: solicitudes, plazos, verificación y documentos
 - Criterios de cierre:
   - el usuario decidió el calendario, la limitación y la verificación manual
