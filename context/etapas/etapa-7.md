@@ -1,6 +1,6 @@
 # E7 · Administración y ARCO: análisis y plan
 
-> Estado: Puerta A aprobada el 2026-11-28 para T-23 y T-24 (D-42). T-23 y T-24 comprobadas y cerradas por delegación (D-32). T-25 pendiente. Decisiones abiertas: A-08, A-09, A-11 y el efecto de la limitación en la encuesta (D-30). Aporta RF-069 y RF-081 a RF-087; con ellas los 87 RF quedarían comprobados en el alcance local.
+> Estado: Puerta A aprobada el 2026-11-28 para T-23 y T-24 (D-42) y el 2026-11-29 para T-25 (D-43). T-23 y T-24 comprobadas y cerradas por delegación (D-32). T-25 en curso. A-08, A-09 y A-11 cerradas por D-43. Aporta RF-069 y RF-081 a RF-087; con ellas los 87 RF quedarían comprobados en el alcance local.
 
 ## Objetivo
 
@@ -38,9 +38,9 @@ Que el equipo opere Nukyro sin SQL manual desde una API de administración (`/ap
 
 **T-25 · API de derechos ARCO (RF-069, RF-085, RF-086; defecto 13).**
 - **Verificación manual (D-30).** Nuevas columnas en `arco_requests`: `identity_verified_at`, `identity_verified_by` (administrador) y `identity_verification_method` con valores cerrados (`identity_document`, `account_data`). Un CHECK impide `accepted` y `executed` sin verificación. No se envía correo desde el sistema.
-- **Limitación (D-30), interpretación a confirmar.** Equivale a excluir de los reportes sin borrar: `participants.exclude_from_stats = true` en los participantes de la cuenta, igual que la oposición (RF-079). Ese indicador también deja a la persona sin encuesta (D-29) y fuera del archivo agregado. No se levanta en el MVP. Residual: lo ya archivado antes es anónimo (ADR-007) y no se puede retirar.
+- **Limitación (D-30), confirmada por D-43.** Equivale a excluir de los reportes sin borrar: `participants.exclude_from_stats = true` en los participantes de la cuenta, igual que la oposición (RF-079). Ese indicador también deja a la persona sin encuesta (D-29) y fuera del archivo agregado. No se levanta en el MVP. Residual: lo ya archivado antes es anónimo (ADR-007) y no se puede retirar.
 - **Los seis derechos, ejecutados por el administrador con los permisos que ya tiene:** acceso (entrega un JSON de la cuenta, sin guardarlo), rectificación (correo y nickname), cancelación (`block_account`, que archiva antes de bloquear, D-20), oposición y limitación (`exclude_from_stats`) y revocación (apaga los consentimientos y los registra en `consent_events`).
-- **Plazos (RF-085).** 20 días hábiles para responder, 15 para ejecutar tras aceptar, 10 para subsanar y una sola ampliación. Se calculan en el servicio con una fecha inyectable y la tabla `non_business_days` (sábados y domingos más los días de A-08). Un plazo vencido se marca como vencido en el listado; no cancela el derecho.
+- **Plazos (RF-085, D-43).** Días hábiles (LFPDPPP art. 3 fr. VIII). 20 para comunicar la determinación desde la recepción y 15 para hacerla efectiva desde la respuesta (art. 31). Cada uno se amplía una sola vez por un periodo igual, y la ampliación se registra dentro del plazo que amplía (Reglamento art. 97). El requerimiento de información se hace una vez y dentro de los 5 días siguientes a la recepción; el titular tiene 10; sin respuesta la solicitud queda como no presentada (`withdrawn` con motivo cerrado); con respuesta, el plazo de 20 vuelve a correr completo al día siguiente (arts. 95 y 96). Se calculan en el servicio con una fecha inyectable y la tabla `non_business_days`: sábados y domingos más los días del acuerdo de la SABG de 2026 (ACU-SABG-2026). Para fechas sin acuerdo cargado (desde diciembre de 2026) solo cuentan fines de semana y la respuesta lo indica (`calendar_complete: false`). Un plazo vencido se marca como vencido en el listado; no cancela el derecho.
 - **Estados.** `received → awaiting_info ↔ in_review → accepted → executed`, o `denied` o `withdrawn`. Una guarda en la base impide saltos, volver atrás una ampliación o cambiar el derecho y la fecha de recepción. Cada transición toma `FOR UPDATE` sobre la solicitud. Los motivos de rechazo y de ampliación son códigos cerrados, no texto libre (no se guardan datos personales en motivos).
 - **Documentos (RF-086).** Almacén local detrás de una interfaz, como el proveedor de identidad simulado. Se sube con tipo y tamaño acotados (A-11). Al cerrar la solicitud se borra el archivo y después se anula `identity_doc_key`; si el archivo ya no existe se toma por borrado, así que repetir el cierre es seguro. El CHECK existente impide cerrar con clave.
 - **Purga (RET-07).** `run_retention` borra las solicitudes cerradas a los 12 meses y su descripción; `nukyro_jobs` ya tiene el permiso.
@@ -51,10 +51,10 @@ Que el equipo opere Nukyro sin SQL manual desde una API de administración (`/ap
 
 | Id | Pregunta | Recomendación | Bloquea |
 |---|---|---|---|
-| A-08 | ¿Qué calendario oficial de días inhábiles se usa y para qué años? (D-30 dice «oficial» sin fuente.) | Que el usuario entregue la lista de fechas; el sistema la carga como datos. Mientras tanto, solo fines de semana y fechas ficticias en las pruebas. | T-25, cierre de plazos |
-| A-09 | ¿La prevención de 10 días suspende o reinicia el plazo de 20? ¿Cuánto dura la ampliación única? (RF-085 no lo dice.) | Seguir el régimen aplicable que confirme el usuario. Por defecto: la ampliación suma un periodo igual al plazo que amplía. | T-25 |
+| A-08 | ¿Qué calendario oficial de días inhábiles se usa y para qué años? | Acuerdo de la SABG de 2026 como datos; sin acuerdo, fines de semana y aviso (D-43). | Resuelta |
+| A-09 | ¿La prevención de 10 días suspende o reinicia el plazo de 20? ¿Cuánto dura la ampliación única? | Interrumpe y reinicia; la ampliación es igual al plazo (Reglamento arts. 95 a 97; D-43). | Resuelta |
 | A-10 | Granularidad de la API de contenido. | Aprobada la opción 1, el borrador como documento (D-42). | Resuelta |
-| A-11 | Almacén y límites del documento de identidad. | Archivo local; PDF, JPG o PNG; hasta 5 MB; comprobación de firma del archivo. | T-25 |
+| A-11 | Almacén y límites del documento de identidad. | Archivo local; PDF, JPG o PNG; hasta 5 MB; firma comprobada (D-43). | Resuelta |
 
 ## Criterios por RF
 
@@ -85,7 +85,7 @@ Esquema (T-25, con las pruebas SQL primero en rojo): tres columnas de verificaci
 
 | Riesgo | Mitigación |
 |---|---|
-| Inventar fechas, plazos o efectos legales | A-08 y A-09 las decide el usuario; el sistema solo las carga como datos (regla 6) |
+| Inventar fechas, plazos o efectos legales | Plazos citados de la LFPDPPP y su Reglamento; fechas solo del acuerdo publicado, como datos; sin acuerdo se avisa (regla 6). El Reglamento de 2011 se supone vigente (S-05) |
 | La bitácora filtra datos personales | Claves de `detail` en lista cerrada y prueba de patrones |
 | Documentos de identidad que sobreviven al cierre | CHECK existente, borrado idempotente y prueba de cierre repetido |
 | Dos administradores actúan a la vez sobre una solicitud o un borrador | `FOR UPDATE` y los candados existentes de versión |
@@ -109,7 +109,9 @@ Esquema (T-25, con las pruebas SQL primero en rojo): tres columnas de verificaci
 
 ## Puerta A
 
-Aprobada el 2026-11-28 para los criterios de T-23 y T-24 y la opción 1 de A-10 (D-42). Se habilitan los pasos 1 a 4. Los pasos de T-25 esperan A-08, A-09, A-11 y la confirmación del efecto de la limitación (D-30). La verificación se hace en Docker local.
+Aprobada el 2026-11-28 para los criterios de T-23 y T-24 y la opción 1 de A-10 (D-42). Se habilitan los pasos 1 a 4. La verificación se hace en Docker local.
+
+Aprobada el 2026-11-29 para T-25 (D-43), con las reglas de A-08, A-09, A-11 y la limitación de D-30. Se habilitan los pasos 5 a 9.
 
 ## Puerta B
 

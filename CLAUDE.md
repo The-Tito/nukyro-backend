@@ -88,7 +88,7 @@ Los documentos de `docs/` no se sobrescriben: un cambio produce una versión nue
 - Un commit por implementación, Conventional Commits en español: `tipo(alcance): descripción (T-xx, D-xx)`.
 - Sin coautoría ni líneas de atribución de IA en commits o PR.
 - Sin commit ni push si el usuario no lo pide (D-24 los autoriza para E2 a E8 mientras rija). Sin push directo a `main` ni `develop`. Nunca `--no-verify`.
-- Fusión (D-41): la hace el usuario en GitHub, con el botón, y acepta que muestre su nombre y correo (D-26, D-40). El asistente nunca fusiona ni usa `gh pr merge`. El escáner previo al push se corre sobre los commits de la rama respecto de origin/develop.
+- Fusión (D-41): la hace el usuario en GitHub, con el botón, y su nombre y correo en el historial no son problema (D-44). El asistente nunca fusiona ni usa `gh pr merge`. El escáner previo al push se corre sobre los commits de la rama respecto de origin/develop.
 - Nunca secretos ni datos personales en git: el remoto es público (D-09). Personas por id `PER-xx`; firma `The-Tito` con noreply (D-10).
 
 ## Entorno y comandos
