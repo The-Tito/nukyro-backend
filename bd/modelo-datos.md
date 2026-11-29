@@ -13,7 +13,7 @@ Modelo lógico y físico de la base de datos de Nukyro, el simulador de decision
 **Fuente de verdad:** `context/proyecto/kg.json`. Este documento cita sus identificadores: RF, RN, RNF, OR, ADR y CONF.
 
 > **v0.4 (2026-11-28).** Incorpora los derechos del participante, la retención y el informe de cierre (E6).
-> El esquema y sus pruebas se mantienen en `bd/schema.sql` y `bd/pruebas/`. El defecto 13 queda en T-25.
+> El esquema y sus pruebas se mantienen en `bd/schema.sql` y `bd/pruebas/`. El defecto 13 se corrigió en T-25 (D-43).
 
 ## 0. Convenciones
 
@@ -226,7 +226,9 @@ Solo columnas no obvias. Todas las tablas de contenido tienen `version_id` y `UN
 
 **`document_acceptances`** — `document_type` `age_18_plus/privacy_notice/terms`, `document_version` y `accepted_at`, con `UNIQUE NULLS NOT DISTINCT` (RF-073).
 
-**`arco_requests`** — `account_id` con `ON DELETE SET NULL`: la solicitud sobrevive a la cuenta para acreditar que se atendió. También guarda `requester_email`, `right_type`, `status` (§4), las fechas límite `response_due_on`, `info_due_on` y `execution_due_on` (`date`, días hábiles calculados por la aplicación), `extended` con su `extension_reason`, `denial_reason` e `identity_doc_key` (objeto en S3, nulo al cerrar). Origen: RF-085, RF-086, H-06.
+**`arco_requests`** — `account_id` con `ON DELETE SET NULL`: la solicitud sobrevive a la cuenta para acreditar que se atendió. También guarda `requester_email`, `right_type`, `status` (§4) y las fechas límite `response_due_on`, `info_due_on` y `execution_due_on` (`date`, días hábiles que calcula la aplicación con `non_business_days`). Cada plazo tiene su ampliación única (`response_extended` y `execution_extended`) con un motivo cerrado. Requiere información una sola vez (`info_requested_at`, `info_received_at`). Los motivos de negativa son las causas del art. 33 de la LFPDPPP y `withdrawal_reason` distingue el desistimiento de la solicitud no presentada. La verificación manual se registra en `identity_verified_at`, `identity_verified_by` e `identity_verification_method` (D-30) y es obligatoria para aceptar y ejecutar. `identity_doc_key` apunta al archivo local (A-11) y es nulo al cerrar. El trigger `trg_guard_arco_request` (defecto 13) exige que la solicitud nazca recibida y con cuenta. También guarda las transiciones y los campos inmutables, solo deja purgar solicitudes cerradas y no marca un derecho como ejecutado sin su efecto: cuenta bloqueada al cancelar, consentimientos apagados al revocar, participante fuera de las estadísticas al oponerse o limitar. Origen: RF-069, RF-085, RF-086, H-06, D-43.
+
+**`business_calendars` y `non_business_days`** — calendario hábil de ARCO (A-08, D-43). Un acuerdo publicado (por ahora ACU-SABG-2026) declara sus días inhábiles entre semana y el periodo que cubre. Fuera de ese periodo solo cuentan los fines de semana y la API avisa que el calendario está incompleto. El panel solo los lee.
 
 ### Simulación (ADR-003)
 
@@ -313,22 +315,29 @@ stateDiagram-v2
 
 No hay reactivación desde `blocked`; durante el bloqueo los datos no se usan (Aviso §10).
 
-### Solicitud ARCO (guardado, refinado en H-06)
+### Solicitud ARCO (guardado por `trg_guard_arco_request`, T-25, D-43)
 
 ```mermaid
 stateDiagram-v2
     [*] --> received
-    received --> awaiting_info : solicitud incompleta (10 días hábiles)
-    awaiting_info --> in_review : se recibe la información
-    awaiting_info --> withdrawn : no se subsana
-    received --> in_review
-    in_review --> accepted : procedente (respuesta en 20 días hábiles)
-    in_review --> denied : improcedente, con motivo
-    accepted --> executed : se hace efectiva (15 días hábiles)
+    received --> awaiting_info : requerimiento único, dentro de 5 días hábiles
+    awaiting_info --> in_review : el titular responde en 10; el plazo de 20 vuelve a correr
+    awaiting_info --> withdrawn : no presentada (info_not_provided)
+    received --> accepted : procedente, con identidad verificada
+    in_review --> accepted : procedente, con identidad verificada
+    received --> denied : causa del art. 33
+    in_review --> denied : causa del art. 33
+    accepted --> executed : efecto comprobado (15 días hábiles)
+    received --> withdrawn : desiste
+    in_review --> withdrawn : desiste
+    accepted --> withdrawn : desiste
     executed --> [*]
     denied --> [*]
     withdrawn --> [*]
 ```
+
+Cada plazo (respuesta y ejecución) se amplía una sola vez por un periodo igual. Una solicitud cerrada no cambia y
+no conserva documento.
 
 ## 5. Reglas que garantiza la base de datos
 

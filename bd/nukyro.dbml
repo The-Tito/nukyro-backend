@@ -348,16 +348,23 @@ Table arco_requests [headercolor: #F75C03] {
   description text [not null]
   status text [not null, default: 'received', note: 'received | awaiting_info | in_review | accepted | denied | executed | withdrawn']
   received_at timestamptz [not null, default: `now()`]
-  info_requested_at timestamptz
+  info_requested_at timestamptz [note: 'Una sola vez (Reglamento art. 96)']
   info_due_on date
-  response_due_on date [not null]
-  extended boolean [not null, default: false]
-  extension_reason text
+  info_received_at timestamptz [note: 'El plazo de respuesta vuelve a correr completo']
+  response_due_on date [not null, note: '20 días hábiles (LFPDPPP art. 31)']
+  response_extended boolean [not null, default: false]
+  response_extension_reason text [note: 'data_location | request_volume | processor_involved | technical_review']
   responded_at timestamptz
-  execution_due_on date
+  execution_due_on date [note: '15 días hábiles tras responder']
+  execution_extended boolean [not null, default: false]
+  execution_extension_reason text
   executed_at timestamptz
-  denial_reason text
-  identity_doc_key text [note: 'Objeto en S3; nulo al cerrar (RF-086)']
+  denial_reason text [note: 'Causas del art. 33: identity_not_accredited | data_not_held | third_party_rights | legal_impediment | already_done']
+  withdrawal_reason text [note: 'requester | info_not_provided']
+  identity_verified_at timestamptz [note: 'Verificación manual (D-30); exigida para aceptar y ejecutar']
+  identity_verified_by uuid
+  identity_verification_method text [note: 'identity_document | account_data']
+  identity_doc_key text [note: 'Archivo local tras una interfaz (A-11); nulo al cerrar (RF-086)']
   identity_doc_deleted_at timestamptz
   assigned_admin_id uuid
   closed_at timestamptz
@@ -365,8 +372,9 @@ Table arco_requests [headercolor: #F75C03] {
   indexes {
     (status, response_due_on) [name: 'ix_arco_requests_open', note: 'Parcial: WHERE closed_at IS NULL']
     closed_at [name: 'ix_arco_requests_closed', note: 'Parcial: purga a 12 meses']
+    account_id [name: 'ix_arco_requests_account']
   }
-  Note: 'Solicitudes de derechos ARCO (RF-085, RF-086).'
+  Note: 'Solicitudes de derechos ARCO (RF-069, RF-085, RF-086). trg_guard_arco_request guarda transiciones, campos inmutables y el efecto de cada derecho (defecto 13).'
 }
 
 // ---------------------------------------------------------------------
@@ -586,6 +594,21 @@ Table survey_responses [headercolor: #5E5E6A] {
 // ---------------------------------------------------------------------
 // Bitácora del panel (RF-087): sin llaves foráneas, solo inserción
 // ---------------------------------------------------------------------
+Table business_calendars [headercolor: #202030] {
+  source text [pk, note: 'p. ej. ACU-SABG-2026']
+  title text [not null]
+  published_on date [not null]
+  covers_from date [not null]
+  covers_to date [not null]
+  Note: 'Acuerdo de días inhábiles y periodo que cubre (A-08, D-43).'
+}
+
+Table non_business_days [headercolor: #202030] {
+  day date [pk, note: 'Solo días entre semana; sábado y domingo son inhábiles siempre']
+  source text [not null]
+  Note: 'Días inhábiles declarados por un acuerdo publicado.'
+}
+
 Table admin_audit_log [headercolor: #202030] {
   id bigint [pk, increment, note: 'GENERATED ALWAYS AS IDENTITY']
   occurred_at timestamptz [not null, default: `now()`]
@@ -607,6 +630,8 @@ Table admin_audit_log [headercolor: #202030] {
 TableGroup administracion [color: #202030] {
   admin_users
   admin_audit_log
+  business_calendars
+  non_business_days
 }
 
 TableGroup contenido [color: #4737FF] {
@@ -697,6 +722,8 @@ Ref: document_acceptances.participant_id > participants.id [delete: cascade]
 Ref: consent_events.account_id > accounts.id [delete: cascade]
 Ref: arco_requests.account_id > accounts.id [delete: set null]
 Ref: arco_requests.assigned_admin_id > admin_users.id [delete: set null]
+Ref: arco_requests.identity_verified_by > admin_users.id [delete: restrict]
+Ref: non_business_days.source > business_calendars.source
 
 // =====================================================================
 // Relaciones · simulación

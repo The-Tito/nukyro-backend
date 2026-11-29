@@ -425,39 +425,213 @@ CREATE TABLE consent_events (
 );
 CREATE INDEX ix_consent_events_account ON consent_events (account_id, consent_type, occurred_at);
 
+-- Calendario hábil de ARCO (A-08, D-43): sábados y domingos son inhábiles siempre; aquí solo
+-- los días entre semana que declara un acuerdo publicado, con el periodo que ese acuerdo cubre.
+-- Fuera de todo periodo cubierto solo cuentan los fines de semana y la API lo advierte.
+CREATE TABLE business_calendars (
+    source        text PRIMARY KEY,
+    title         text NOT NULL,
+    published_on  date NOT NULL,
+    covers_from   date NOT NULL,
+    covers_to     date NOT NULL,
+    CHECK (covers_from <= covers_to)
+);
+CREATE TABLE non_business_days (
+    day     date PRIMARY KEY,
+    source  text NOT NULL REFERENCES business_calendars (source),
+    CHECK (extract(isodow FROM day) < 6)
+);
+-- Acuerdo de la SABG, DOF 27-11-2025 (ACU-SABG-2026). Diciembre de 2026 queda fuera: el acuerdo
+-- lo remite a uno posterior. Del 1 al 6 de enero, el 3 y el 4 son fin de semana y no se guardan.
+INSERT INTO business_calendars (source, title, published_on, covers_from, covers_to) VALUES
+    ('ACU-SABG-2026', 'Días de 2026 que no se consideran hábiles por la Secretaría Anticorrupción y Buen Gobierno',
+     '2025-11-27', '2026-01-01', '2026-11-30');
+INSERT INTO non_business_days (day, source)
+SELECT d::date, 'ACU-SABG-2026' FROM unnest(ARRAY[
+    '2026-01-01', '2026-01-02', '2026-01-05', '2026-01-06', '2026-02-02', '2026-03-16', '2026-04-02',
+    '2026-04-03', '2026-05-01', '2026-05-05', '2026-09-16', '2026-11-02', '2026-11-16']) AS d;
+
 CREATE TABLE arco_requests (
-    id                       uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    account_id               uuid REFERENCES accounts (id) ON DELETE SET NULL,
-    requester_email          text NOT NULL,
-    right_type               text NOT NULL CHECK (right_type IN ('access', 'rectification', 'cancellation',
-                                                                  'opposition', 'revocation', 'limitation')),
-    description              text NOT NULL,
-    status                   text NOT NULL DEFAULT 'received'
-                             CHECK (status IN ('received', 'awaiting_info', 'in_review', 'accepted',
-                                               'denied', 'executed', 'withdrawn')),
-    received_at              timestamptz NOT NULL DEFAULT now(),
-    info_requested_at        timestamptz,
-    info_due_on              date,
-    response_due_on          date NOT NULL,
-    extended                 boolean NOT NULL DEFAULT false,
-    extension_reason         text,
-    responded_at             timestamptz,
-    execution_due_on         date,
-    executed_at              timestamptz,
-    denial_reason            text,
-    identity_doc_key         text,
-    identity_doc_deleted_at  timestamptz,
-    assigned_admin_id        uuid REFERENCES admin_users (id) ON DELETE SET NULL,
-    closed_at                timestamptz,
-    CHECK (NOT extended OR extension_reason IS NOT NULL),
+    id                            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    account_id                    uuid REFERENCES accounts (id) ON DELETE SET NULL,
+    requester_email               text NOT NULL CHECK (char_length(requester_email) BETWEEN 3 AND 254),
+    right_type                    text NOT NULL CHECK (right_type IN ('access', 'rectification', 'cancellation',
+                                                                      'opposition', 'revocation', 'limitation')),
+    description                   text NOT NULL CHECK (char_length(description) BETWEEN 1 AND 2000),
+    status                        text NOT NULL DEFAULT 'received'
+                                  CHECK (status IN ('received', 'awaiting_info', 'in_review', 'accepted',
+                                                    'denied', 'executed', 'withdrawn')),
+    received_at                   timestamptz NOT NULL DEFAULT now(),
+    -- Requerimiento de información (Reglamento arts. 95 y 96): una vez; al responder el
+    -- titular, el plazo de respuesta vuelve a correr completo
+    info_requested_at             timestamptz,
+    info_due_on                   date,
+    info_received_at              timestamptz,
+    -- Plazos en días hábiles calculados por la aplicación (LFPDPPP art. 31, D-43)
+    response_due_on               date NOT NULL,
+    response_extended             boolean NOT NULL DEFAULT false,
+    response_extension_reason     text CHECK (response_extension_reason IN
+                                      ('data_location', 'request_volume', 'processor_involved', 'technical_review')),
+    responded_at                  timestamptz,
+    execution_due_on              date,
+    execution_extended            boolean NOT NULL DEFAULT false,
+    execution_extension_reason    text CHECK (execution_extension_reason IN
+                                      ('data_location', 'request_volume', 'processor_involved', 'technical_review')),
+    executed_at                   timestamptz,
+    -- Causas de negativa de la LFPDPPP art. 33, como códigos (sin texto libre)
+    denial_reason                 text CHECK (denial_reason IN
+                                      ('identity_not_accredited', 'data_not_held', 'third_party_rights',
+                                       'legal_impediment', 'already_done')),
+    withdrawal_reason             text CHECK (withdrawal_reason IN ('requester', 'info_not_provided')),
+    -- Verificación manual de la identidad (D-30): quién, cuándo y con qué
+    identity_verified_at          timestamptz,
+    identity_verified_by          uuid REFERENCES admin_users (id) ON DELETE RESTRICT,
+    identity_verification_method  text CHECK (identity_verification_method IN ('identity_document', 'account_data')),
+    identity_doc_key              text,
+    identity_doc_deleted_at       timestamptz,
+    assigned_admin_id             uuid REFERENCES admin_users (id) ON DELETE SET NULL,
+    closed_at                     timestamptz,
+    CHECK (response_extended = (response_extension_reason IS NOT NULL)),
+    CHECK (execution_extended = (execution_extension_reason IS NOT NULL)),
     CHECK (status <> 'awaiting_info' OR info_due_on IS NOT NULL),
-    CHECK (status <> 'denied' OR denial_reason IS NOT NULL),
+    CHECK ((info_requested_at IS NULL) = (info_due_on IS NULL)),
+    CHECK (info_received_at IS NULL OR info_requested_at IS NOT NULL),
+    CHECK ((status = 'denied') = (denial_reason IS NOT NULL)),
+    CHECK ((status = 'withdrawn') = (withdrawal_reason IS NOT NULL)),
     CHECK (status <> 'executed' OR executed_at IS NOT NULL),
+    CHECK (status NOT IN ('accepted', 'executed', 'denied') OR responded_at IS NOT NULL),
+    CHECK (status NOT IN ('accepted', 'executed') OR execution_due_on IS NOT NULL),
+    CHECK (num_nonnulls(identity_verified_at, identity_verified_by, identity_verification_method) IN (0, 3)),
+    CHECK (status NOT IN ('accepted', 'executed') OR identity_verified_at IS NOT NULL),          -- defecto 13
+    CHECK (identity_verification_method IS DISTINCT FROM 'identity_document'
+           OR identity_doc_key IS NOT NULL OR identity_doc_deleted_at IS NOT NULL),
+    CHECK (identity_doc_key IS NULL OR identity_doc_key ~ '^[0-9a-f-]{36}/[0-9a-f]{32}\.(pdf|jpg|png)$'),
     CHECK ((status IN ('denied', 'executed', 'withdrawn')) = (closed_at IS NOT NULL)),
     CHECK (closed_at IS NULL OR identity_doc_key IS NULL)          -- RF-086
 );
 CREATE INDEX ix_arco_requests_open ON arco_requests (status, response_due_on) WHERE closed_at IS NULL;
 CREATE INDEX ix_arco_requests_closed ON arco_requests (closed_at) WHERE closed_at IS NOT NULL;   -- purga a 12 meses
+CREATE INDEX ix_arco_requests_account ON arco_requests (account_id);
+
+-- Defecto 13: transiciones, campos inmutables y efecto de cada derecho al ejecutarse.
+-- Corre con los permisos de quien actualiza (el panel lee cuentas y participantes).
+CREATE FUNCTION guard_arco_request() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_ok boolean;
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        IF NEW.status <> 'received' OR NEW.account_id IS NULL OR NEW.closed_at IS NOT NULL
+           OR NEW.info_requested_at IS NOT NULL OR NEW.responded_at IS NOT NULL
+           OR NEW.identity_verified_at IS NOT NULL OR NEW.identity_doc_key IS NOT NULL
+           OR NEW.response_extended OR NEW.execution_extended THEN
+            RAISE EXCEPTION 'Una solicitud ARCO nace recibida y ligada a una cuenta (RF-069)'
+                USING ERRCODE = 'check_violation';
+        END IF;
+        RETURN NEW;
+    END IF;
+    IF TG_OP = 'DELETE' THEN
+        IF OLD.closed_at IS NULL THEN
+            RAISE EXCEPTION 'Solo se purga una solicitud ARCO cerrada (RET-07)' USING ERRCODE = 'check_violation';
+        END IF;
+        RETURN OLD;
+    END IF;
+
+    -- Cerrada: solo la acción referencial al borrar la cuenta o al administrador
+    IF OLD.closed_at IS NOT NULL THEN
+        IF (to_jsonb(NEW) - 'account_id' - 'assigned_admin_id') <> (to_jsonb(OLD) - 'account_id' - 'assigned_admin_id')
+           OR (NEW.account_id IS DISTINCT FROM OLD.account_id AND NEW.account_id IS NOT NULL)
+           OR (NEW.assigned_admin_id IS DISTINCT FROM OLD.assigned_admin_id AND NEW.assigned_admin_id IS NOT NULL) THEN
+            RAISE EXCEPTION 'La solicitud ARCO % está cerrada', OLD.id USING ERRCODE = 'check_violation';
+        END IF;
+        RETURN NEW;
+    END IF;
+
+    IF NEW.id <> OLD.id OR NEW.right_type <> OLD.right_type OR NEW.requester_email <> OLD.requester_email
+       OR NEW.description <> OLD.description OR NEW.received_at <> OLD.received_at
+       OR (NEW.account_id IS DISTINCT FROM OLD.account_id AND NEW.account_id IS NOT NULL)
+       OR (OLD.info_requested_at IS NOT NULL AND (NEW.info_requested_at IS DISTINCT FROM OLD.info_requested_at
+                                                  OR NEW.info_due_on IS DISTINCT FROM OLD.info_due_on))
+       OR (OLD.info_received_at IS NOT NULL AND NEW.info_received_at IS DISTINCT FROM OLD.info_received_at)
+       OR (OLD.responded_at IS NOT NULL AND NEW.responded_at IS DISTINCT FROM OLD.responded_at)
+       OR (OLD.response_extended AND NOT NEW.response_extended)
+       OR (OLD.execution_extended AND NOT NEW.execution_extended)
+       OR (OLD.response_extended AND NEW.response_extension_reason IS DISTINCT FROM OLD.response_extension_reason)
+       OR (OLD.execution_extended AND NEW.execution_extension_reason IS DISTINCT FROM OLD.execution_extension_reason)
+       OR (OLD.identity_verified_at IS NOT NULL
+           AND (NEW.identity_verified_at, NEW.identity_verified_by, NEW.identity_verification_method)
+               IS DISTINCT FROM (OLD.identity_verified_at, OLD.identity_verified_by, OLD.identity_verification_method))
+       OR (OLD.identity_doc_key IS NOT NULL AND NEW.identity_doc_key IS NOT NULL
+           AND NEW.identity_doc_key <> OLD.identity_doc_key) THEN
+        RAISE EXCEPTION 'Campo inmutable de la solicitud ARCO %', OLD.id USING ERRCODE = 'check_violation';
+    END IF;
+
+    -- El plazo de respuesta solo cambia al ampliarse o al volver a correr tras el requerimiento;
+    -- el de ejecución se fija al aceptar y solo cambia al ampliarse
+    IF NEW.response_due_on <> OLD.response_due_on
+       AND NOT (NEW.response_extended AND NOT OLD.response_extended)
+       AND NOT (NEW.info_received_at IS NOT NULL AND OLD.info_received_at IS NULL) THEN
+        RAISE EXCEPTION 'El plazo de respuesta no se mueve sin ampliación ni subsanación'
+            USING ERRCODE = 'check_violation';
+    END IF;
+    IF OLD.execution_due_on IS NOT NULL AND NEW.execution_due_on IS DISTINCT FROM OLD.execution_due_on
+       AND NOT (NEW.execution_extended AND NOT OLD.execution_extended) THEN
+        RAISE EXCEPTION 'El plazo de ejecución solo cambia al ampliarse' USING ERRCODE = 'check_violation';
+    END IF;
+    IF NEW.response_extended AND NOT OLD.response_extended AND OLD.status NOT IN ('received', 'in_review') THEN
+        RAISE EXCEPTION 'El plazo de respuesta solo se amplía antes de responder' USING ERRCODE = 'check_violation';
+    END IF;
+    IF NEW.execution_extended AND NOT OLD.execution_extended AND OLD.status <> 'accepted' THEN
+        RAISE EXCEPTION 'El plazo de ejecución solo se amplía con la solicitud aceptada'
+            USING ERRCODE = 'check_violation';
+    END IF;
+
+    IF NEW.status <> OLD.status THEN
+        IF NOT ((OLD.status, NEW.status) IN (
+                ('received', 'awaiting_info'), ('received', 'accepted'), ('received', 'denied'),
+                ('received', 'withdrawn'), ('awaiting_info', 'in_review'), ('awaiting_info', 'withdrawn'),
+                ('in_review', 'accepted'), ('in_review', 'denied'), ('in_review', 'withdrawn'),
+                ('accepted', 'executed'), ('accepted', 'withdrawn'))) THEN
+            RAISE EXCEPTION 'Transición ARCO no válida: % a %', OLD.status, NEW.status
+                USING ERRCODE = 'check_violation';
+        END IF;
+        IF NEW.status = 'awaiting_info' AND (OLD.info_requested_at IS NOT NULL OR NEW.info_requested_at IS NULL) THEN
+            RAISE EXCEPTION 'La información se requiere una sola vez' USING ERRCODE = 'check_violation';
+        END IF;
+        IF NEW.status = 'in_review' AND NEW.info_received_at IS NULL THEN
+            RAISE EXCEPTION 'Falta la fecha en que llegó la información' USING ERRCODE = 'check_violation';
+        END IF;
+        IF NEW.withdrawal_reason = 'info_not_provided' AND OLD.status <> 'awaiting_info' THEN
+            RAISE EXCEPTION 'Solo queda como no presentada si se requirió información'
+                USING ERRCODE = 'check_violation';
+        END IF;
+        IF NEW.status = 'executed' AND NEW.account_id IS NOT NULL THEN
+            v_ok := CASE NEW.right_type
+                WHEN 'cancellation' THEN
+                    (SELECT a.status = 'blocked' FROM nukyro.accounts a WHERE a.id = NEW.account_id)
+                WHEN 'revocation' THEN
+                    (SELECT NOT a.newsletter_opt_in AND NOT a.surveys_opt_in
+                       FROM nukyro.accounts a WHERE a.id = NEW.account_id)
+                WHEN 'opposition' THEN
+                    NOT EXISTS (SELECT 1 FROM nukyro.participants p
+                                 WHERE p.account_id = NEW.account_id AND NOT p.exclude_from_stats)
+                WHEN 'limitation' THEN
+                    NOT EXISTS (SELECT 1 FROM nukyro.participants p
+                                 WHERE p.account_id = NEW.account_id AND NOT p.exclude_from_stats)
+                ELSE true
+            END;
+            IF NOT coalesce(v_ok, false) THEN
+                RAISE EXCEPTION 'El derecho % no tiene efecto en la cuenta: no se marca como ejecutado',
+                    NEW.right_type USING ERRCODE = 'check_violation';
+            END IF;
+        END IF;
+    ELSIF NEW.executed_at IS DISTINCT FROM OLD.executed_at OR NEW.closed_at IS DISTINCT FROM OLD.closed_at THEN
+        RAISE EXCEPTION 'Cierre sin transición' USING ERRCODE = 'check_violation';
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER trg_guard_arco_request
+    BEFORE INSERT OR UPDATE OR DELETE ON arco_requests FOR EACH ROW EXECUTE FUNCTION guard_arco_request();
 
 -- ---------------------------------------------------------------------
 -- Simulación (ADR-003)
@@ -1362,6 +1536,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON
 TO nukyro_admin;
 GRANT SELECT, INSERT, UPDATE ON nukyro.admin_users TO nukyro_admin;
 GRANT SELECT, INSERT, UPDATE ON nukyro.arco_requests TO nukyro_admin;
+GRANT SELECT ON nukyro.business_calendars, nukyro.non_business_days TO nukyro_admin;
 GRANT SELECT ON nukyro.accounts, nukyro.participants TO nukyro_admin;
 GRANT UPDATE (email, nickname, newsletter_opt_in, surveys_opt_in) ON nukyro.accounts TO nukyro_admin;
 GRANT UPDATE (exclude_from_stats) ON nukyro.participants TO nukyro_admin;
