@@ -1,6 +1,6 @@
 # E7 · Administración y ARCO: análisis y plan
 
-> Estado: Puerta A aprobada el 2026-11-28 para T-23 y T-24 (D-42) y el 2026-11-29 para T-25 (D-43). T-23 y T-24 comprobadas y cerradas por delegación (D-32). T-25 en curso. A-08, A-09 y A-11 cerradas por D-43. Aporta RF-069 y RF-081 a RF-087; con ellas los 87 RF quedarían comprobados en el alcance local.
+> Estado: cerrada el 2026-11-29. Puerta A aprobada para T-23 y T-24 (D-42) y para T-25 (D-43). Las tres tareas se comprobaron y cerraron por delegación (D-32), y la Puerta B quedó delegada con EV-07. Aporta RF-069 y RF-081 a RF-087; con ellas los 87 RF quedarían comprobados en el alcance local.
 
 ## Objetivo
 
@@ -77,7 +77,7 @@ Rutas bajo `/api/v1/admin`, todas con token del grupo `admins`:
 |---|---|
 | T-23 | `GET /me` |
 | T-24 | `GET /scenarios`, `POST /scenarios`, `POST /scenarios/{id}/draft` (copia de la publicada), `GET` y `PUT /scenario-versions/{id}`, `POST /scenario-versions/{id}/validate`, `.../publish`, `.../retire`, `DELETE /scenario-versions/{id}` (solo borrador) |
-| T-25 | `POST` y `GET /arco-requests`, `GET /arco-requests/{id}`, `POST .../request-info`, `.../identity-document`, `.../verify-identity`, `.../extend`, `.../accept`, `.../deny`, `.../execute`, `.../withdraw` |
+| T-25 | `POST` y `GET /arco-requests`, `GET /arco-requests/{id}`, `POST .../request-info`, `.../info-received`, `PUT .../identity-document`, `POST .../verify-identity`, `.../extend`, `.../accept`, `.../deny`, `.../execute`, `.../withdraw` |
 
 Esquema (T-25, con las pruebas SQL primero en rojo): tres columnas de verificación y sus CHECK en `arco_requests`, tabla `non_business_days`, guarda de transiciones y de campos inmutables. Se actualizan `bd/nukyro.dbml`, `bd/modelo-datos.md` y la migración inicial con `python3 scripts/freeze_schema.py` (aún no hay despliegue). Cada ruta nueva entra en `tests/acceso.py`.
 
@@ -115,7 +115,16 @@ Aprobada el 2026-11-29 para T-25 (D-43), con las reglas de A-08, A-09, A-11 y la
 
 ## Puerta B
 
-Pendiente de T-25. Evidencia prevista: EV-07 con `./scripts/verify` desde una base vacía, trazabilidad de los 8 RF, auditoría en la sesión sin hallazgos que bloqueen y escaneos limpios. Lo no probado: Cognito y S3 reales, la interfaz del panel y los efectos legales de los plazos.
+Delegada el 2026-11-29 (D-32), con revisión humana pendiente. EV-07: `./scripts/verify` en `d65e889` desde una base vacía, con sql=359, unit=288, integration=782 y blackbox=91. La trazabilidad de los 8 RF está en `tests/trazabilidad-e7.md`. La auditoría en la sesión no tuvo hallazgos que bloqueen y los escaneos salieron limpios. Lo no probado: Cognito y S3 reales, la interfaz del panel, los efectos legales de los plazos y el calendario desde diciembre de 2026.
+
+**Cómo comprobarlo:** `./scripts/verify` (resultado esperado: `verify OK` con esos conteos) y `bd/pruebas/ejecutar.sh` (las tres suites pasan).
+
+## Verificación de T-25
+
+- **Defecto 13:** de rojo (36 FAIL contra `d619b6b`) a verde (281 PASS en la suite de defectos).
+- **Criterios:** decididos por el usuario (D-30, D-43); los seis derechos ejecutados el último día de su plazo, con su efecto; sin documento al cerrar (archivo, clave y CHECK); defecto 13 corregido.
+- **Cambios al contrato (D-45):** se agregó `POST .../info-received`, porque el titular responde fuera del sistema y alguien debe registrarlo. La subida del documento es `PUT .../identity-document`, con el archivo como cuerpo, porque así no hace falta una dependencia nueva para formularios. La ejecución recibe cuerpo solo en la rectificación.
+- **Hallazgos que no bloquean, para revisión humana:** 1) la rectificación depende de que el administrador cambie el dato en Cognito, porque el inicio de sesión lo vuelve a copiar; 2) el cómputo de plazos es una interpretación conservadora (D-45) y no una opinión legal; 3) los avisos al titular (requerimiento, ampliación y respuesta) son manuales porque no hay correo (CONF-18); 4) falta cargar el acuerdo de días inhábiles de diciembre de 2026 y de 2027 cuando se publique; 5) los diagramas PNG y `bd/presentacion/flujo-bd.html` no se regeneraron.
 
 ## Verificación de T-23 y T-24
 

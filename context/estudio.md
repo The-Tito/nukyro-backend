@@ -115,3 +115,19 @@ registran su acción y los identificadores en la bitácora con detalle vacío (R
 **¿Qué versión usa una sesión al publicarse un nuevo borrador?**
 La sesión conserva la versión que fijó al inicio. Las sesiones nuevas usan la recién publicada
 (RF-083, RN-15).
+
+## T-25 · Derechos ARCO
+
+**¿Por qué una solicitud no se puede aceptar sin verificar la identidad?**
+Entregar o cambiar datos de otra persona sería una fuga. La base lo impide con un CHECK y registra quién verificó,
+cuándo y con qué: documento o datos de la cuenta (RF-069, D-30, defecto 13).
+
+**¿Qué pasa con el plazo de 20 días si falta información?**
+Se requiere una sola vez, dentro de los 5 días siguientes a la recepción. El titular tiene 10 días; si responde,
+los 20 vuelven a correr completos al día siguiente; si no, la solicitud queda como no presentada (Reglamento arts.
+95 y 96, D-43).
+
+**¿Por qué la limitación no borra nada?**
+Limitar es pedir que se usen menos los datos, no eliminarlos. La cuenta conserva su historial, pero queda fuera de
+reportes, estadísticas, encuesta y archivo agregado (`exclude_from_stats`). Lo ya archivado es anónimo y no se
+puede retirar (D-30, ADR-007).

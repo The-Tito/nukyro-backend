@@ -3,6 +3,7 @@
 import logging
 import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -16,6 +17,9 @@ from nukyro.db import build_engines, verify_engines
 from nukyro.identity import OidcVerifier
 from nukyro.identity_provider import LocalIdentityProvider
 from nukyro.modules.account.routes import router as account_router
+from nukyro.modules.admin.access import ARCO_CODES
+from nukyro.modules.admin.arco_routes import router as arco_router
+from nukyro.modules.admin.documents import LocalDocumentStore
 from nukyro.modules.admin.routes import router as admin_router
 from nukyro.modules.assessment.routes import router as assessment_router
 from nukyro.modules.entry import service as entry_service
@@ -29,7 +33,14 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 log = logging.getLogger("nukyro")
 
 # Detalles de HTTPException que se publican como código (nunca texto libre ni datos de la persona)
-ERROR_CODES = {"account_blocked", "documents_required", "email_not_verified"}
+ERROR_CODES = (
+    {"account_blocked", "documents_required", "email_not_verified"}
+    | set(ARCO_CODES)
+    | {
+        "invalid_document",
+        "document_too_large",
+    }
+)
 
 
 def error_response(status: int, code: str, message: str) -> JSONResponse:
@@ -47,6 +58,9 @@ async def lifespan(app: FastAPI):
     issuer_url = os.environ.get("NUKYRO_LOCAL_IDENTITY_URL")
     app.state.identity_provider = LocalIdentityProvider(issuer_url) if issuer_url else None
     app.state.documents = entry_service.load_documents(web.documents_path)
+    # Documentos de identidad de ARCO (A-11): sin carpeta configurada, el panel no los recibe
+    arco_dir = os.environ.get("NUKYRO_ARCO_DOCUMENTS_DIR")
+    app.state.arco_documents = LocalDocumentStore(Path(arco_dir)) if arco_dir else None
     app.state.engines = engines
     log.info("API lista: %d conexiones verificadas", len(engines))
     yield
@@ -100,6 +114,7 @@ def create_app() -> FastAPI:
         return {"status": "ok"}
 
     app.include_router(admin_router)
+    app.include_router(arco_router)
     app.include_router(account_router)
     app.include_router(entry_router)
     app.include_router(rights_router)

@@ -2,8 +2,9 @@
 
 from datetime import date
 from typing import Annotated, Literal
+from uuid import UUID
 
-from pydantic import AfterValidator, Field, JsonValue, model_validator
+from pydantic import AfterValidator, AwareDatetime, Field, JsonValue, model_validator
 
 from nukyro.modules.entry.schemas import StrictInput
 
@@ -132,3 +133,55 @@ class ScenarioSpec(StrictInput):
         if self.question_set_requirements.keys() - self.question_sets.keys():
             raise ValueError("El requisito debe corresponder a un conjunto incluido")
         return self
+
+
+# ---------------------------------------------------------------- ARCO (T-25, D-43)
+Right = Literal["access", "rectification", "cancellation", "opposition", "revocation", "limitation"]
+ExtensionReason = Literal[
+    "data_location", "request_volume", "processor_involved", "technical_review"
+]
+DenialReason = Literal[
+    "identity_not_accredited",
+    "data_not_held",
+    "third_party_rights",
+    "legal_impediment",
+    "already_done",
+]
+
+
+class ArcoRequestIn(StrictInput):
+    account_id: Annotated[UUID, Field(strict=False)]
+    requester_email: Annotated[
+        str, Field(min_length=3, max_length=254, pattern=r"^[^@\s]+@[^@\s]+$")
+    ]
+    right_type: Right
+    description: Annotated[str, Field(min_length=1, max_length=2000)]
+    # Cuándo llegó la solicitud al responsable; por omisión, ahora. No puede ser futura.
+    received_at: Annotated[AwareDatetime | None, Field(strict=False)] = None
+
+
+class VerifyIdentityIn(StrictInput):
+    method: Literal["identity_document", "account_data"]
+
+
+class ExtendIn(StrictInput):
+    deadline: Literal["response", "execution"]
+    reason: ExtensionReason
+
+
+class DenyIn(StrictInput):
+    reason: DenialReason
+
+
+class WithdrawIn(StrictInput):
+    reason: Literal["requester", "info_not_provided"]
+
+
+class ExecuteIn(StrictInput):
+    """Solo para la rectificación: el cambio ya se aplicó en el proveedor de identidad (D-43)."""
+
+    email: (
+        Annotated[str, Field(min_length=3, max_length=254, pattern=r"^[^@\s]+@[^@\s]+$")] | None
+    ) = None
+    nickname: Annotated[str, Field(min_length=1, max_length=40)] | None = None
+    provider_updated: bool = False

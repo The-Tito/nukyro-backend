@@ -13,10 +13,44 @@ from nukyro.auth import require_identity
 from nukyro.engine.model import DomainError
 from nukyro.identity import Identity
 
-Entity = Literal["admin", "scenario", "scenario_version"]
+Entity = Literal["admin", "scenario", "scenario_version", "arco_request"]
 Action = Literal[
-    "access", "list", "read", "create", "copy", "replace", "validate", "publish", "retire", "delete"
+    "access",
+    "list",
+    "read",
+    "create",
+    "copy",
+    "replace",
+    "validate",
+    "publish",
+    "retire",
+    "delete",
+    "request_info",
+    "info_received",
+    "upload_document",
+    "verify_identity",
+    "extend",
+    "accept",
+    "deny",
+    "withdraw",
+    "execute",
 ]
+# Códigos de ARCO que el panel distingue (409 salvo los indicados)
+ARCO_CODES = {
+    "invalid_transition": 409,
+    "identity_not_verified": 409,
+    "deadline_passed": 409,
+    "deadline_not_reached": 409,
+    "document_present": 409,
+    "document_required": 409,
+    "account_missing": 409,
+    "account_blocked": 409,
+    "provider_not_updated": 409,
+    "unknown_account": 422,
+    "received_in_future": 422,
+    "validation_error": 422,
+    "documents_unavailable": 503,
+}
 
 
 def require_admin_identity(request: Request) -> Identity:
@@ -61,6 +95,7 @@ def admin_operation(request: Request, identity: Identity) -> Iterator[tuple[Conn
             "admin_inactive": 403,
             "scenario_key_mismatch": 422,
             "unknown_reference": 422,
+            **ARCO_CODES,
         }.get(exc.code)
         if status is None:
             raise

@@ -349,3 +349,17 @@ Lo más reciente va al final. Formato de cada entrada:
 - **Investigación (A-08, A-09):** texto vigente de la LFPDPPP (DOF 20-03-2025, última reforma 14-11-2025), arts. 3 fr. VIII, 4 y 31; Reglamento de 2011, arts. 95 a 97; acuerdo de días inhábiles de 2026 de la SABG (DOF 27-11-2025). No se encontró reglamento nuevo ni acuerdo para diciembre de 2026 o 2027 (S-05).
 - **Decisiones:** D-43 (reglas de ARCO y Puerta A de T-25; cierra A-08, A-09 y A-11; la limitación queda como en D-30). D-44 (el nombre del usuario en el historial no es problema; cierra A-04 y reemplaza D-26 y D-40). A-05 cerrada con las seis escalas. S-02 confirmado. KG v1.49.0.
 - **Evidencia:** `python3 context/validar_kg.py` y `python3 context/pruebas/probar_validador.py` en verde.
+
+## 2026-11-29 · T-25, derechos ARCO, y cierre de E7
+
+- **Defecto 13 en rojo:** 47 pruebas `D13-*` contra `d619b6b`, con 36 FAIL. Se aceptaba y ejecutaba sin verificar
+  la identidad, una limitación quedaba ejecutada sin excluir a nadie y `jobs` borraba solicitudes abiertas
+  (`bd/pruebas/evidencia-rojo.md`).
+- **Corrección:** columnas de verificación, ampliación por plazo, requerimiento y desistimiento; calendario
+  `business_calendars` y `non_business_days` con ACU-SABG-2026; trigger `trg_guard_arco_request`. Servicio de
+  plazos puro, almacén local de documentos con volumen propio, 12 rutas del panel y purga a 12 meses (RET-07).
+- **Hallazgo:** el inicio de sesión copia el correo y el nickname desde el token, así que la rectificación exige
+  confirmar el cambio en el proveedor. Se declaró en D-45 junto con el cómputo conservador de plazos.
+- **EV-07:** `./scripts/verify` en `d65e889` desde una base vacía: sql=359, unit=288, integration=782,
+  blackbox=91. 87 de 87 RF en el alcance local. Auditoría en la sesión sin hallazgos que bloqueen. Escaneos limpios.
+- **Decisiones:** T-25 cerrada y Puerta B de E7 delegadas (D-32). KG v1.50.0.

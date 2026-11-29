@@ -11,6 +11,8 @@ RUN uv sync --frozen --no-dev --no-install-project
 FROM python:3.12-slim AS runtime
 ENV PATH="/app/.venv/bin:$PATH" PYTHONPATH=/app/src PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin nukyro
+# Documentos de identidad de ARCO (A-11): el volumen hereda este dueño y estos permisos
+RUN install -d -m 0700 -o 10001 -g 10001 /var/lib/nukyro/arco-documents
 WORKDIR /app
 COPY --from=builder /app/.venv /app/.venv
 COPY src ./src

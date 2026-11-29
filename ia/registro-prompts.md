@@ -165,3 +165,17 @@ con acceso administrativo y edición de contenido.
 **Resultado:** D-42 y A-10 en el KG, rutas de administración en `src/nukyro/modules/admin/`,
 verificación local y auditoría de criterios en `tests/trazabilidad-e7.md`.
 **Revisión humana:** el usuario aprobó avanzar con este alcance. Revisión de la implementación pendiente.
+
+## 2026-11-29 · Reglas de ARCO investigadas (T-25, D-43, D-44)
+
+**Modelo:** Claude Opus 5.5 (claude-opus-5-5), Claude Code.
+**Prompt:** «A-08 · Calendario de días inhábiles: investiga y establecelo tu», «A-09 · Plazos de ARCO: […] compruebalo tu investigando» y después «sí a todo, a excepcion de A-04, quita esa regla de tener problemas si hago fusion y sale mi nombre, no hay problema».
+**Resultado:** el texto vigente de la LFPDPPP, su Reglamento de 2011 y el acuerdo de días inhábiles de 2026 de la SABG, consultados en fuentes oficiales. D-43 (reglas de ARCO y Puerta A de T-25), D-44 (cierra A-04), A-05 cerrada, S-02 confirmado y S-05 nuevo. KG v1.49.0, PR #27.
+**Revisión humana:** el usuario aprobó las reglas y fusionó el PR #27. Pendiente revisar la interpretación legal (S-05).
+
+## 2026-11-29 · API de derechos ARCO y cierre de E7 (T-25)
+
+**Modelo:** Claude Opus 5.5 (claude-opus-5-5), Claude Code, sesión principal sin agentes (D-33).
+**Prompt:** «ya fusioné el PR #27, empieza T-25».
+**Resultado:** defecto 13 reproducido en rojo y corregido en `bd/schema.sql`, con calendario hábil y guarda de ARCO. Servicio de plazos, almacén de documentos y rutas en `src/nukyro/modules/admin/` (`deadlines.py`, `documents.py`, `arco.py`, `arco_routes.py`), purga a 12 meses y pruebas en `bd/pruebas/`, `tests/unit/test_arco.py` y `tests/integration/test_arco.py`. EV-07 en `d65e889`, D-45 declarada, T-25 cerrada y Puerta B de E7 delegadas (D-32). KG v1.50.0.
+**Revisión humana:** pendiente. Hay que revisar D-45, sobre todo el cómputo de plazos y la rectificación con constancia del proveedor, y la Puerta B delegada.

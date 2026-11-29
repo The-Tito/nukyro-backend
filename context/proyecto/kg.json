@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.49.0",
+    "version": "1.50.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -352,6 +352,11 @@
         "version": "1.49.0",
         "fecha": "2026-11-29",
         "cambio": "D-43: reglas de ARCO investigadas en la LFPDPPP, su Reglamento y el acuerdo de la SABG; cierra A-08, A-09 y A-11 y aprueba la Puerta A de T-25. D-44: el nombre del usuario en el historial no es problema; cierra A-04 y reemplaza D-26 y D-40. A-05 cerrada, S-02 confirmado, S-05 nuevo."
+      },
+      {
+        "version": "1.50.0",
+        "fecha": "2026-11-29",
+        "cambio": "T-25 cerrada por delegación (D-32) con el defecto 13 corregido. D-45 declara los detalles de implementación de ARCO. EV-07 comprueba E7 en d65e889; Puerta B delegada y E7 cerrada."
       }
     ]
   },
@@ -502,8 +507,8 @@
     ]
   },
   "estadisticas": {
-    "nodos": 521,
-    "aristas": 903,
+    "nodos": 523,
+    "aristas": 906,
     "conflictos": 21,
     "conflictos_por_estado": {
       "resuelto": 19,
@@ -523,7 +528,7 @@
       "ConjuntoPrincipios": 1,
       "Contacto": 1,
       "Cookie": 2,
-      "Decision": 70,
+      "Decision": 71,
       "Degradado": 2,
       "Descargo": 4,
       "DisenoEvaluacion": 1,
@@ -532,7 +537,7 @@
       "Escenario": 1,
       "Etapa": 9,
       "Evaluacion": 1,
-      "Evidencia": 6,
+      "Evidencia": 7,
       "Finalidad": 14,
       "FlujoExperiencia": 1,
       "FueraDeAlcance": 23,
@@ -7520,7 +7525,7 @@
           "seccion": "plan del backend propuesto por el asistente, aprobado por el usuario"
         }
       ],
-      "estado": "en_curso",
+      "estado": "cerrada",
       "fecha": "2026-11-22",
       "ruta": "context/plan.md",
       "buscar": "| E7 |",
@@ -7535,6 +7540,11 @@
           "T-25"
         ],
         "decision_previa": "D-42"
+      },
+      "puerta_b": {
+        "estado": "delegada",
+        "fecha": "2026-11-29",
+        "decision": "D-32"
       }
     },
     {
@@ -7952,10 +7962,12 @@
           "seccion": "plan del backend propuesto por el asistente, aprobado por el usuario"
         }
       ],
-      "estado": "en_curso",
-      "fecha": "2026-11-22",
+      "estado": "cerrada",
+      "fecha": "2026-11-29",
       "ruta": "context/plan.md",
-      "buscar": "### T-25 ·"
+      "buscar": "### T-25 ·",
+      "evidencia": "tests/trazabilidad-e7.md",
+      "nota": "Cierre delegado (D-32). Defecto 13 en rojo contra d619b6b (36 FAIL) y corregido. Los seis derechos se ejecutan el último día de su plazo con su efecto comprobado; al cerrar no queda documento (D-43, D-45)."
     },
     {
       "id": "T-26",
@@ -8908,6 +8920,46 @@
         {
           "doc": "DECISION-USUARIO",
           "seccion": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "D-45",
+      "tipo": "Decision",
+      "nombre": "Detalles de implementación de ARCO",
+      "texto": "Declarados por el asistente en T-25, con revisión humana pendiente: 1) el plazo «contado desde» la recepción incluye ese día si es hábil y los plazos «siguientes» empiezan el día hábil posterior (cómputo conservador); 2) motivos cerrados de ampliación (data_location, request_volume, processor_involved, technical_review) y de negativa según el art. 33; 3) un solo documento por solicitud, sin reemplazo; 4) la rectificación de correo o nickname exige que el administrador confirme el cambio en el proveedor de identidad, porque el inicio de sesión copia esos datos desde el token; 5) la revocación apaga los dos consentimientos opcionales; 6) el contrato suma la ruta info-received y la subida del documento es PUT.",
+      "quien": "asistente (declarada)",
+      "estado": "tomada",
+      "fecha": "2026-11-29",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-45 |",
+      "fuente": [
+        {
+          "doc": "D-43",
+          "seccion": "implementación de T-25"
+        },
+        {
+          "doc": "D-24",
+          "seccion": "detalles menores declarados"
+        }
+      ]
+    },
+    {
+      "id": "EV-07",
+      "tipo": "Evidencia",
+      "nombre": "E7 comprobada",
+      "estado": "vigente",
+      "fecha": "2026-11-29",
+      "commit": "d65e889",
+      "comando": "./scripts/verify",
+      "texto": "Base vacía en PostgreSQL 16, API por HTTPS con el emisor simulado y volumen local de documentos.",
+      "resultado": "sql=359, unit=288, integration=782, blackbox=91; 87 de 87 RF comprobados en el alcance local; auditoría en la sesión sin hallazgos que bloqueen; escaneos de datos personales y secretos limpios",
+      "ruta": "context/bitacora.md",
+      "buscar": "EV-07",
+      "fuente": [
+        {
+          "doc": "D-32",
+          "seccion": "verificación delegada"
         }
       ]
     }
@@ -13446,6 +13498,21 @@
       "origen": "LEY-REG-LFPDPPP",
       "relacion": "desarrolla",
       "destino": "LEY-LFPDPPP"
+    },
+    {
+      "origen": "EV-07",
+      "relacion": "respalda",
+      "destino": "E7"
+    },
+    {
+      "origen": "D-45",
+      "relacion": "afecta",
+      "destino": "T-25"
+    },
+    {
+      "origen": "D-45",
+      "relacion": "concreta",
+      "destino": "D-43"
     }
   ],
   "conflictos": [

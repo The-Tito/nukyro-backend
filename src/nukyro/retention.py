@@ -73,10 +73,21 @@ def run_retention(engine: Engine, provider: LocalIdentityProvider, at: datetime)
             text("DELETE FROM nukyro.admin_audit_log WHERE occurred_at <= :cutoff"),
             {"cutoff": now - timedelta(days=90)},
         ).rowcount
+    with engine.begin() as conn:
+        # RET-07: la solicitud cerrada se conserva 12 meses para acreditar que se atendió
+        arco_requests = conn.execute(
+            text(
+                "DELETE FROM nukyro.arco_requests WHERE closed_at IS NOT NULL "
+                "AND (closed_at AT TIME ZONE 'UTC') + interval '12 months' <= "
+                "(CAST(:now AS timestamptz) AT TIME ZONE 'UTC')"
+            ),
+            {"now": now},
+        ).rowcount
     return {
         "anonymous_expired": expired,
         "accounts_blocked": blocked,
         "accounts_purged": purged,
         "identity_deletion_failed": failed,
         "audit_logs_purged": audit_logs,
+        "arco_requests_purged": arco_requests,
     }

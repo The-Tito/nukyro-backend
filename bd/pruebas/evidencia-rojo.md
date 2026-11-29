@@ -67,3 +67,15 @@ comprueba que la transacción revirtió el alta.
 28 días entre inicio y última actividad produjo HTTP 500 al borrarse por la API. Los 40 320
 minutos superaban el rango de `smallint` en el archivo de hechos. Con `integer` la misma
 prueba exige 204 y un hecho con la duración de 40 320 minutos.
+
+**Defecto 13 en ARCO (T-25, D-43).** Las 47 pruebas `D13-*` de `pruebas-defectos.sql` se corrieron primero
+contra el esquema de `d619b6b`. Resultado: 36 FAIL y 11 PASS. Síntomas reales: una solicitud se aceptó
+sin verificar la identidad (D13-01) y pasó de recibida a ejecutada sin aceptarse (D13-06). Una limitación,
+una oposición, una cancelación y una revocación se marcaron como ejecutadas sin su efecto en la cuenta
+(D13-11, 15, 16 y 18). El derecho, la fecha de recepción y el plazo se pudieron cambiar (D13-09, 10 y 22).
+Una solicitud cerrada se reabrió (D13-13) y `jobs` borró una solicitud abierta (D13-34). La alta sin cuenta
+o ya aceptada se admitió (D13-29 y 30), igual que los motivos de negativa en texto libre (D13-32). Las
+columnas de verificación, de ampliación por plazo y de desistimiento no existían (42703), y tampoco el
+calendario hábil (42P01). Los 11 PASS en rojo no distinguen el defecto: D13-07 «se acepta tras verificar»
+pasó porque el esquema viejo aceptaba sin verificar. Con el esquema corregido pasan las 281 pruebas de la
+suite.

@@ -19,9 +19,18 @@ SCENARIO = {"scenario_key": "DEMO-BECAS", "self_reported_first": True}
 S = "/api/v1/sessions/{session_id}"
 A = "/api/v1/admin"
 V = A + "/scenario-versions/{version_id}"
+R = A + "/arco-requests"
+Q = R + "/{request_id}"
 ADMIN_IDS = {
     "scenario_id": "00000000-0000-4000-8000-000000000000",
     "version_id": "00000000-0000-4000-8000-000000000000",
+    "request_id": "00000000-0000-4000-8000-000000000000",
+}
+ARCO = {
+    "account_id": "00000000-0000-4000-8000-000000000000",
+    "requester_email": "titular@example.test",
+    "right_type": "access",
+    "description": "Prueba de acceso",
 }
 SPEC = {
     "key": "prueba-acceso",
@@ -73,6 +82,18 @@ RUTAS = {
     ("POST", V + "/publish"): (ADMIN, None),
     ("POST", V + "/retire"): (ADMIN, None),
     ("DELETE", V): (ADMIN, None),
+    ("POST", R): (ADMIN, ARCO),
+    ("GET", R): (ADMIN, None),
+    ("GET", Q): (ADMIN, None),
+    ("POST", Q + "/request-info"): (ADMIN, None),
+    ("POST", Q + "/info-received"): (ADMIN, None),
+    ("PUT", Q + "/identity-document"): (ADMIN, None),
+    ("POST", Q + "/verify-identity"): (ADMIN, {"method": "account_data"}),
+    ("POST", Q + "/extend"): (ADMIN, {"deadline": "response", "reason": "data_location"}),
+    ("POST", Q + "/accept"): (ADMIN, None),
+    ("POST", Q + "/deny"): (ADMIN, {"reason": "data_not_held"}),
+    ("POST", Q + "/withdraw"): (ADMIN, {"reason": "requester"}),
+    ("POST", Q + "/execute"): (ADMIN, None),
 }
 
 

@@ -90,6 +90,8 @@ services:
       NUKYRO_ORIGIN: ${NUKYRO_ORIGIN:-https://proxy}
       NUKYRO_OIDC_JWKS_URL: http://issuer:8080/.well-known/jwks.json
       NUKYRO_LOCAL_IDENTITY_URL: http://issuer:8080
+      # Documentos de identidad de ARCO (A-11, D-15): volumen propio; se borran al cerrar (RF-086)
+      NUKYRO_ARCO_DOCUMENTS_DIR: /var/lib/nukyro/arco-documents
       NUKYRO_DB_API_USER: ${NUKYRO_DB_API_USER:-nukyro_api_app}
       NUKYRO_DB_API_PASSWORD: ${NUKYRO_DB_API_PASSWORD:?falta}
       NUKYRO_DB_ADMIN_USER: ${NUKYRO_DB_ADMIN_USER:-nukyro_admin_app}
@@ -98,6 +100,8 @@ services:
       NUKYRO_DB_JOBS_PASSWORD: ${NUKYRO_DB_JOBS_PASSWORD:?falta}
       NUKYRO_DB_ANALYTICS_USER: ${NUKYRO_DB_ANALYTICS_USER:-nukyro_analytics_app}
       NUKYRO_DB_ANALYTICS_PASSWORD: ${NUKYRO_DB_ANALYTICS_PASSWORD:?falta}
+    volumes:
+      - arco_documents:/var/lib/nukyro/arco-documents
     depends_on:
       seed:
         condition: service_completed_successfully
@@ -181,3 +185,4 @@ services:
 volumes:
   pgdata:
   caddy_data:
+  arco_documents:

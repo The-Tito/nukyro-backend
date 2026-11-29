@@ -1047,4 +1047,173 @@ SELECT pg_temp.chk('L-19 la función es del owner, SECURITY DEFINER y con search
         AND EXISTS (SELECT 1 FROM unnest(p.proconfig) c WHERE c LIKE 'search_path=%')
       FROM pg_proc p WHERE p.proname = 'link_participant'$q$);
 
+
+-- =====================================================================
+-- G · Defecto 13: ARCO verifica la identidad, guarda sus transiciones y
+--     comprueba el efecto de cada derecho (T-25, D-30, D-43)
+-- Los ayudantes son plpgsql para que el esquema anterior falle prueba por
+-- prueba (columnas inexistentes) sin detener el script.
+-- =====================================================================
+INSERT INTO admin_users (id, cognito_sub, email, display_name)
+VALUES (pg_temp.id('ae', 601), 'admin-601', 'admin601@example.test', 'Admin 601');
+SELECT pg_temp.mk_account(n, n) FROM generate_series(601, 609) AS n;
+UPDATE accounts SET newsletter_opt_in = true, surveys_opt_in = true WHERE id = pg_temp.id('ac', 604);
+
+CREATE FUNCTION pg_temp.mk_arco(p_n int, p_account int, p_right text) RETURNS void
+LANGUAGE plpgsql AS $$
+BEGIN
+    INSERT INTO nukyro.arco_requests (id, account_id, requester_email, right_type, description, response_due_on)
+    VALUES (pg_temp.id('ad', p_n), pg_temp.id('ac', p_account), 'u' || p_account || '@example.test',
+            p_right, 'Solicitud de prueba', current_date + 28);
+END $$;
+CREATE FUNCTION pg_temp.verify_arco(p_n int) RETURNS void
+LANGUAGE plpgsql AS $$
+BEGIN
+    UPDATE nukyro.arco_requests
+       SET identity_verified_at = now(), identity_verified_by = pg_temp.id('ae', 601),
+           identity_verification_method = 'account_data'
+     WHERE id = pg_temp.id('ad', p_n);
+END $$;
+CREATE FUNCTION pg_temp.accept_arco(p_n int) RETURNS void
+LANGUAGE plpgsql AS $$
+BEGIN
+    UPDATE nukyro.arco_requests SET status = 'accepted', responded_at = now(), execution_due_on = current_date + 21
+     WHERE id = pg_temp.id('ad', p_n);
+END $$;
+CREATE FUNCTION pg_temp.execute_arco(p_n int) RETURNS void
+LANGUAGE plpgsql AS $$
+BEGIN
+    UPDATE nukyro.arco_requests SET status = 'executed', executed_at = now(), closed_at = now()
+     WHERE id = pg_temp.id('ad', p_n);
+END $$;
+
+SET ROLE nukyro_admin;
+-- Limitación (601): verificación completa, transiciones y efecto
+SELECT pg_temp.allow('D13-00 el panel registra una solicitud de limitación', $q$SELECT pg_temp.mk_arco(601, 601, 'limitation')$q$);
+SELECT pg_temp.expect('D13-01 no se acepta sin verificar la identidad',
+ $q$SELECT pg_temp.accept_arco(601)$q$, '23514');
+SELECT pg_temp.expect('D13-02 la verificación va completa: fecha, administrador y método',
+ $q$UPDATE nukyro.arco_requests SET identity_verified_at = now() WHERE id = pg_temp.id('ad', 601)$q$, '23514');
+SELECT pg_temp.expect('D13-03 el método de verificación es de una lista cerrada',
+ $q$UPDATE nukyro.arco_requests SET identity_verified_at = now(), identity_verified_by = pg_temp.id('ae', 601),
+        identity_verification_method = 'llamada' WHERE id = pg_temp.id('ad', 601)$q$, '23514');
+SELECT pg_temp.expect('D13-04 verificar con documento exige haber recibido uno',
+ $q$UPDATE nukyro.arco_requests SET identity_verified_at = now(), identity_verified_by = pg_temp.id('ae', 601),
+        identity_verification_method = 'identity_document' WHERE id = pg_temp.id('ad', 601)$q$, '23514');
+SELECT pg_temp.allow('D13-05 se verifica con los datos de la cuenta', $q$SELECT pg_temp.verify_arco(601)$q$);
+SELECT pg_temp.expect('D13-06 no se salta de recibida a ejecutada', $q$SELECT pg_temp.execute_arco(601)$q$, '23514');
+SELECT pg_temp.allow('D13-07 se acepta tras verificar', $q$SELECT pg_temp.accept_arco(601)$q$);
+SELECT pg_temp.expect('D13-08 la verificación registrada no cambia',
+ $q$UPDATE nukyro.arco_requests SET identity_verification_method = 'identity_document' WHERE id = pg_temp.id('ad', 601)$q$, '23514');
+SELECT pg_temp.expect('D13-09 el derecho solicitado no cambia',
+ $q$UPDATE nukyro.arco_requests SET right_type = 'access' WHERE id = pg_temp.id('ad', 601)$q$, '23514');
+SELECT pg_temp.expect('D13-10 la fecha de recepción no cambia',
+ $q$UPDATE nukyro.arco_requests SET received_at = received_at - interval '1 day' WHERE id = pg_temp.id('ad', 601)$q$, '23514');
+SELECT pg_temp.expect('D13-11 limitación ejecutada sin excluir al participante de las estadísticas',
+ $q$SELECT pg_temp.execute_arco(601)$q$, '23514');
+SELECT pg_temp.allow('D13-12a la limitación excluye al participante',
+ $q$UPDATE nukyro.participants SET exclude_from_stats = true WHERE account_id = pg_temp.id('ac', 601)$q$);
+SELECT pg_temp.allow('D13-12b limitación ejecutada tras excluir al participante', $q$SELECT pg_temp.execute_arco(601)$q$);
+SELECT pg_temp.expect('D13-13 una solicitud cerrada no se reabre',
+ $q$UPDATE nukyro.arco_requests SET status = 'accepted', executed_at = NULL, closed_at = NULL WHERE id = pg_temp.id('ad', 601)$q$, '23514');
+SELECT pg_temp.expect('D13-14 una solicitud cerrada no cambia',
+ $q$UPDATE nukyro.arco_requests SET assigned_admin_id = pg_temp.id('ae', 601) WHERE id = pg_temp.id('ad', 601)$q$, '23514');
+
+-- Oposición (602), cancelación (603) y revocación (604): cada una deja su efecto
+SELECT pg_temp.allow('D13-15a oposición verificada y aceptada',
+ $q$SELECT pg_temp.mk_arco(602, 602, 'opposition'), pg_temp.verify_arco(602), pg_temp.accept_arco(602)$q$);
+SELECT pg_temp.expect('D13-15 oposición ejecutada con el participante en las estadísticas',
+ $q$SELECT pg_temp.execute_arco(602)$q$, '23514');
+SELECT pg_temp.allow('D13-16a cancelación verificada y aceptada',
+ $q$SELECT pg_temp.mk_arco(603, 603, 'cancellation'), pg_temp.verify_arco(603), pg_temp.accept_arco(603)$q$);
+SELECT pg_temp.expect('D13-16 cancelación ejecutada con la cuenta activa',
+ $q$SELECT pg_temp.execute_arco(603)$q$, '23514');
+SELECT pg_temp.allow('D13-17 cancelación ejecutada tras bloquear la cuenta',
+ $q$SELECT nukyro.block_account(pg_temp.id('ac', 603), 'user_request', now() + interval '720 hours'),
+           pg_temp.execute_arco(603)$q$);
+SELECT pg_temp.allow('D13-18a revocación verificada y aceptada',
+ $q$SELECT pg_temp.mk_arco(604, 604, 'revocation'), pg_temp.verify_arco(604), pg_temp.accept_arco(604)$q$);
+SELECT pg_temp.expect('D13-18 revocación ejecutada con consentimientos vigentes',
+ $q$SELECT pg_temp.execute_arco(604)$q$, '23514');
+
+-- Ampliación (605, 606): una sola vez, con motivo cerrado, y el plazo solo cambia con ella
+SELECT pg_temp.allow('D13-19a solicitudes de acceso',
+ $q$SELECT pg_temp.mk_arco(605, 605, 'access'), pg_temp.mk_arco(606, 606, 'access')$q$);
+SELECT pg_temp.allow('D13-19 primera ampliación del plazo de respuesta',
+ $q$UPDATE nukyro.arco_requests SET response_extended = true, response_extension_reason = 'data_location',
+        response_due_on = response_due_on + 28 WHERE id = pg_temp.id('ad', 605)$q$);
+SELECT pg_temp.expect('D13-20 la ampliación no se revierte',
+ $q$UPDATE nukyro.arco_requests SET response_extended = false, response_extension_reason = NULL WHERE id = pg_temp.id('ad', 605)$q$, '23514');
+SELECT pg_temp.expect('D13-21 el motivo de ampliación es de una lista cerrada',
+ $q$UPDATE nukyro.arco_requests SET response_extended = true, response_extension_reason = 'porque sí',
+        response_due_on = response_due_on + 28 WHERE id = pg_temp.id('ad', 606)$q$, '23514');
+SELECT pg_temp.expect('D13-22 el plazo de respuesta no se mueve sin ampliación ni subsanación',
+ $q$UPDATE nukyro.arco_requests SET response_due_on = response_due_on + 5 WHERE id = pg_temp.id('ad', 606)$q$, '23514');
+
+-- Requerimiento de información (607 a 609): una vez, y «no presentada» solo si se pidió
+SELECT pg_temp.allow('D13-23a solicitudes con requerimiento',
+ $q$SELECT pg_temp.mk_arco(607, 607, 'rectification'), pg_temp.mk_arco(608, 608, 'access'),
+           pg_temp.mk_arco(609, 609, 'access')$q$);
+SELECT pg_temp.allow('D13-23 se requiere información al titular',
+ $q$UPDATE nukyro.arco_requests SET status = 'awaiting_info', info_requested_at = now(), info_due_on = current_date + 14
+     WHERE id IN (pg_temp.id('ad', 607), pg_temp.id('ad', 608))$q$);
+SELECT pg_temp.expect('D13-24 desistir exige un motivo',
+ $q$UPDATE nukyro.arco_requests SET status = 'withdrawn', closed_at = now() WHERE id = pg_temp.id('ad', 607)$q$, '23514');
+SELECT pg_temp.allow('D13-25 la información llega y el plazo vuelve a correr',
+ $q$UPDATE nukyro.arco_requests SET status = 'in_review', info_received_at = now(), response_due_on = current_date + 29
+     WHERE id = pg_temp.id('ad', 607)$q$);
+SELECT pg_temp.expect('D13-26 la información se requiere una sola vez',
+ $q$UPDATE nukyro.arco_requests SET status = 'awaiting_info' WHERE id = pg_temp.id('ad', 607)$q$, '23514');
+SELECT pg_temp.allow('D13-27 sin respuesta del titular la solicitud queda como no presentada',
+ $q$UPDATE nukyro.arco_requests SET status = 'withdrawn', withdrawal_reason = 'info_not_provided', closed_at = now()
+     WHERE id = pg_temp.id('ad', 608)$q$);
+SELECT pg_temp.expect('D13-28 «no presentada» solo si se requirió información',
+ $q$UPDATE nukyro.arco_requests SET status = 'withdrawn', withdrawal_reason = 'info_not_provided', closed_at = now()
+     WHERE id = pg_temp.id('ad', 609)$q$, '23514');
+
+-- Alta y negativa
+SELECT pg_temp.expect('D13-29 una solicitud del panel exige cuenta',
+ $q$INSERT INTO nukyro.arco_requests (requester_email, right_type, description, response_due_on)
+    VALUES ('x@example.test', 'access', 'Sin cuenta', current_date + 28)$q$, '23514');
+SELECT pg_temp.expect('D13-30 una solicitud nace recibida',
+ $q$INSERT INTO nukyro.arco_requests (account_id, requester_email, right_type, description, status, response_due_on,
+                                      responded_at, execution_due_on)
+    VALUES (pg_temp.id('ac', 609), 'x@example.test', 'access', 'Ya aceptada', 'accepted', current_date + 28, now(), current_date + 40)$q$, '23514');
+SELECT pg_temp.expect('D13-31 la descripción tiene un límite de longitud',
+ $q$INSERT INTO nukyro.arco_requests (account_id, requester_email, right_type, description, response_due_on)
+    VALUES (pg_temp.id('ac', 609), 'x@example.test', 'access', repeat('a', 2001), current_date + 28)$q$, '23514');
+SELECT pg_temp.expect('D13-32 el motivo de negativa es de una lista cerrada',
+ $q$UPDATE nukyro.arco_requests SET status = 'denied', responded_at = now(), denial_reason = 'no quiero', closed_at = now()
+     WHERE id = pg_temp.id('ad', 609)$q$, '23514');
+SELECT pg_temp.allow('D13-33 se niega por identidad no acreditada sin verificarla',
+ $q$UPDATE nukyro.arco_requests SET status = 'denied', responded_at = now(), denial_reason = 'identity_not_accredited',
+        closed_at = now() WHERE id = pg_temp.id('ad', 609)$q$);
+RESET ROLE;
+
+-- Purga (RET-07) y cuenta eliminada
+SET ROLE nukyro_jobs;
+SELECT pg_temp.expect('D13-34 jobs no borra una solicitud abierta',
+ $q$DELETE FROM nukyro.arco_requests WHERE id = pg_temp.id('ad', 606)$q$, '23514');
+SELECT pg_temp.allow('D13-35 jobs borra una solicitud cerrada',
+ $q$DELETE FROM nukyro.arco_requests WHERE id = pg_temp.id('ad', 601)$q$);
+RESET ROLE;
+SELECT pg_temp.allow('D13-36a eliminar la cuenta deja la solicitud cerrada sin cuenta',
+ $q$DELETE FROM nukyro.accounts WHERE id = pg_temp.id('ac', 603)$q$);
+SELECT pg_temp.chk('D13-36 la solicitud sobrevive sin cuenta',
+ $q$SELECT account_id IS NULL FROM nukyro.arco_requests WHERE id = pg_temp.id('ad', 603)$q$);
+
+-- Calendario de días inhábiles (A-08, ACU-SABG-2026)
+SELECT pg_temp.chk('D13-37 el acuerdo de 2026 carga 13 días entre semana dentro de su vigencia',
+ $q$SELECT count(*) = 13 AND bool_and(extract(isodow FROM d.day) < 6)
+           AND bool_and(d.day BETWEEN c.covers_from AND c.covers_to)
+      FROM nukyro.non_business_days d JOIN nukyro.business_calendars c ON c.source = d.source
+     WHERE c.source = 'ACU-SABG-2026'$q$);
+SELECT pg_temp.expect('D13-38 un fin de semana no se guarda como inhábil (ya lo es)',
+ $q$INSERT INTO nukyro.non_business_days (day, source) VALUES ('2026-01-03', 'ACU-SABG-2026')$q$, '23514');
+SELECT pg_temp.chk('D13-39 el panel lee el calendario y no lo cambia; la API no lo lee',
+ $q$SELECT has_table_privilege('nukyro_admin', 'nukyro.non_business_days', 'SELECT')
+       AND has_table_privilege('nukyro_admin', 'nukyro.business_calendars', 'SELECT')
+       AND NOT has_table_privilege('nukyro_admin', 'nukyro.non_business_days', 'INSERT')
+       AND NOT has_table_privilege('nukyro_api', 'nukyro.non_business_days', 'SELECT')$q$);
+
 SELECT pg_temp.finish();
