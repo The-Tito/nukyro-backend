@@ -13,7 +13,9 @@ x-db-env: &db-env
 
 services:
   db:
-    image: postgres:16
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+    # 10 procesos de la API por 4 roles y su pool acotado caben con holgura (T-27)
+    command: ["postgres", "-c", "max_connections=200"]
     environment:
       POSTGRES_PASSWORD: ${NUKYRO_DB_SUPERUSER_PASSWORD:?falta, ver scripts/gen-env}
       POSTGRES_DB: ${NUKYRO_DB_NAME:-nukyro}
@@ -90,8 +92,12 @@ services:
       NUKYRO_ORIGIN: ${NUKYRO_ORIGIN:-https://proxy}
       NUKYRO_OIDC_JWKS_URL: http://issuer:8080/.well-known/jwks.json
       NUKYRO_LOCAL_IDENTITY_URL: http://issuer:8080
+      # Procesos de uvicorn (T-27): la API es síncrona y un solo proceso atiende de uno en uno
+      WEB_CONCURRENCY: ${NUKYRO_API_WORKERS:-10}
       # Documentos de identidad de ARCO (A-11, D-15): volumen propio; se borran al cerrar (RF-086)
       NUKYRO_ARCO_DOCUMENTS_DIR: /var/lib/nukyro/arco-documents
+      # Registro de bajas fuera de la base respaldada (A-12): no entra en el respaldo
+      NUKYRO_ERASURE_LEDGER: /var/lib/nukyro/bajas/registro.jsonl
       NUKYRO_DB_API_USER: ${NUKYRO_DB_API_USER:-nukyro_api_app}
       NUKYRO_DB_API_PASSWORD: ${NUKYRO_DB_API_PASSWORD:?falta}
       NUKYRO_DB_ADMIN_USER: ${NUKYRO_DB_ADMIN_USER:-nukyro_admin_app}
@@ -102,6 +108,7 @@ services:
       NUKYRO_DB_ANALYTICS_PASSWORD: ${NUKYRO_DB_ANALYTICS_PASSWORD:?falta}
     volumes:
       - arco_documents:/var/lib/nukyro/arco-documents
+      - erasure_ledger:/var/lib/nukyro/bajas
     depends_on:
       seed:
         condition: service_completed_successfully
@@ -114,7 +121,7 @@ services:
       retries: 20
 
   proxy:
-    image: caddy:2-alpine
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     ports:
       # Solo el equipo local; el puerto se cambia con NUKYRO_HTTPS_BIND (p. ej. 127.0.0.1:9443)
       - "${NUKYRO_HTTPS_BIND:-127.0.0.1:8443}:443"
@@ -138,6 +145,9 @@ services:
       NUKYRO_DB_JOBS_PASSWORD: ${NUKYRO_DB_JOBS_PASSWORD:?falta}
       NUKYRO_LOCAL_IDENTITY_URL: http://issuer:8080
       NUKYRO_LOCAL_IDENTITY_ADMIN_KEY: ${NUKYRO_LOCAL_IDENTITY_ADMIN_KEY:-}
+      NUKYRO_ERASURE_LEDGER: /var/lib/nukyro/bajas/registro.jsonl
+    volumes:
+      - erasure_ledger:/var/lib/nukyro/bajas
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -148,7 +158,7 @@ services:
   # E4 lo califica. Solo existe en el perfil test; no publica puertos ni forma parte de la API.
   blackbox-seed:
     profiles: [test]
-    image: postgres:16
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     restart: "no"
     entrypoint: ["sh", "-c"]
     command:
@@ -186,3 +196,4 @@ volumes:
   pgdata:
   caddy_data:
   arco_documents:
+  erasure_ledger:

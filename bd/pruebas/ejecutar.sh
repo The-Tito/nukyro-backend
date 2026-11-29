@@ -40,7 +40,7 @@ psq() { docker exec -i "$C" psql -X -q -v ON_ERROR_STOP=1 "$@"; }
 export C
 
 echo "== Levantando postgres:16 desechable ($C) =="
-docker run -d --rm --name "$C" -e POSTGRES_PASSWORD=local postgres:16 >/dev/null || { echo "FAIL no se pudo crear el contenedor"; exit 1; }
+docker run -d --rm --name "$C" -e POSTGRES_PASSWORD=local postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a >/dev/null || { echo "FAIL no se pudo crear el contenedor"; exit 1; }
 listo=0
 for _ in $(seq 1 90); do
     # por TCP: el servidor temporal de initdb solo escucha por socket

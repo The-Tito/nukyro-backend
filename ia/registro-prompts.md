@@ -179,3 +179,15 @@ verificación local y auditoría de criterios en `tests/trazabilidad-e7.md`.
 **Prompt:** «ya fusioné el PR #27, empieza T-25».
 **Resultado:** defecto 13 reproducido en rojo y corregido en `bd/schema.sql`, con calendario hábil y guarda de ARCO. Servicio de plazos, almacén de documentos y rutas en `src/nukyro/modules/admin/` (`deadlines.py`, `documents.py`, `arco.py`, `arco_routes.py`), purga a 12 meses y pruebas en `bd/pruebas/`, `tests/unit/test_arco.py` y `tests/integration/test_arco.py`. EV-07 en `d65e889`, D-45 declarada, T-25 cerrada y Puerta B de E7 delegadas (D-32). KG v1.50.0.
 **Revisión humana:** pendiente. Hay que revisar D-45, sobre todo el cómputo de plazos y la rectificación con constancia del proveedor, y la Puerta B delegada.
+
+## 2026-11-29 · Plan y aceptación del backend (E8, T-26 a T-28)
+
+**Modelo:** Claude Opus 5.5 (claude-opus-5-5), Claude Code, sesión principal sin agentes (D-33).
+**Prompt:** «ya fusioné el PR #28, planea E8» y, después, «sí a todo, haz tu el recorrido, pero no tenemos mucho tiempo para ello».
+**Resultado:**
+- Plan de E8 (`context/etapas/etapa-8.md`) y D-46.
+- Matriz de aceptación y sabotajes (`tests/aceptacion/`, `scripts/matriz.py`, `scripts/sabotear.py`).
+- Carga, registro de bajas, respaldo y restauración, y revisión de registros: `tests/integration/test_carga.py`, `test_respaldo.py`, `test_registros.py`, `src/nukyro/erasures.py`, `restore.py` y `serve.py`.
+- Imágenes por digest, Dependabot, `GUIA-LOCAL.md`, `contrato/openapi.json` y `scripts/recorrido.py`.
+- EV-08 y E8 cerrada. KG v1.53.0.
+**Revisión humana:** el usuario aprobó la Puerta A y delegó el recorrido. Quedan pendientes la Puerta B delegada, D-47 (modelo de carga) y el release a `main`.

@@ -344,7 +344,7 @@ def _revoke(conn: Connection, account: UUID, status: str) -> None:
         )
 
 
-def execute(conn: Connection, request_id: UUID, store, changes: dict | None) -> dict:
+def execute(conn: Connection, request_id: UUID, store, changes: dict | None, ledger=None) -> dict:
     """Ejecuta el derecho aceptado y cierra la solicitud.
 
     El acceso devuelve los datos sin guardarlos.
@@ -379,6 +379,8 @@ def execute(conn: Connection, request_id: UUID, store, changes: dict | None) -> 
                 text(f"UPDATE nukyro.accounts SET {sets} WHERE id = :a"), {"a": account, **changes}
             )
         elif right == "cancellation":
+            if ledger is not None:  # antes de confirmar (A-12)
+                ledger.record("account_cancelled", account)
             # Mismo bloqueo que la inactividad: 30 días antes de la purga (RF-080, D-20)
             conn.execute(
                 text(
@@ -387,6 +389,11 @@ def execute(conn: Connection, request_id: UUID, store, changes: dict | None) -> 
                 {"a": account},
             )
         elif right in ("opposition", "limitation"):
+            participant = conn.execute(
+                text("SELECT id FROM nukyro.participants WHERE account_id = :a"), {"a": account}
+            ).scalar_one_or_none()
+            if ledger is not None and participant is not None:
+                ledger.record("participant_excluded", participant)
             # D-30 y D-43: se conservan los datos y la cuenta sale de reportes, encuesta y archivo
             conn.execute(
                 text(
@@ -396,6 +403,8 @@ def execute(conn: Connection, request_id: UUID, store, changes: dict | None) -> 
                 {"a": account},
             )
         elif right == "revocation":
+            if ledger is not None:
+                ledger.record("account_revoked", account)
             _revoke(conn, account, status)
     _close(conn, row, store, "status = 'executed', executed_at = now()", {})
     return result

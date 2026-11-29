@@ -1,0 +1,33 @@
+{
+ "_": "Sabotajes de T-26. scripts/sabotear.py aplica cada uno en un worktree temporal y exige que ./scripts/verify falle.",
+ "sabotajes": [
+  {
+   "nombre": "idempotencia",
+   "regla": "RN-14 y RNF-09: un reintento devuelve la decisión confirmada",
+   "cambios": [["src/nukyro/engine/engine.py", "    if prior is not None:\n", "    if False and prior is not None:\n"]]
+  },
+  {
+   "nombre": "filtro-de-dueno",
+   "regla": "RNF-03 y ADR-008 §5: una sesión solo la usa su participante",
+   "cambios": [["src/nukyro/modules/simulation/queries.py", "\"WHERE id = :s AND participant_id = :p FOR UPDATE\"", "\"WHERE id = :s AND (participant_id = :p OR true) FOR UPDATE\""]]
+  },
+  {
+   "nombre": "oposicion",
+   "regla": "RF-079: quien se opuso no entra al archivo agregado",
+   "cambios": [["bd/schema.sql", "    IF NOT FOUND OR v_excluded THEN RETURN 0; END IF;\n", "    IF NOT FOUND THEN RETURN 0; END IF;\n"]]
+  },
+  {
+   "nombre": "umbral",
+   "regla": "RN-20: no se publican cifras de grupos con menos de 10",
+   "cambios": [
+    ["bd/schema.sql", "    SELECT count(*) < 10,\n", "    SELECT count(*) < 9,\n"],
+    ["bd/schema.sql", "           CASE WHEN count(*) >= 10 THEN count(*)::integer END,\n", "           CASE WHEN count(*) >= 9 THEN count(*)::integer END,\n"]
+   ]
+  },
+  {
+   "nombre": "bloqueo-de-publicacion",
+   "regla": "RF-066: un borrador inválido no se publica",
+   "cambios": [["src/nukyro/modules/publishing/service.py", "    if issues:\n        raise InvalidScenario(issues)\n", "    if False and issues:\n        raise InvalidScenario(issues)\n"]]
+  }
+ ]
+}
