@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.53.0",
+    "version": "1.54.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -372,6 +372,11 @@
         "version": "1.53.0",
         "fecha": "2026-11-29",
         "cambio": "T-26, T-27 y T-28 cerradas por delegación (D-32). EV-08: verify dos veces desde un clon limpio en 1af9b8f y 5 de 5 sabotajes detectados. Puerta B de E8 delegada; E8 cerrada y backend local terminado según D-15. El release a main queda pendiente del usuario."
+      },
+      {
+        "version": "1.54.0",
+        "fecha": "2026-11-29",
+        "cambio": "D-48: el frontend lo lleva otro integrante en nukyro-frontend (Next.js); A-01 cerrada y guía de integración en contrato/. D-49: release 1.0.0 del backend a main."
       }
     ]
   },
@@ -522,8 +527,8 @@
     ]
   },
   "estadisticas": {
-    "nodos": 529,
-    "aristas": 920,
+    "nodos": 531,
+    "aristas": 924,
     "conflictos": 21,
     "conflictos_por_estado": {
       "resuelto": 19,
@@ -543,7 +548,7 @@
       "ConjuntoPrincipios": 1,
       "Contacto": 1,
       "Cookie": 2,
-      "Decision": 76,
+      "Decision": 78,
       "Degradado": 2,
       "Descargo": 4,
       "DisenoEvaluacion": 1,
@@ -6772,8 +6777,8 @@
       "id": "A-01",
       "tipo": "Decision",
       "nombre": "Framework de frontend",
-      "texto": "El KG no define el framework ni el repositorio de la interfaz y el panel.",
-      "estado": "abierta",
+      "texto": "Cerrada por D-48: la interfaz y el panel los desarrolla otro integrante del equipo en un repositorio aparte (nukyro-frontend) con Next.js. El backend solo publica el contrato.",
+      "estado": "cerrada",
       "fecha": "2026-11-22",
       "ruta": "context/decisiones.md",
       "buscar": "| A-01 |",
@@ -6781,8 +6786,13 @@
         {
           "doc": "DECISION-USUARIO",
           "seccion": "2026-11-22"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
         }
-      ]
+      ],
+      "quien": "usuario"
     },
     {
       "id": "A-02",
@@ -9122,6 +9132,42 @@
         {
           "doc": "D-46",
           "seccion": "E8"
+        }
+      ]
+    },
+    {
+      "id": "D-48",
+      "tipo": "Decision",
+      "nombre": "Frontend a cargo de otro integrante",
+      "texto": "La interfaz y el panel los desarrolla otro integrante del equipo en el repositorio nukyro-frontend (Next.js 16, React 19, Tailwind 4); el usuario trabaja solo el backend. El backend no modifica ese repositorio: entrega contrato/openapi.json y la guía contrato/INTEGRACION-FRONTEND.md, con los puntos del frontend que chocan con RF-073, D-35 y D-06. Cierra A-01. CONF-19 queda con quien lleva la interfaz.",
+      "quien": "usuario",
+      "estado": "tomada",
+      "fecha": "2026-11-29",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-48 |",
+      "cita": "revisa el repositorio del frontend ya tiene avances y no me corresponde a mi trabajarlo, a mi el backend",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "D-49",
+      "tipo": "Decision",
+      "nombre": "Release 1.0.0 del backend",
+      "texto": "El usuario pide el release completo del backend terminado (D-15, E8). Se hace con release/1.0.0 desde develop, versión 1.0.0 en pyproject, PR a main y PR de regreso a develop; el usuario fusiona (D-41) con el historial completo (D-44). La etiqueta v1.0.0 y la publicación en GitHub van sobre el commit de fusión en main.",
+      "quien": "usuario",
+      "estado": "tomada",
+      "fecha": "2026-11-29",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-49 |",
+      "cita": "en este momento ya esta finalizado el backend? si es asi realiza el relaese completo",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
         }
       ]
     }
@@ -13744,6 +13790,26 @@
     {
       "origen": "EV-08",
       "relacion": "respalda",
+      "destino": "E8"
+    },
+    {
+      "origen": "D-48",
+      "relacion": "cierra",
+      "destino": "A-01"
+    },
+    {
+      "origen": "D-49",
+      "relacion": "depende_de",
+      "destino": "D-44"
+    },
+    {
+      "origen": "D-49",
+      "relacion": "depende_de",
+      "destino": "D-41"
+    },
+    {
+      "origen": "D-49",
+      "relacion": "depende_de",
       "destino": "E8"
     }
   ],
