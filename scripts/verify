@@ -59,7 +59,7 @@ run_pytest() {
 
 scripts/gen-env "$ENV_FILE" >/dev/null
 # Resumen «PASSED ruta::prueba» para la matriz de aceptación (T-26)
-export PYTEST_ADDOPTS="-rp"
+export PYTEST_ADDOPTS="-rfEp"
 
 step "validador del KG"
 python3 context/validar_kg.py
@@ -99,7 +99,7 @@ run_pytest unit uv run --frozen pytest tests/unit
 step "API real para las pruebas de integración"
 "${COMPOSE[@]}" up -d --build proxy >/dev/null
 run_pytest integration uv run --frozen pytest tests/integration
-run_pytest blackbox "${COMPOSE[@]}" --profile test run --rm -T --build -e PYTEST_ADDOPTS=-rp blackbox
+run_pytest blackbox "${COMPOSE[@]}" --profile test run --rm -T --build -e PYTEST_ADDOPTS=-rfEp blackbox
 
 step "matriz de aceptación (T-26)"
 python3 scripts/matriz.py "$TMP/sql-detalle.out" "$TMP/unit.out" "$TMP/integration.out" "$TMP/blackbox.out" | tee "$TMP/matriz.out"
