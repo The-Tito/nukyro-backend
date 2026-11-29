@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest==9.2.0", "httpx==0.28.1", "ruff==0.17.6"]
+dev = ["pytest==9.2.0", "httpx==0.29.0", "ruff==0.17.6"]
 
 [tool.uv]
 package = false  # aplicación, no biblioteca: src/ se usa con PYTHONPATH
