@@ -363,3 +363,9 @@ Lo más reciente va al final. Formato de cada entrada:
 - **EV-07:** `./scripts/verify` en `d65e889` desde una base vacía: sql=359, unit=288, integration=782,
   blackbox=91. 87 de 87 RF en el alcance local. Auditoría en la sesión sin hallazgos que bloqueen. Escaneos limpios.
 - **Decisiones:** T-25 cerrada y Puerta B de E7 delegadas (D-32). KG v1.50.0.
+
+## 2026-11-29: E8, planear (propuesta)
+- **Resultado:** `context/etapas/etapa-8.md` con dictamen «Con ajuste». `verify` aún no liga cada RF con una prueba ejecutada ni corre sabotajes, carga o restauración; las imágenes no están fijadas por digest y no hay guía ni OpenAPI exportado.
+- **Revisión:** `./scripts/verify` desde cero en `develop` `3ecad71`: sql=359, unit=288, integration=782 y blackbox=91, sin fallos.
+- **Decisiones:** A-12 (restaurar sin devolver bajas), A-13 (responsable de dependencias) y A-14 (recorrido manual) abiertas para la Puerta A. KG v1.51.0.
+- **Evidencia:** `python3 context/validar_kg.py`.

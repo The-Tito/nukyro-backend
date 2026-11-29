@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.50.0",
+    "version": "1.51.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -357,6 +357,11 @@
         "version": "1.50.0",
         "fecha": "2026-11-29",
         "cambio": "T-25 cerrada por delegación (D-32) con el defecto 13 corregido. D-45 declara los detalles de implementación de ARCO. EV-07 comprueba E7 en d65e889; Puerta B delegada y E7 cerrada."
+      },
+      {
+        "version": "1.51.0",
+        "fecha": "2026-11-29",
+        "cambio": "Plan de E8 propuesto (context/etapas/etapa-8.md), con dictamen «Con ajuste». A-12, A-13 y A-14 abiertas para la Puerta A."
       }
     ]
   },
@@ -507,8 +512,8 @@
     ]
   },
   "estadisticas": {
-    "nodos": 523,
-    "aristas": 906,
+    "nodos": 526,
+    "aristas": 912,
     "conflictos": 21,
     "conflictos_por_estado": {
       "resuelto": 19,
@@ -528,7 +533,7 @@
       "ConjuntoPrincipios": 1,
       "Contacto": 1,
       "Cookie": 2,
-      "Decision": 71,
+      "Decision": 74,
       "Degradado": 2,
       "Descargo": 4,
       "DisenoEvaluacion": 1,
@@ -8962,6 +8967,54 @@
           "seccion": "verificación delegada"
         }
       ]
+    },
+    {
+      "id": "A-12",
+      "tipo": "Decision",
+      "nombre": "Restaurar sin devolver a quien se dio de baja",
+      "texto": "Un respaldo anterior a una baja devolvería a esa persona al restaurarse (RNF-14). Recomendación: registro de bajas fuera de la base respaldada, solo con uuid y fecha; se vuelve a aplicar al restaurar y se conserva lo mismo que el respaldo más antiguo (7 días en local).",
+      "estado": "abierta",
+      "fecha": "2026-11-29",
+      "ruta": "context/decisiones.md",
+      "buscar": "| A-12 |",
+      "fuente": [
+        {
+          "doc": "E8",
+          "seccion": "context/etapas/etapa-8.md"
+        }
+      ]
+    },
+    {
+      "id": "A-13",
+      "tipo": "Decision",
+      "nombre": "Responsable y frecuencia de las dependencias",
+      "texto": "RNF-16 pide responsable y frecuencia antes del piloto. Recomendación: el usuario o el integrante que indique (PER-xx), revisión mensual con Dependabot y vulnerabilidades críticas en 72 horas.",
+      "estado": "abierta",
+      "fecha": "2026-11-29",
+      "ruta": "context/decisiones.md",
+      "buscar": "| A-13 |",
+      "fuente": [
+        {
+          "doc": "E8",
+          "seccion": "context/etapas/etapa-8.md"
+        }
+      ]
+    },
+    {
+      "id": "A-14",
+      "tipo": "Decision",
+      "nombre": "Formato del recorrido manual",
+      "texto": "Sin interfaz (A-01), el recorrido manual de T-28 necesita una herramienta. Recomendación: scripts/recorrido guiado contra el entorno local.",
+      "estado": "abierta",
+      "fecha": "2026-11-29",
+      "ruta": "context/decisiones.md",
+      "buscar": "| A-14 |",
+      "fuente": [
+        {
+          "doc": "E8",
+          "seccion": "context/etapas/etapa-8.md"
+        }
+      ]
     }
   ],
   "aristas": [
@@ -13513,6 +13566,36 @@
       "origen": "D-45",
       "relacion": "concreta",
       "destino": "D-43"
+    },
+    {
+      "origen": "A-12",
+      "relacion": "afecta",
+      "destino": "T-27"
+    },
+    {
+      "origen": "A-12",
+      "relacion": "afecta",
+      "destino": "E8"
+    },
+    {
+      "origen": "A-13",
+      "relacion": "afecta",
+      "destino": "T-27"
+    },
+    {
+      "origen": "A-13",
+      "relacion": "afecta",
+      "destino": "E8"
+    },
+    {
+      "origen": "A-14",
+      "relacion": "afecta",
+      "destino": "T-28"
+    },
+    {
+      "origen": "A-14",
+      "relacion": "afecta",
+      "destino": "E8"
     }
   ],
   "conflictos": [

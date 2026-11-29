@@ -74,6 +74,9 @@ Al resolverse, la fila queda `cerrada` y se crea un D-xx que la cierra.
 | A-09 | **Prevención y ampliación de plazos de ARCO.** Cerrada por D-43: 20 y 15 días hábiles (LFPDPPP art. 31), una ampliación igual; requerimiento en 5 días, 10 para el titular, y el plazo de 20 vuelve a correr al día siguiente de la respuesta (Reglamento arts. 95 a 97). | E7 | D-43 | cerrada |
 | A-10 | **Granularidad de la API de contenido.** La API reemplaza el borrador como documento completo con el formato del importador, en una sola transacción. | E7 | D-42 | cerrada |
 | A-11 | **Almacén y límites del documento de identidad.** Cerrada por D-43: archivo local detrás de una interfaz (D-15), PDF, JPG o PNG, hasta 5 MB, firma comprobada; se borra al cerrar (RF-086). | E7 | D-43 | cerrada |
+| A-12 | **Restaurar sin devolver a quien se dio de baja.** Un respaldo anterior a una baja devolvería a esa persona al restaurarse (RNF-14). Recomendación: registro de bajas fuera de la base respaldada, solo con uuid y fecha; se vuelve a aplicar al restaurar y se conserva lo mismo que el respaldo más antiguo (7 días en local). | E8 | | abierta |
+| A-13 | **Responsable y frecuencia de las dependencias.** RNF-16 pide responsable y frecuencia antes del piloto. Recomendación: el usuario o el integrante que indique (PER-xx), revisión mensual con Dependabot y vulnerabilidades críticas en 72 horas. | E8 | | abierta |
+| A-14 | **Formato del recorrido manual.** Sin interfaz (A-01), el recorrido manual de T-28 necesita una herramienta. Recomendación: scripts/recorrido guiado contra el entorno local. | E8 | | abierta |
 
 ## Heredadas
 
