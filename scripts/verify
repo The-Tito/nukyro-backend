@@ -58,6 +58,8 @@ run_pytest() {
 }
 
 scripts/gen-env "$ENV_FILE" >/dev/null
+# Resumen «PASSED ruta::prueba» para la matriz de aceptación (T-26)
+export PYTEST_ADDOPTS="-rp"
 
 step "validador del KG"
 python3 context/validar_kg.py
@@ -65,6 +67,9 @@ python3 context/pruebas/probar_validador.py
 
 step "SQL congelado al día"
 python3 scripts/freeze_schema.py --check
+
+step "contrato OpenAPI al día (T-28)"
+uv run --frozen python scripts/openapi.py --check
 
 step "ruff (lint y formato)"
 uv run --frozen ruff check src tests migrations scripts
@@ -92,7 +97,10 @@ run_pytest unit uv run --frozen pytest tests/unit
 step "API real para las pruebas de integración"
 "${COMPOSE[@]}" up -d --build proxy >/dev/null
 run_pytest integration uv run --frozen pytest tests/integration
-run_pytest blackbox "${COMPOSE[@]}" --profile test run --rm -T --build blackbox
+run_pytest blackbox "${COMPOSE[@]}" --profile test run --rm -T --build -e PYTEST_ADDOPTS=-rp blackbox
+
+step "matriz de aceptación (T-26)"
+python3 scripts/matriz.py "$TMP/sql.out" "$TMP/unit.out" "$TMP/integration.out" "$TMP/blackbox.out" | tee "$TMP/matriz.out"
 
 echo
 echo "== verify OK"
@@ -102,4 +110,5 @@ if [[ -n "$(git status --porcelain)" ]]; then
 fi
 echo "commit: $(git rev-parse --short HEAD)$dirty"
 echo "pruebas aprobadas: $COUNTS"
+grep -E "^RF por estado|^RN, RNF" "$TMP/matriz.out"
 echo "no probado: AWS RDS, Cognito"

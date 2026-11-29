@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from nukyro import security
+from nukyro import erasures, security
 from nukyro.config import load_oidc_settings, load_settings, load_web_settings
 from nukyro.db import build_engines, verify_engines
 from nukyro.identity import OidcVerifier
@@ -61,6 +61,7 @@ async def lifespan(app: FastAPI):
     # Documentos de identidad de ARCO (A-11): sin carpeta configurada, el panel no los recibe
     arco_dir = os.environ.get("NUKYRO_ARCO_DOCUMENTS_DIR")
     app.state.arco_documents = LocalDocumentStore(Path(arco_dir)) if arco_dir else None
+    app.state.erasure_ledger = erasures.from_env()  # registro de bajas (A-12)
     app.state.engines = engines
     log.info("API lista: %d conexiones verificadas", len(engines))
     yield

@@ -184,5 +184,5 @@ def execute(
         identity,
         request_id,
         "execute",
-        lambda c, a: arco.execute(c, request_id, store, changes),
+        lambda c, a: arco.execute(c, request_id, store, changes, request.app.state.erasure_ledger),
     )

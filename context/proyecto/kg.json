@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.51.0",
+    "version": "1.52.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -362,6 +362,11 @@
         "version": "1.51.0",
         "fecha": "2026-11-29",
         "cambio": "Plan de E8 propuesto (context/etapas/etapa-8.md), con dictamen «Con ajuste». A-12, A-13 y A-14 abiertas para la Puerta A."
+      },
+      {
+        "version": "1.52.0",
+        "fecha": "2026-11-29",
+        "cambio": "D-46: Puerta A de E8 aprobada; A-12 y A-13 cerradas; A-14 cierra con el recorrido a cargo del asistente y cambia un criterio de T-28. D-47 declara el modelo de carga y los ajustes de rendimiento. E8, T-26, T-27 y T-28 en curso."
       }
     ]
   },
@@ -512,8 +517,8 @@
     ]
   },
   "estadisticas": {
-    "nodos": 526,
-    "aristas": 912,
+    "nodos": 528,
+    "aristas": 919,
     "conflictos": 21,
     "conflictos_por_estado": {
       "resuelto": 19,
@@ -533,7 +538,7 @@
       "ConjuntoPrincipios": 1,
       "Contacto": 1,
       "Cookie": 2,
-      "Decision": 74,
+      "Decision": 76,
       "Degradado": 2,
       "Descargo": 4,
       "DisenoEvaluacion": 1,
@@ -7565,10 +7570,21 @@
           "seccion": "plan del backend propuesto por el asistente, aprobado por el usuario"
         }
       ],
-      "estado": "pendiente",
+      "estado": "en_curso",
       "fecha": "2026-11-22",
       "ruta": "context/plan.md",
-      "buscar": "| E8 |"
+      "buscar": "| E8 |",
+      "puerta_a": {
+        "estado": "aprobada",
+        "fecha": "2026-11-29",
+        "decision": "D-46",
+        "plan": "context/etapas/etapa-8.md",
+        "alcance": [
+          "T-26",
+          "T-27",
+          "T-28"
+        ]
+      }
     },
     {
       "id": "T-08",
@@ -7989,7 +8005,7 @@
           "seccion": "plan del backend propuesto por el asistente, aprobado por el usuario"
         }
       ],
-      "estado": "pendiente",
+      "estado": "en_curso",
       "fecha": "2026-11-22",
       "ruta": "context/plan.md",
       "buscar": "### T-26 ·"
@@ -8009,7 +8025,7 @@
           "seccion": "plan del backend propuesto por el asistente, aprobado por el usuario"
         }
       ],
-      "estado": "pendiente",
+      "estado": "en_curso",
       "fecha": "2026-11-22",
       "ruta": "context/plan.md",
       "buscar": "### T-27 ·"
@@ -8022,7 +8038,7 @@
       "criterios": [
         "la guía funciona desde un clon limpio",
         "RNF-16 tiene responsable y frecuencia",
-        "el usuario completa el recorrido manual"
+        "el asistente completa el recorrido guiado (A-14, D-46)"
       ],
       "fuente": [
         {
@@ -8030,7 +8046,7 @@
           "seccion": "plan del backend propuesto por el asistente, aprobado por el usuario"
         }
       ],
-      "estado": "pendiente",
+      "estado": "en_curso",
       "fecha": "2026-11-22",
       "ruta": "context/plan.md",
       "buscar": "### T-28 ·"
@@ -8972,8 +8988,8 @@
       "id": "A-12",
       "tipo": "Decision",
       "nombre": "Restaurar sin devolver a quien se dio de baja",
-      "texto": "Un respaldo anterior a una baja devolvería a esa persona al restaurarse (RNF-14). Recomendación: registro de bajas fuera de la base respaldada, solo con uuid y fecha; se vuelve a aplicar al restaurar y se conserva lo mismo que el respaldo más antiguo (7 días en local).",
-      "estado": "abierta",
+      "texto": "Cerrada por D-46: registro de bajas fuera del respaldo con uuid, tipo y fecha; se vuelve a aplicar al restaurar y se conserva 7 días.",
+      "estado": "cerrada",
       "fecha": "2026-11-29",
       "ruta": "context/decisiones.md",
       "buscar": "| A-12 |",
@@ -8981,15 +8997,20 @@
         {
           "doc": "E8",
           "seccion": "context/etapas/etapa-8.md"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
         }
-      ]
+      ],
+      "quien": "usuario"
     },
     {
       "id": "A-13",
       "tipo": "Decision",
       "nombre": "Responsable y frecuencia de las dependencias",
-      "texto": "RNF-16 pide responsable y frecuencia antes del piloto. Recomendación: el usuario o el integrante que indique (PER-xx), revisión mensual con Dependabot y vulnerabilidades críticas en 72 horas.",
-      "estado": "abierta",
+      "texto": "Cerrada por D-46: responsable el usuario; revisión mensual con Dependabot y vulnerabilidades críticas en 72 horas.",
+      "estado": "cerrada",
       "fecha": "2026-11-29",
       "ruta": "context/decisiones.md",
       "buscar": "| A-13 |",
@@ -8997,15 +9018,20 @@
         {
           "doc": "E8",
           "seccion": "context/etapas/etapa-8.md"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
         }
-      ]
+      ],
+      "quien": "usuario"
     },
     {
       "id": "A-14",
       "tipo": "Decision",
       "nombre": "Formato del recorrido manual",
-      "texto": "Sin interfaz (A-01), el recorrido manual de T-28 necesita una herramienta. Recomendación: scripts/recorrido guiado contra el entorno local.",
-      "estado": "abierta",
+      "texto": "Cerrada por D-46: el asistente hace el recorrido guiado con scripts/recorrido.py, porque el usuario tiene poco tiempo.",
+      "estado": "cerrada",
       "fecha": "2026-11-29",
       "ruta": "context/decisiones.md",
       "buscar": "| A-14 |",
@@ -9013,6 +9039,50 @@
         {
           "doc": "E8",
           "seccion": "context/etapas/etapa-8.md"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
+        }
+      ],
+      "quien": "usuario"
+    },
+    {
+      "id": "D-46",
+      "tipo": "Decision",
+      "nombre": "Puerta A de E8",
+      "texto": "El usuario aprueba el plan de E8 y las recomendaciones de A-12 (registro de bajas fuera del respaldo, 7 días) y A-13 (responsable el usuario, revisión mensual, críticas en 72 horas). Para A-14 decide que el asistente haga el recorrido, porque no tiene mucho tiempo: el criterio de T-28 cambia de «el usuario completa el recorrido manual» a «el asistente completa el recorrido guiado».",
+      "quien": "usuario",
+      "estado": "tomada",
+      "fecha": "2026-11-29",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-46 |",
+      "cita": "sí a todo, haz tu el recorrido, pero no tenemos mucho tiempo para ello",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "D-47",
+      "tipo": "Decision",
+      "nombre": "Modelo de carga y ajustes de rendimiento",
+      "texto": "Declarado por el asistente en T-27. La evaluación del motor estima la carga real en 15 peticiones por segundo ya triplicada, así que la prueba de 150 usuarios virtuales usa una pausa de 0,5 a 1,5 s por decisión, unas 150 peticiones por segundo (P95 de 13 a 15 ms). Sin pausa, el P95 fue de 211 a 238 ms y se reporta como dato. Ajustes: varios procesos con src/nukyro/serve.py (con uvicorn --workers faltaba TCP_NODELAY y cada petición sumaba unos 40 ms), caché del contenido publicado por proceso, pool de 5 más 3 conexiones y max_connections=200 en la base local. Revisión humana pendiente.",
+      "quien": "asistente (declarada)",
+      "estado": "tomada",
+      "fecha": "2026-11-29",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-47 |",
+      "fuente": [
+        {
+          "doc": "D-24",
+          "seccion": "detalles menores declarados"
+        },
+        {
+          "doc": "D-46",
+          "seccion": "T-27"
         }
       ]
     }
@@ -13596,6 +13666,41 @@
       "origen": "A-14",
       "relacion": "afecta",
       "destino": "E8"
+    },
+    {
+      "origen": "D-46",
+      "relacion": "cierra",
+      "destino": "A-12"
+    },
+    {
+      "origen": "D-46",
+      "relacion": "cierra",
+      "destino": "A-13"
+    },
+    {
+      "origen": "D-46",
+      "relacion": "cierra",
+      "destino": "A-14"
+    },
+    {
+      "origen": "D-46",
+      "relacion": "afecta",
+      "destino": "E8"
+    },
+    {
+      "origen": "D-46",
+      "relacion": "modifica",
+      "destino": "T-28"
+    },
+    {
+      "origen": "D-47",
+      "relacion": "afecta",
+      "destino": "T-27"
+    },
+    {
+      "origen": "D-47",
+      "relacion": "depende_de",
+      "destino": "D-46"
     }
   ],
   "conflictos": [

@@ -139,4 +139,5 @@ def test_t21_compose_ejecuta_el_comando_con_instante_inyectable():
         "identity_deletion_failed": 0,
         "audit_logs_purged": 0,
         "arco_requests_purged": 0,
+        "erasure_ledger_pruned": 0,
     }

@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Restaura un respaldo y vuelve a aplicar las bajas posteriores (T-27, A-12, RNF-14).
+# Uso: scripts/restaurar <archivo.dump> [base destino]   (por omisión, la base del entorno)
+#
+# 1. Detiene la API y las tareas si el destino es la base en uso.
+# 2. Crea la base destino vacía (borrando la anterior) y restaura con el rol owner.
+# 3. Aplica el registro de bajas con `nukyro.cli replay-erasures` sobre esa base.
+# 4. Corre la retención, que repite caducidades, bloqueos y purgas vencidos.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+[[ $# -ge 1 && $# -le 2 ]] || { echo "Uso: scripts/restaurar <archivo.dump> [base]" >&2; exit 2; }
+read -r -a ARGS <<< "${NUKYRO_COMPOSE_ARGS:-}"
+COMPOSE=(docker compose "${ARGS[@]}")
+LIVE="${NUKYRO_DB_NAME:-nukyro}"
+TARGET="${2:-$LIVE}"
+[[ "$TARGET" =~ ^[a-z][a-z0-9_]*$ ]] || { echo "Nombre de base no válido: $TARGET" >&2; exit 2; }
+
+if [[ "$TARGET" == "$LIVE" ]]; then
+  "${COMPOSE[@]}" stop api jobs >/dev/null 2>&1 || true
+fi
+"${COMPOSE[@]}" exec -T db sh -c '
+  set -e
+  psql -v ON_ERROR_STOP=1 -q -U postgres -d postgres \
+    -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '"'"'$1'"'"' AND pid <> pg_backend_pid()" >/dev/null
+  dropdb -U postgres --if-exists "$1"
+  createdb -U postgres -O "$NUKYRO_DB_OWNER_USER" "$1"
+  psql -q -U postgres -d "$1" -c "REVOKE ALL ON DATABASE $1 FROM PUBLIC"
+  psql -q -U postgres -d "$1" -c "GRANT CONNECT ON DATABASE $1 TO nukyro_api, nukyro_admin, nukyro_jobs, nukyro_analytics"
+  PGPASSWORD="$NUKYRO_DB_OWNER_PASSWORD" pg_restore -h 127.0.0.1 -U "$NUKYRO_DB_OWNER_USER" -d "$1" --exit-on-error
+' _ "$TARGET" < "$1"
+echo "restaurado $1 en $TARGET"
+"${COMPOSE[@]}" run --rm --no-deps -T -e NUKYRO_DB_NAME="$TARGET" api python -m nukyro.cli replay-erasures
+"${COMPOSE[@]}" run --rm --no-deps -T -e NUKYRO_DB_NAME="$TARGET" jobs python -m nukyro.cli run-retention
+if [[ "$TARGET" == "$LIVE" ]]; then
+  "${COMPOSE[@]}" up -d --wait api >/dev/null
+fi

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Respaldo de la base local (T-27, RNF-14). Uso: scripts/respaldo <archivo.dump>
+# Formato propio de pg_dump con el rol owner. El registro de bajas (A-12) NO entra: vive en su volumen.
+# Compose: NUKYRO_COMPOSE_ARGS (como en scripts/verify) o, si no existe, el proyecto local por omisión.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+[[ $# -eq 1 ]] || { echo "Uso: scripts/respaldo <archivo.dump>" >&2; exit 2; }
+read -r -a ARGS <<< "${NUKYRO_COMPOSE_ARGS:-}"
+DB="${NUKYRO_DB_NAME:-nukyro}"
+docker compose "${ARGS[@]}" exec -T db sh -c \
+  'PGPASSWORD="$NUKYRO_DB_OWNER_PASSWORD" pg_dump -h 127.0.0.1 -U "$NUKYRO_DB_OWNER_USER" -Fc "$1"' _ "$DB" > "$1"
+chmod 600 "$1"
+echo "respaldo de $DB en $1 ($(wc -c < "$1" | tr -d ' ') bytes)"

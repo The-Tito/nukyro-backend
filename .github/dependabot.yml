@@ -1,0 +1,21 @@
+# Actualización de dependencias (RNF-16, A-13). Responsable: el usuario. Revisión mensual de los PR;
+# las vulnerabilidades críticas se atienden en 72 horas. Procedimiento: GUIA-LOCAL.md, «Dependencias».
+version: 2
+updates:
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule: { interval: "monthly" }
+    target-branch: "develop"
+    open-pull-requests-limit: 5
+  - package-ecosystem: "docker"
+    directories: ["/", "/devtools/issuer", "/tests/blackbox"]
+    schedule: { interval: "monthly" }
+    target-branch: "develop"
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule: { interval: "monthly" }
+    target-branch: "develop"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule: { interval: "monthly" }
+    target-branch: "develop"

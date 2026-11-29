@@ -15,7 +15,15 @@ def make_engine(settings: Settings, role: str) -> Engine:
         port=settings.port,
         database=settings.dbname,
     )
-    return create_engine(url, pool_pre_ping=True, connect_args={"connect_timeout": 5})
+    # Pool acotado por proceso (T-27): con NUKYRO_API_WORKERS procesos, el total de conexiones
+    # queda por debajo de max_connections de PostgreSQL (100 por omisión)
+    return create_engine(
+        url,
+        pool_pre_ping=True,
+        pool_size=5,
+        max_overflow=3,
+        connect_args={"connect_timeout": 5},
+    )
 
 
 def build_engines(settings: Settings) -> dict[str, Engine]:

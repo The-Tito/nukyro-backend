@@ -1,6 +1,6 @@
 # E8 · Aceptación del backend: análisis y plan
 
-> Estado: propuesto el 2026-11-29. Tareas: T-26, T-27 y T-28. Decisiones: A-12, A-13 y A-14. Supuestos: S-03, S-04 y S-05.
+> Estado: aprobado el 2026-11-29 (D-46). Tareas: T-26, T-27 y T-28. Decisiones: A-12, A-13 y A-14. Supuestos: S-03, S-04 y S-05.
 
 ## Objetivo
 
@@ -8,7 +8,7 @@ Demostrar el backend completo de punta a punta según la «Definición de backen
 `./scripts/verify` debe pasar dos veces desde un clon limpio y declarar cada RF como demostrado, simulado o con
 interfaz pendiente. Además debe fallar ante cinco sabotajes, cumplir la carga de P5 y restaurar un respaldo sin
 devolver a nadie que se dio de baja. Se entregan una guía local, el contrato OpenAPI y el procedimiento de
-dependencias, y E8 cierra con tu recorrido manual. No incluye la interfaz ni el panel gráfico (A-01), AWS ni Cognito
+dependencias, y E8 cierra con el recorrido guiado (A-14, D-46). No incluye la interfaz ni el panel gráfico (A-01), AWS ni Cognito
 real (D-15), ni el release a `main`, que se pregunta al cerrar.
 
 ## Reafirmación
@@ -137,10 +137,7 @@ respaldo necesita una decisión sobre datos personales antes de construirse.
 
 ## Puerta A
 
-Pendiente de tu aprobación, porque A-12 toca la conservación de datos personales y A-13 asigna un responsable; D-24
-no delega ninguna de las dos. Se aprueban los criterios de la tabla, sin dependencias nuevas (`httpx` ya está) y
-con Dependabot activado en el repositorio. Con la aprobación se habilitan los pasos 1 a 10. Los pasos 1 a 4 no
-dependen de A-12 ni de A-13. La verificación se hace en Docker local.
+Aprobada el 2026-11-29 (D-46), con las recomendaciones de A-12 y A-13. En A-14 el usuario decidió que el recorrido lo haga el asistente, porque tiene poco tiempo; el criterio de T-28 cambió en consecuencia. Se habilitan los pasos 1 a 10. La verificación se hace en Docker local.
 
 ## Puerta B
 

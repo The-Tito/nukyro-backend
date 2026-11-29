@@ -23,7 +23,9 @@ def export_anonymous_data(request: Request):
 @router.delete("/data", status_code=204)
 def erase_anonymous_data(request: Request):
     auth = authenticate(request)
-    service.erase_anonymous_data(request.app.state.engines["api"], auth)
+    service.erase_anonymous_data(
+        request.app.state.engines["api"], auth, request.app.state.erasure_ledger
+    )
     response = Response(status_code=204)
     clear_cookie(response)
     return response
@@ -32,5 +34,7 @@ def erase_anonymous_data(request: Request):
 @router.put("/statistics-opposition", status_code=204)
 def oppose_statistics(request: Request):
     auth = authenticate(request)
-    service.oppose_statistics(request.app.state.engines["api"], auth)
+    service.oppose_statistics(
+        request.app.state.engines["api"], auth, request.app.state.erasure_ledger
+    )
     return Response(status_code=204)

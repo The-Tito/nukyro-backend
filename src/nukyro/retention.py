@@ -7,7 +7,9 @@ from sqlalchemy import Engine, text
 from nukyro.identity_provider import LocalIdentityProvider, ProviderUnavailable
 
 
-def run_retention(engine: Engine, provider: LocalIdentityProvider, at: datetime) -> dict[str, int]:
+def run_retention(
+    engine: Engine, provider: LocalIdentityProvider, at: datetime, ledger=None
+) -> dict[str, int]:
     if at.utcoffset() is None:
         raise ValueError("Se requiere un instante con zona horaria")
     now = at.astimezone(UTC)
@@ -90,4 +92,6 @@ def run_retention(engine: Engine, provider: LocalIdentityProvider, at: datetime)
         "identity_deletion_failed": failed,
         "audit_logs_purged": audit_logs,
         "arco_requests_purged": arco_requests,
+        # A-12: el registro de bajas vive lo mismo que el respaldo más antiguo
+        "erasure_ledger_pruned": ledger.prune(now) if ledger is not None else 0,
     }

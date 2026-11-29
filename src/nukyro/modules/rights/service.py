@@ -31,13 +31,17 @@ def export_anonymous_data(engine: Engine, auth: Auth) -> dict:
         return queries.export_data(conn, participant)
 
 
-def erase_anonymous_data(engine: Engine, auth: Auth) -> None:
+def erase_anonymous_data(engine: Engine, auth: Auth, ledger=None) -> None:
     with engine.begin() as conn:
         participant = lock_owner(conn, auth, anonymous_only=True)
+        if ledger is not None:  # antes de confirmar: un respaldo no debe deshacer la baja (A-12)
+            ledger.record("participant_erased", participant)
         queries.erase_data(conn, participant)
 
 
-def oppose_statistics(engine: Engine, auth: Auth) -> None:
+def oppose_statistics(engine: Engine, auth: Auth, ledger=None) -> None:
     with engine.begin() as conn:
         participant = lock_owner(conn, auth)
+        if ledger is not None:
+            ledger.record("participant_excluded", participant)
         queries.oppose_statistics(conn, participant)

@@ -1,5 +1,7 @@
 """Reglas de la simulación (P5): una transacción por operación, el motor decide (ADR-009)."""
 
+import threading
+from collections import OrderedDict
 from types import MappingProxyType
 from uuid import UUID
 
@@ -38,6 +40,27 @@ INVALID_INPUT = {
     "duplicate_reason",
 }
 KIND = {"info": "narrative"}
+
+# Contenido por versión (T-27). Una sesión solo usa versiones publicadas o retiradas (RN-15) y la
+# base impide editarlas (guard_content_version): lo cargado no envejece. Se acota por proceso.
+_CACHE_SIZE = 32
+_cache: OrderedDict = OrderedDict()
+_cache_lock = threading.Lock()
+
+
+def _version_content(conn, version):
+    with _cache_lock:
+        cached = _cache.get(version)
+        if cached is not None:
+            _cache.move_to_end(version)
+            return cached
+    rows = queries.content_rows(conn, version)
+    loaded = (rows, _content(rows), _ids(rows))
+    with _cache_lock:
+        _cache[version] = loaded
+        while len(_cache) > _CACHE_SIZE:
+            _cache.popitem(last=False)
+    return loaded
 
 
 def _content(rows: dict) -> Content:
@@ -191,11 +214,9 @@ def _run(engine: Engine, auth: Auth, session_id: str, act):
             if row is None:
                 raise HTTPException(404)
             version = row["version"]
-            rows = queries.content_rows(conn, version)
-            content = _content(rows)
+            rows, content, ids = _version_content(conn, version)
             state_rows = queries.state_rows(conn, session)
             state = _state(state_rows, content)
-            ids = _ids(rows)
             current = next(n["key"] for n in rows["nodes"] if n["id"] == row["current_node_id"])
             if current != state.current_node_key:
                 raise RuntimeError("el último paso y el nodo actual de la sesión no coinciden")
