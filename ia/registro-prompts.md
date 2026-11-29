@@ -156,3 +156,12 @@ Solo peticiones que deciden algo, inician una tarea o corrigen el rumbo.
 **Prompt:** «apruebo continua».
 **Resultado:** v1.1 aprobada en un PDF local, con el cuerpo cotejado y las nueve páginas revisadas. T-02, CONF-14 y CONF-20 cerrados en el KG y sus vistas.
 **Revisión humana:** el usuario aprobó el texto y el commit local.
+
+## 2026-11-28 · Plan parcial y API del panel (T-23 y T-24)
+
+**Modelo:** GPT-6 (identificador exacto de la sesión sin registrar), Codex.
+**Prompt:** «avanza con eso», en respuesta a la propuesta de aprobar T-23 y A-10 para avanzar
+con acceso administrativo y edición de contenido.
+**Resultado:** D-42 y A-10 en el KG, rutas de administración en `src/nukyro/modules/admin/`,
+verificación local y auditoría de criterios en `tests/trazabilidad-e7.md`.
+**Revisión humana:** el usuario aprobó avanzar con este alcance. Revisión de la implementación pendiente.

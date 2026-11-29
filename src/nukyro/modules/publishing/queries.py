@@ -10,8 +10,13 @@ def version_scenario(conn: Connection, version):
     ).scalar_one_or_none()
 
 
-def lock_scenario(conn: Connection, scenario) -> None:
-    conn.execute(text("SELECT id FROM nukyro.scenarios WHERE id = :s FOR UPDATE"), {"s": scenario})
+def lock_scenario(conn: Connection, scenario) -> bool:
+    return (
+        conn.execute(
+            text("SELECT id FROM nukyro.scenarios WHERE id = :s FOR UPDATE"), {"s": scenario}
+        ).scalar_one_or_none()
+        is not None
+    )
 
 
 def lock_version(conn: Connection, version) -> str | None:

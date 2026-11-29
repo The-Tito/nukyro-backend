@@ -24,7 +24,7 @@ class Auth:
         return hash_secret(self.secret)
 
 
-def token_identity(request: Request) -> Identity | None:
+def token_identity(request: Request, *, admin: bool = False) -> Identity | None:
     """La identidad del encabezado Authorization, o None si no viene. 401 o 403 si no sirve."""
     header = request.headers.get("authorization")
     if header is None:
@@ -33,9 +33,9 @@ def token_identity(request: Request) -> Identity | None:
     if scheme.lower() != "bearer" or not token.strip():
         raise HTTPException(401)
     try:
-        return request.app.state.verifier.verify(token.strip())
+        return request.app.state.verifier.verify(token.strip(), admin=admin)
     except WrongGroup:
-        raise HTTPException(403) from None  # quien administra no es participante
+        raise HTTPException(403) from None
     except InvalidToken:
         raise HTTPException(401) from None
 
@@ -52,9 +52,9 @@ def authenticate(request: Request, *, required: bool = True) -> Auth | None:
     return None
 
 
-def require_identity(request: Request) -> Identity:
-    """Rutas de cuenta: solo con token, nunca con la cookie."""
-    identity = token_identity(request)
+def require_identity(request: Request, *, admin: bool = False) -> Identity:
+    """Rutas de cuenta o del panel: solo con token, nunca con la cookie."""
+    identity = token_identity(request, admin=admin)
     if identity is None:
         raise HTTPException(401)
     return identity

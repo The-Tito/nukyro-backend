@@ -16,6 +16,7 @@ from nukyro.db import build_engines, verify_engines
 from nukyro.identity import OidcVerifier
 from nukyro.identity_provider import LocalIdentityProvider
 from nukyro.modules.account.routes import router as account_router
+from nukyro.modules.admin.routes import router as admin_router
 from nukyro.modules.assessment.routes import router as assessment_router
 from nukyro.modules.entry import service as entry_service
 from nukyro.modules.entry.routes import router as entry_router
@@ -98,6 +99,7 @@ def create_app() -> FastAPI:
             return error_response(503, "database_unavailable", "La base de datos no responde")
         return {"status": "ok"}
 
+    app.include_router(admin_router)
     app.include_router(account_router)
     app.include_router(entry_router)
     app.include_router(rights_router)

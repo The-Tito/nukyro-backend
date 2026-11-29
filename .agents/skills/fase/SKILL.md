@@ -27,4 +27,4 @@ Manda el KG; el plan está en `context/plan.md`. Sin subagentes (D-33).
 1. **Puerta B:** muestra qué se hizo, cómo comprobarlo, qué se esperaba, qué no se probó y 2 o 3 preguntas para
    `context/estudio.md`. La cierra el usuario, o queda «delegada» si rige D-24.
 2. `puerta_b: {estado, fecha, decision}`, tareas cerradas, etapa cerrada y validador en verde.
-3. Push, PR y fusión según D-11 (`git merge --no-ff` local, nunca `gh pr merge`); skill `registro-ia`.
+3. Push y PR; la fusión la hace el usuario en GitHub (D-41), el asistente nunca fusiona; skill `registro-ia`.

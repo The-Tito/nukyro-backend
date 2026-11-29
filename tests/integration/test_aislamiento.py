@@ -6,7 +6,7 @@ falla `tests/unit/test_inventario_rutas.py`).
 """
 
 import pytest
-from acceso import ACCEPT, ENTRADA, PROPIA, RUTAS, SCENARIO, SESION, rutas_de
+from acceso import ACCEPT, ADMIN, ADMIN_IDS, ENTRADA, PROPIA, RUTAS, SCENARIO, SESION, rutas_de
 
 from .conftest import WRITE, bearer
 
@@ -45,6 +45,7 @@ class Person:
         first = self.send("GET", f"/api/v1/sessions/{self.sid}/assessments/pretest").json()
         question = first["questions"][0]
         self.keys = {
+            **ADMIN_IDS,
             "session_id": self.sid,
             "kind": "pretest",
             "question_key": question["key"],
@@ -204,7 +205,8 @@ def test_t19_una_cuenta_bloqueada_no_usa_ninguna_ruta(
     before = snapshot(superuser, person)
     response = call(person, method, template)
     assert response.status_code == 403, (method, template, response.text)
-    assert response.json()["error"]["code"] == "account_blocked"
+    code = "forbidden" if RUTAS[(method, template)][0] == ADMIN else "account_blocked"
+    assert response.json()["error"]["code"] == code
     assert snapshot(superuser, person) == before
 
 
