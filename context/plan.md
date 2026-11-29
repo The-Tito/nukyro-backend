@@ -22,7 +22,7 @@ E1 va aparte y no bloquea el backend local. Cada RF tiene una sola fase principa
 | E4 | Experiencia educativa | Recorrido completo, del pre-test al resumen | 005, 007-012, 039-061, 067 | E3 | cerrada |
 | E5 | Identidad y aislamiento | Con o sin cuenta, cada persona accede solo a lo suyo | 074-077 | E4 | cerrada |
 | E6 | Ciclo de datos y estadísticas | Borrar sin perder agregados ni reidentificar | 070, 072, 078-080 | E5 | cerrada |
-| E7 | Administración y ARCO | API del panel para operar sin SQL manual | 069, 081-087 | E6 | en_curso |
+| E7 | Administración y ARCO | API del panel para operar sin SQL manual | 069, 081-087 | E6 | cerrada |
 | E8 | Aceptación del backend | Backend funcional demostrado de punta a punta | regresión de los 87 | E7 | pendiente |
 
 ## Control de cada fase (D-22)
@@ -328,7 +328,7 @@ Del 2 al 9: reproducidos y corregidos en la base (`bd/pruebas/evidencia-rojo.md`
 
 ### T-25 · API de derechos ARCO
 - Etapa: E7
-- Estado: en_curso
+- Estado: cerrada
 - Entregable: solicitudes, plazos, verificación y documentos
 - Criterios de cierre:
   - el usuario decidió el calendario, la limitación y la verificación manual
