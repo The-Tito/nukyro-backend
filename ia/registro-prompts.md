@@ -198,3 +198,10 @@ verificación local y auditoría de criterios en `tests/trazabilidad-e7.md`.
 **Prompt:** «/cerrar en el backend», luego «revisa el repositorio del frontend ya tiene avances y no me corresponde a mi trabajarlo, a mi el backend» y «sí, regístralo en el KG y cierra A-01, en este momento ya esta finalizado el backend? si es asi realiza el relaese completo, y crea un documento que indique a mi compañero lo faltante o problemas que tiene con respecto al backend […]».
 **Resultado:** HANDOFF e HISTORIAL al día. Revisión de solo lectura de `nukyro-frontend`. D-48 y D-49, A-01 cerrada y KG v1.54.0. `contrato/INTEGRACION-FRONTEND.md`. Rama `release/1.0.0` con PR a `main` y a `develop`.
 **Revisión humana:** pendiente. El usuario fusiona los PR del release y alguien del equipo revisa la guía con quien lleva el frontend.
+
+## 2026-11-29 · Despliegue de Nukyro en AWS (E9, D-50, D-51)
+
+**Modelo:** Claude Opus 5.5 (claude-opus-5-5), Claude Code, sesión principal sin agentes (D-33).
+**Prompt:** resumen: «Necesito que hagamos el despliegue de la aplicación de Nukyro […] dominio asolo.tech […] está en Cloudflare […] Yo quiero que tú lo hagas todo […] primero planéalo y después lo ejecutamos», después «solo aws», las respuestas a las preguntas del plan («RDS db.t4g.micro», «Cognito real», «Aviso v2.2 y Términos v1.1», «Los creo yo a mano», «Sí, ejecútalo», «dev») y «ya creé los registros DNS en Cloudflare».
+**Resultado:** infraestructura en AWS, `release/1.1.0` con el adaptador de Cognito y `deploy/`, producción en https://nukyro.asolo.tech y https://api.asolo.tech, y EV-09. KG v1.56.0.
+**Revisión humana:** el usuario creó los registros DNS. Pendientes: el PR del release, el cierre de T-29 a T-31, la Puerta B de E9 y la revisión de D-51.

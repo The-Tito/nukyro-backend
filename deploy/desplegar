@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Ejecuta deploy/servidor.sh en la EC2 de producción por SSM, sin SSH (E9, D-50).
+# Uso: deploy/desplegar <subcomando> [argumentos]   p. ej.  deploy/desplegar actualizar main dev
+# Requiere la CLI de AWS con permiso ssm:SendCommand sobre la instancia.
+set -euo pipefail
+INSTANCE=${NUKYRO_INSTANCE_ID:-i-0457924f973b2cead}
+REGION=us-east-1
+[[ $# -ge 1 ]] || { sed -n 2,4p "$0"; exit 2; }
+for arg in "$@"; do
+  [[ "$arg" =~ ^[A-Za-z0-9._/:@!-]+$ ]] || { echo "argumento no válido: $arg" >&2; exit 2; }
+done
+cmd="/opt/nukyro/backend/deploy/servidor.sh $*"
+params=$(python3 -c 'import json,sys; print(json.dumps({"commands": [sys.argv[1]], "executionTimeout": ["3600"]}))' "$cmd")
+id=$(aws ssm send-command --region "$REGION" --instance-ids "$INSTANCE" \
+  --document-name AWS-RunShellScript --parameters "$params" \
+  --query Command.CommandId --output text)
+echo "SSM $id: $cmd"
+while :; do
+  status=$(aws ssm get-command-invocation --region "$REGION" --command-id "$id" --instance-id "$INSTANCE" \
+    --query Status --output text 2>/dev/null || echo Pending)
+  case "$status" in Pending|InProgress|Delayed) sleep 5 ;; *) break ;; esac
+done
+aws ssm get-command-invocation --region "$REGION" --command-id "$id" --instance-id "$INSTANCE" \
+  --query '[StandardOutputContent,StandardErrorContent]' --output text
+[[ "$status" == Success ]] || { echo "estado: $status" >&2; exit 1; }

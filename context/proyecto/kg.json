@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.54.0",
+    "version": "1.56.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -377,6 +377,16 @@
         "version": "1.54.0",
         "fecha": "2026-11-29",
         "cambio": "D-48: el frontend lo lleva otro integrante en nukyro-frontend (Next.js); A-01 cerrada y guía de integración en contrato/. D-49: release 1.0.0 del backend a main."
+      },
+      {
+        "version": "1.55.0",
+        "fecha": "2026-11-29",
+        "cambio": "E9 (despliegue en AWS) en curso con Puerta A aprobada (D-50). D-51 declara los ajustes por el plan gratuito. CA-04 retira CA-01. T-29 a T-31."
+      },
+      {
+        "version": "1.56.0",
+        "fecha": "2026-11-29",
+        "cambio": "EV-09: producción comprobada (verify y deploy/comprobar.py 15 de 15). T-29 a T-31 con criterios cumplidos, a la espera del cierre del usuario y de la Puerta B de E9."
       }
     ]
   },
@@ -527,8 +537,8 @@
     ]
   },
   "estadisticas": {
-    "nodos": 531,
-    "aristas": 924,
+    "nodos": 539,
+    "aristas": 932,
     "conflictos": 21,
     "conflictos_por_estado": {
       "resuelto": 19,
@@ -540,7 +550,7 @@
       "Aplicacion": 2,
       "Arquitectura": 1,
       "Artefacto": 4,
-      "CambioAlcance": 3,
+      "CambioAlcance": 4,
       "CategoriaDatos": 7,
       "ClaseUsuario": 2,
       "Color": 6,
@@ -548,16 +558,16 @@
       "ConjuntoPrincipios": 1,
       "Contacto": 1,
       "Cookie": 2,
-      "Decision": 78,
+      "Decision": 80,
       "Degradado": 2,
       "Descargo": 4,
       "DisenoEvaluacion": 1,
       "Documento": 11,
       "EntidadDominio": 18,
       "Escenario": 1,
-      "Etapa": 9,
+      "Etapa": 10,
       "Evaluacion": 1,
-      "Evidencia": 8,
+      "Evidencia": 9,
       "Finalidad": 14,
       "FlujoExperiencia": 1,
       "FueraDeAlcance": 23,
@@ -594,7 +604,7 @@
       "RequerimientoNoFuncional": 19,
       "Rol": 2,
       "Supuesto": 5,
-      "Tarea": 28,
+      "Tarea": 31,
       "Tipografia": 1,
       "TonoVoz": 1
     }
@@ -8113,8 +8123,8 @@
       "id": "CA-01",
       "tipo": "CambioAlcance",
       "nombre": "Backend en Docker local con emisor simulado",
-      "texto": "Lo acordado: AWS con RDS y Cognito reales. Lo que se hará: Backend en Docker local con emisor simulado. Alcance elegido por el usuario; no demuestra la infraestructura.",
-      "estado": "vigente",
+      "texto": "Lo acordado: AWS con RDS y Cognito reales. Lo que se hará: Backend en Docker local con emisor simulado. Alcance elegido por el usuario; no demuestra la infraestructura. Retirado por CA-04 (D-50): el usuario retoma el despliegue en AWS.",
+      "estado": "retirado",
       "fecha": "2026-11-22",
       "ruta": "context/cambios-alcance.md",
       "buscar": "| CA-01 |",
@@ -8122,6 +8132,10 @@
         {
           "doc": "DECISION-USUARIO",
           "seccion": "2026-11-22"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
         }
       ]
     },
@@ -9168,6 +9182,174 @@
         {
           "doc": "DECISION-USUARIO",
           "seccion": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "D-50",
+      "tipo": "Decision",
+      "nombre": "Despliegue en AWS y Puerta A de E9",
+      "texto": "El usuario pide desplegar Nukyro solo en AWS (sin Vercel) con subdominios de asolo.tech en Cloudflare y aprueba el plan: base en RDS db.t4g.micro, cuentas con Cognito real (adaptador de borrado, agrega boto3), Aviso v2.2 y Términos v1.1 en producción, registros DNS creados a mano por el usuario, rama dev del frontend y un gasto de unos 1 USD/día del crédito del plan gratuito. Aprueba la Puerta A de E9.",
+      "quien": "usuario",
+      "estado": "tomada",
+      "fecha": "2026-11-29",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-50 |",
+      "cita": "Sí, ejecútalo",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "D-51",
+      "tipo": "Decision",
+      "nombre": "Ajustes de producción por el plan gratuito",
+      "texto": "Declarado por el asistente en E9. El plan gratuito limita los respaldos automáticos de RDS a 1 día: se complementan con un pg_dump diario a S3 con 7 días de vida (A-12). La API corre 2 procesos (64 conexiones) por el límite de db.t4g.micro. Una EC2 t4g.small con Docker Compose y SSM sin SSH. documents.json y .env viven solo en el servidor (D-09). Token de identidad de Cognito de 60 minutos (D-35). Revisión humana pendiente.",
+      "quien": "asistente (declarada)",
+      "estado": "tomada",
+      "fecha": "2026-11-29",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-51 |",
+      "fuente": [
+        {
+          "doc": "D-50",
+          "seccion": "context/etapas/etapa-9.md"
+        }
+      ]
+    },
+    {
+      "id": "CA-04",
+      "tipo": "CambioAlcance",
+      "nombre": "Producción en AWS",
+      "texto": "Lo acordado en CA-01: backend en Docker local con emisor simulado. Lo que se hará: producción en AWS (EC2, RDS y Cognito) con la interfaz en nukyro.asolo.tech y la API en api.asolo.tech. Decidido por el usuario (D-50).",
+      "estado": "vigente",
+      "fecha": "2026-11-29",
+      "ruta": "context/cambios-alcance.md",
+      "buscar": "| CA-04 |",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "E9",
+      "tipo": "Etapa",
+      "nombre": "Despliegue en AWS",
+      "texto": "Nukyro en producción en AWS con subdominios de asolo.tech",
+      "salida": "el recorrido completo funciona contra producción con Cognito real, la base es privada y el emisor simulado no está publicado",
+      "reafirmar": "el mismo origen de la API, el costo en el plan gratuito y que no se publiquen datos personales",
+      "fuente": [
+        {
+          "doc": "D-50",
+          "seccion": "context/etapas/etapa-9.md"
+        }
+      ],
+      "estado": "en_curso",
+      "fecha": "2026-11-29",
+      "ruta": "context/plan.md",
+      "buscar": "| E9 |",
+      "puerta_a": {
+        "estado": "aprobada",
+        "fecha": "2026-11-29",
+        "decision": "D-50",
+        "plan": "context/etapas/etapa-9.md",
+        "alcance": [
+          "T-29",
+          "T-30",
+          "T-31"
+        ]
+      }
+    },
+    {
+      "id": "T-29",
+      "tipo": "Tarea",
+      "nombre": "Infraestructura en AWS",
+      "texto": "Cognito, RDS, EC2, IAM, S3 e IP elástica con la etiqueta Project=nukyro",
+      "criterios": [
+        "la base no es accesible desde internet",
+        "la EC2 se administra por SSM sin SSH",
+        "cada recurso lleva la etiqueta Project=nukyro"
+      ],
+      "fuente": [
+        {
+          "doc": "D-50",
+          "seccion": "context/etapas/etapa-9.md"
+        }
+      ],
+      "estado": "en_curso",
+      "fecha": "2026-11-29",
+      "ruta": "context/plan.md",
+      "buscar": "### T-29 ·",
+      "evidencia": "deploy/comprobar.py",
+      "nota": "Criterios cumplidos con EV-09; el cierre lo hace el usuario (D-24 ya no rige)."
+    },
+    {
+      "id": "T-30",
+      "tipo": "Tarea",
+      "nombre": "Backend listo para producción",
+      "texto": "adaptador de Cognito, deploy/ y release 1.1.0",
+      "criterios": [
+        "verify pasa igual que en v1.0.0",
+        "la purga borra en Cognito y no avanza si Cognito falla",
+        "ningún secreto ni dato personal entra a git"
+      ],
+      "fuente": [
+        {
+          "doc": "D-50",
+          "seccion": "context/etapas/etapa-9.md"
+        }
+      ],
+      "estado": "en_curso",
+      "fecha": "2026-11-29",
+      "ruta": "context/plan.md",
+      "buscar": "### T-30 ·",
+      "evidencia": "deploy/comprobar.py",
+      "nota": "Criterios cumplidos con EV-09; el cierre lo hace el usuario (D-24 ya no rige)."
+    },
+    {
+      "id": "T-31",
+      "tipo": "Tarea",
+      "nombre": "Verificación en producción",
+      "texto": "recorrido contra producción y guía de operación",
+      "criterios": [
+        "el recorrido anónimo y con cuenta de Cognito funciona por HTTPS",
+        "el emisor simulado y la base no responden desde internet",
+        "existe un respaldo en S3 y la guía explica desplegar, revertir y apagar"
+      ],
+      "fuente": [
+        {
+          "doc": "D-50",
+          "seccion": "context/etapas/etapa-9.md"
+        }
+      ],
+      "estado": "en_curso",
+      "fecha": "2026-11-29",
+      "ruta": "context/plan.md",
+      "buscar": "### T-31 ·",
+      "evidencia": "deploy/comprobar.py",
+      "nota": "Criterios cumplidos con EV-09; el cierre lo hace el usuario (D-24 ya no rige)."
+    },
+    {
+      "id": "EV-09",
+      "tipo": "Evidencia",
+      "nombre": "E9 comprobada en producción",
+      "estado": "vigente",
+      "fecha": "2026-11-29",
+      "commit": "54185bd",
+      "comando": "./scripts/verify y uv run --frozen python deploy/comprobar.py contra https://nukyro.asolo.tech",
+      "texto": "Producción en AWS: EC2 con Caddy, API v1.1.0 e interfaz de la rama dev; RDS PostgreSQL 16 privada con TLS; Cognito real.",
+      "resultado": "verify OK: sql=359, unit=295, integration=785, blackbox=91. comprobar.py 15 de 15: HTTPS con HSTS, anti-CSRF, token ajeno 401, emisor (8080), SSH (22) y RDS (5432) cerrados desde internet; recorrido anónimo hasta OUT_SOLID con Aviso 2.2 y Términos 1.1; cuenta con token real de Cognito; panel con el grupo admins. Tareas sin fallas de identidad y respaldo en S3 de 408 493 bytes. No probada la restauración en producción.",
+      "ruta": "context/bitacora.md",
+      "buscar": "EV-09",
+      "fuente": [
+        {
+          "doc": "D-50",
+          "seccion": "E9"
         }
       ]
     }
@@ -13811,6 +13993,46 @@
       "origen": "D-49",
       "relacion": "depende_de",
       "destino": "E8"
+    },
+    {
+      "origen": "D-50",
+      "relacion": "afecta",
+      "destino": "E9"
+    },
+    {
+      "origen": "D-50",
+      "relacion": "afecta",
+      "destino": "CA-01"
+    },
+    {
+      "origen": "D-51",
+      "relacion": "depende_de",
+      "destino": "D-50"
+    },
+    {
+      "origen": "CA-04",
+      "relacion": "depende_de",
+      "destino": "D-50"
+    },
+    {
+      "origen": "T-29",
+      "relacion": "pertenece_a",
+      "destino": "E9"
+    },
+    {
+      "origen": "T-30",
+      "relacion": "pertenece_a",
+      "destino": "E9"
+    },
+    {
+      "origen": "T-31",
+      "relacion": "pertenece_a",
+      "destino": "E9"
+    },
+    {
+      "origen": "EV-09",
+      "relacion": "respalda",
+      "destino": "E9"
     }
   ],
   "conflictos": [
