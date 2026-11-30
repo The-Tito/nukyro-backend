@@ -1,0 +1,36 @@
+# Proxy de producción (E9, D-50). Certificados de Let's Encrypt automáticos para los dos nombres.
+# nukyro.asolo.tech sirve la interfaz y, en el mismo origen, la API en /api/*: así la cookie
+# __Host- y el anti-CSRF funcionan sin CORS (ver contrato/INTEGRACION-FRONTEND.md).
+# api.asolo.tech expone solo la API.
+
+(seguridad) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+}
+
+nukyro.asolo.tech {
+	import seguridad
+	encode zstd gzip
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}
+
+api.asolo.tech {
+	import seguridad
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		respond 404
+	}
+}

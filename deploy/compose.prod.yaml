@@ -1,0 +1,136 @@
+# Producción de Nukyro en AWS (E9, D-50). Corre en la EC2 desde /opt/nukyro/backend:
+#   docker compose -f deploy/compose.prod.yaml --env-file /opt/nukyro/.env ...
+# Sin base local (RDS) y sin emisor simulado: las cuentas son de Cognito. Los secretos viven
+# solo en /opt/nukyro/.env (permiso 600), generado en el servidor por deploy/servidor.sh.
+name: nukyro
+
+x-db-env: &db-env
+  NUKYRO_DB_HOST: ${NUKYRO_DB_HOST:?falta}
+  NUKYRO_DB_NAME: ${NUKYRO_DB_NAME:-nukyro}
+  # RDS exige TLS (rds.force_ssl=1); libpq comprueba el certificado y el nombre del host
+  PGSSLMODE: verify-full
+  PGSSLROOTCERT: /run/nukyro/rds-ca.pem
+
+x-oidc-env: &oidc-env
+  NUKYRO_OIDC_ISSUER: ${NUKYRO_OIDC_ISSUER:?falta}
+  NUKYRO_OIDC_AUDIENCE: ${NUKYRO_OIDC_AUDIENCE:?falta}
+  NUKYRO_COGNITO_USER_POOL_ID: ${NUKYRO_COGNITO_USER_POOL_ID:?falta}
+  AWS_REGION: us-east-1
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "5"}
+
+x-ca: &ca
+  type: bind
+  source: /opt/nukyro/rds-ca.pem
+  target: /run/nukyro/rds-ca.pem
+  read_only: true
+
+services:
+  migrate:
+    build: ..
+    image: nukyro-api:prod
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    environment:
+      <<: *db-env
+      NUKYRO_DB_OWNER_USER: ${NUKYRO_DB_OWNER_USER:-nukyro_owner}
+      NUKYRO_DB_OWNER_PASSWORD: ${NUKYRO_DB_OWNER_PASSWORD:?falta}
+    volumes: [*ca]
+
+  # DEMO-BECAS (D-17). Repetirla es seguro: no duplica ni revierte un retiro.
+  seed:
+    image: nukyro-api:prod
+    command: ["python", "-m", "nukyro.cli", "seed-demo"]
+    restart: "no"
+    environment:
+      <<: *db-env
+      NUKYRO_DB_ADMIN_USER: ${NUKYRO_DB_ADMIN_USER:-nukyro_admin_app}
+      NUKYRO_DB_ADMIN_PASSWORD: ${NUKYRO_DB_ADMIN_PASSWORD:?falta}
+    volumes: [*ca]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  api:
+    <<: *hardening
+    image: nukyro-api:prod
+    environment:
+      <<: [*db-env, *oidc-env]
+      NUKYRO_ORIGIN: ${NUKYRO_ORIGIN:?falta}
+      NUKYRO_DOCUMENTS_PATH: /run/nukyro/documents.json
+      # RDS db.t4g.micro admite unas 80 conexiones: 2 procesos x 4 roles x 8 = 64 (D-51)
+      WEB_CONCURRENCY: ${NUKYRO_API_WORKERS:-2}
+      NUKYRO_ARCO_DOCUMENTS_DIR: /var/lib/nukyro/arco-documents
+      NUKYRO_ERASURE_LEDGER: /var/lib/nukyro/bajas/registro.jsonl
+      NUKYRO_DB_API_USER: ${NUKYRO_DB_API_USER:-nukyro_api_app}
+      NUKYRO_DB_API_PASSWORD: ${NUKYRO_DB_API_PASSWORD:?falta}
+      NUKYRO_DB_ADMIN_USER: ${NUKYRO_DB_ADMIN_USER:-nukyro_admin_app}
+      NUKYRO_DB_ADMIN_PASSWORD: ${NUKYRO_DB_ADMIN_PASSWORD:?falta}
+      NUKYRO_DB_JOBS_USER: ${NUKYRO_DB_JOBS_USER:-nukyro_jobs_app}
+      NUKYRO_DB_JOBS_PASSWORD: ${NUKYRO_DB_JOBS_PASSWORD:?falta}
+      NUKYRO_DB_ANALYTICS_USER: ${NUKYRO_DB_ANALYTICS_USER:-nukyro_analytics_app}
+      NUKYRO_DB_ANALYTICS_PASSWORD: ${NUKYRO_DB_ANALYTICS_PASSWORD:?falta}
+    volumes:
+      - *ca
+      - {type: bind, source: /opt/nukyro/documents.json, target: /run/nukyro/documents.json, read_only: true}
+      - arco_documents:/var/lib/nukyro/arco-documents
+      - erasure_ledger:/var/lib/nukyro/bajas
+    depends_on:
+      seed: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  # Tareas programadas: caducidad, purgas (borra en Cognito), bitácora y ARCO. Las lanza cron.
+  jobs:
+    <<: *hardening
+    profiles: [jobs]
+    image: nukyro-api:prod
+    restart: "no"
+    command: ["python", "-m", "nukyro.cli", "run-retention"]
+    environment:
+      <<: [*db-env, *oidc-env]
+      NUKYRO_DB_JOBS_USER: ${NUKYRO_DB_JOBS_USER:-nukyro_jobs_app}
+      NUKYRO_DB_JOBS_PASSWORD: ${NUKYRO_DB_JOBS_PASSWORD:?falta}
+      NUKYRO_ERASURE_LEDGER: /var/lib/nukyro/bajas/registro.jsonl
+    volumes:
+      - *ca
+      - erasure_ledger:/var/lib/nukyro/bajas
+
+  # Interfaz (D-48): se construye desde /opt/nukyro/frontend, el clon del repositorio del frontend
+  web:
+    <<: *hardening
+    build:
+      context: /opt/nukyro/frontend
+      dockerfile: /opt/nukyro/backend/deploy/frontend.Dockerfile
+    image: nukyro-web:prod
+    tmpfs: ["/app/.next/cache:uid=1000,gid=1000"]
+    environment:
+      NUKYO_PLAYGROUND_ENABLED: "false"
+      NUKYRO_PREVIEW_ENABLED: "false"
+
+  proxy:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api: {condition: service_healthy}
+      web: {condition: service_started}
+
+volumes:
+  arco_documents:
+  erasure_ledger:
+  caddy_data:
+  caddy_config:

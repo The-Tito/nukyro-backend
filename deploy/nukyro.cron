@@ -1,0 +1,7 @@
+# Tareas programadas de Nukyro en producción (E9). Hora del servidor: UTC.
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+# Caducidad, purgas (con borrado en Cognito), bitácora y ARCO: diario a las 09:00 UTC (03:00 en CDMX)
+0 9 * * * root /opt/nukyro/backend/deploy/servidor.sh tareas >> /var/log/nukyro-tareas.log 2>&1
+# Respaldo lógico a S3 con 7 días de vida (A-12): diario a las 10:00 UTC
+0 10 * * * root /opt/nukyro/backend/deploy/servidor.sh respaldo >> /var/log/nukyro-respaldo.log 2>&1
