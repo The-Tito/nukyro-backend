@@ -235,6 +235,6 @@ Qué cambia frente a local:
 - **No hay emisor simulado.** Las cuentas de prueba se crean registrándose en la interfaz o con la CLI de AWS.
 - **Documentos legales:** `GET /api/v1/entry` devuelve el Aviso v2.2 y los Términos v1.1 vigentes, con sus
   versiones (`2.2` y `1.1`). Son las que se envían en `POST /participants`.
-- **Para publicar cambios:** sube a `dev` y avisa a quien opera el backend, que vuelve a desplegar con
-  `deploy/desplegar actualizar main dev`. En producción, `/playground` y `/design-system` quedan
+- **Para publicar cambios:** basta con subir a `dev`. El servidor lo detecta y despliega solo en unos 2 a 10
+  minutos (D-52). Si el build falla, producción sigue con la versión anterior; avisa a quien opera el backend. En producción, `/playground` y `/design-system` quedan
   desactivados (`NUKYO_PLAYGROUND_ENABLED=false`, `NUKYRO_PREVIEW_ENABLED=false`).

@@ -39,7 +39,17 @@ uv run --frozen python deploy/comprobar.py   # 15 comprobaciones contra producci
 
 `cron` corre solo las tareas a las 09:00 UTC y el respaldo a las 10:00 UTC (`deploy/nukyro.cron`).
 
-Cuando el frontend suba cambios a `dev`, basta con `deploy/desplegar actualizar main dev`.
+**Despliegue automático (D-52):** cada 2 minutos, `servidor.sh vigilar` compara `main` del backend y `dev`
+del frontend con lo desplegado y, si alguno cambió, construye y levanta. Lo que pasa en cada caso:
+- **Tiempo:** un push queda en producción en unos 2 a 10 minutos, según lo que haya que construir.
+- **Encimarse:** no hay dos despliegues a la vez; si hay uno manual en curso, espera.
+- **Un commit que no compila:** el sitio sigue con la versión anterior y ese par de commits no se
+  reintenta. El siguiente push vuelve a intentarlo. Para reintentar el mismo:
+  `deploy/desplegar actualizar main dev`.
+- **Registro:** `/var/log/nukyro-despliegue.log`, en el servidor.
+
+Para pausarlo, comentar la línea `vigilar` de `/etc/cron.d/nukyro` en el servidor. Se restaura en el
+siguiente despliegue.
 
 ## 3. Revertir
 

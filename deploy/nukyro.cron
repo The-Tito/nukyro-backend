@@ -5,3 +5,5 @@ PATH=/usr/local/bin:/usr/bin:/bin
 0 9 * * * root /opt/nukyro/backend/deploy/servidor.sh tareas >> /var/log/nukyro-tareas.log 2>&1
 # Respaldo lógico a S3 con 7 días de vida (A-12): diario a las 10:00 UTC
 0 10 * * * root /opt/nukyro/backend/deploy/servidor.sh respaldo >> /var/log/nukyro-respaldo.log 2>&1
+# Despliegue automático (D-52): si cambió main del backend o dev del frontend, cada 2 minutos
+*/2 * * * * root /opt/nukyro/backend/deploy/servidor.sh vigilar >> /var/log/nukyro-despliegue.log 2>&1

@@ -7,13 +7,24 @@
 #   tareas                                               caducidad, purgas, bitácora y ARCO (cron)
 #   respaldo                                             pg_dump a S3, 7 días (A-12, cron)
 #   estado                                               contenedores y salud
+#   vigilar                                              despliega si cambió main o dev (cron, cada 2 min)
 set -euo pipefail
+
+# Se ejecuta desde una copia: `actualizar` cambia el repo, y bash lee el script mientras corre
+if [[ -z ${NUKYRO_COPIA:-} ]]; then
+  copia=$(mktemp /run/nukyro-servidor.XXXXXX)
+  cp "$0" "$copia"
+  NUKYRO_COPIA=1 exec bash "$copia" "$@"
+fi
+trap 'rm -f "$0"' EXIT
 
 BASE=/opt/nukyro
 ENV_FILE=$BASE/.env
 BACKEND_REPO=https://github.com/The-Tito/nukyro-backend.git
 FRONTEND_REPO=https://github.com/lsprz2773/nukyro-frontend.git
 BUCKET=nukyro-prod-backups-469332593110
+LOCK=/run/nukyro-despliegue.lock
+FALLIDO=/var/lib/nukyro-ultimo-fallido
 compose() { docker compose -f "$BASE/backend/deploy/compose.prod.yaml" --env-file "$ENV_FILE" "$@"; }
 secret() { python3 -c 'import secrets; print(secrets.token_urlsafe(24))'; }
 env_get() { grep -E "^$1=" "$ENV_FILE" | head -1 | cut -d= -f2-; }
@@ -64,6 +75,8 @@ iniciar_base() {
 
 actualizar() {
   local ref_back=${1:-main} ref_front=${2:-dev}
+  exec 9>"$LOCK"
+  flock 9  # un despliegue a la vez: manual o automático
   git -C "$BASE/backend" fetch --quiet --tags origin
   git -C "$BASE/backend" checkout --quiet --detach "origin/$ref_back" 2>/dev/null \
     || git -C "$BASE/backend" checkout --quiet --detach "$ref_back"
@@ -74,7 +87,31 @@ actualizar() {
   compose build --quiet migrate web
   compose up -d --wait --remove-orphans api web proxy
   docker image prune -f >/dev/null
+  install -m 0644 "$BASE/backend/deploy/nukyro.cron" /etc/cron.d/nukyro
   estado
+}
+
+# Despliegue automático: compara main del backend y dev del frontend con lo desplegado. Si un par
+# de commits falla al construir o al levantar, no se reintenta hasta que llegue otro commit; el sitio
+# sigue con la versión anterior, porque Compose no reemplaza contenedores si la construcción falla.
+vigilar() {
+  flock -n "$LOCK" true || exit 0  # hay un despliegue en curso
+  local back front actual
+  back=$(git ls-remote "$BACKEND_REPO" refs/heads/main 2>/dev/null | cut -f1 || true)
+  front=$(git ls-remote "$FRONTEND_REPO" refs/heads/dev 2>/dev/null | cut -f1 || true)
+  [[ -n $back && -n $front ]] || { echo "$(date -u +%FT%TZ) GitHub no respondió"; exit 0; }
+  actual="$(git -C "$BASE/backend" rev-parse HEAD) $(git -C "$BASE/frontend" rev-parse HEAD)"
+  [[ "$back $front" == "$actual" ]] && exit 0
+  [[ -f $FALLIDO && "$(cat "$FALLIDO")" == "$back $front" ]] && exit 0
+  echo "$(date -u +%FT%TZ) desplegando backend ${back:0:7} y frontend ${front:0:7} (antes: $actual)"
+  # Proceso aparte: dentro de un `if`, bash desactiva set -e y un fallo no detendría el despliegue
+  if env -u NUKYRO_COPIA bash "$BASE/backend/deploy/servidor.sh" actualizar main dev; then
+    rm -f "$FALLIDO"
+    echo "$(date -u +%FT%TZ) desplegado"
+  else
+    echo "$back $front" > "$FALLIDO"
+    echo "$(date -u +%FT%TZ) FALLÓ; sigue la versión anterior hasta el siguiente commit"
+  fi
 }
 
 tareas() { compose --profile jobs run --rm -T jobs; }
@@ -100,5 +137,6 @@ case "${1:-}" in
   tareas) tareas ;;
   respaldo) respaldo ;;
   estado) estado ;;
-  *) sed -n 2,10p "$0"; exit 2 ;;
+  vigilar) vigilar ;;
+  *) sed -n 2,11p "$0"; exit 2 ;;
 esac
