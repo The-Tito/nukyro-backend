@@ -34,6 +34,7 @@ deploy/desplegar actualizar main dev         # backend en main, frontend en dev:
 deploy/desplegar actualizar v1.1.0 dev       # o una etiqueta del backend
 deploy/desplegar tareas                      # caducidad y purgas, si hay que correrlas a mano
 deploy/desplegar respaldo                    # respaldo a S3 fuera de horario
+uv run --frozen python deploy/comprobar.py   # 15 comprobaciones contra producción (crea y borra usuarios de prueba)
 ```
 
 `cron` corre solo las tareas a las 09:00 UTC y el respaldo a las 10:00 UTC (`deploy/nukyro.cron`).
