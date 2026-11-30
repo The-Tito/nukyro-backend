@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.58.0",
+    "version": "1.59.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -397,6 +397,11 @@
         "version": "1.58.0",
         "fecha": "2026-11-29",
         "cambio": "Hotfix 1.2.1 (T-30): Caddy manda solo /api/v1/* a la API, porque el BFF del frontend usa /api/<nombre>, y el contenedor de la interfaz recibe BACKEND_URL, NUKYRO_ORIGIN, MOCK_BACKEND=false e IDENTITY_PROVIDER=cognito. Producción respondía 404 en las rutas del BFF."
+      },
+      {
+        "version": "1.59.0",
+        "fecha": "2026-11-29",
+        "cambio": "D-53: el frontend lo terminan el usuario y el asistente (modifica D-48). Hotfix 1.2.2: la interfaz recibe COGNITO_REGION y COGNITO_CLIENT_ID para F1."
       }
     ]
   },
@@ -547,8 +552,8 @@
     ]
   },
   "estadisticas": {
-    "nodos": 541,
-    "aristas": 934,
+    "nodos": 542,
+    "aristas": 936,
     "conflictos": 21,
     "conflictos_por_estado": {
       "resuelto": 19,
@@ -568,7 +573,7 @@
       "ConjuntoPrincipios": 1,
       "Contacto": 1,
       "Cookie": 2,
-      "Decision": 81,
+      "Decision": 82,
       "Degradado": 2,
       "Descargo": 4,
       "DisenoEvaluacion": 1,
@@ -9401,6 +9406,24 @@
       "fecha": "2026-11-29",
       "ruta": "context/plan.md",
       "buscar": "### T-32 ·"
+    },
+    {
+      "id": "D-53",
+      "tipo": "Decision",
+      "nombre": "El frontend lo terminamos el usuario y el asistente",
+      "texto": "Modifica D-48: el usuario y el asistente terminan el frontend en nukyro-frontend (rama dev), con el plan F1 Cognito, F2 referencias y causal/riesgo, F3 revisar antes de enviar y aviso, F4a panel de escenarios, F4b panel ARCO y F5 calidad. El asistente fusiona los PR a dev cuando pasan lint, typecheck, pruebas, e2e y build; cada fusión se despliega sola (D-52). Commits con la firma The-Tito noreply (D-10). El cliente de Cognito habilita ALLOW_USER_PASSWORD_AUTH para el BFF.",
+      "quien": "usuario",
+      "estado": "tomada",
+      "fecha": "2026-11-29",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-53 |",
+      "cita": "nosotros lo haremos, debemos ser rapidos, haz la planeacion",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
+        }
+      ]
     }
   ],
   "aristas": [
@@ -14092,6 +14115,16 @@
       "origen": "T-32",
       "relacion": "pertenece_a",
       "destino": "E9"
+    },
+    {
+      "origen": "D-53",
+      "relacion": "modifica",
+      "destino": "D-48"
+    },
+    {
+      "origen": "D-53",
+      "relacion": "depende_de",
+      "destino": "D-52"
     }
   ],
   "conflictos": [
