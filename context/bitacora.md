@@ -392,3 +392,7 @@ Lo más reciente va al final. Formato de cada entrada:
 - **Backend (T-30):** `CognitoIdentityProvider` (`AdminGetUser` y `AdminDeleteUser`) con 7 pruebas unitarias; `deploy/` con Compose, Caddy, el Dockerfile del frontend, `rds-init.sql`, `servidor.sh`, `desplegar`, `nukyro.cron` y `GUIA-PRODUCCION.md`. `documents.json` y `.env` viven solo en el servidor (D-09).
 - **Hallazgos:** la red local se cortó varias veces y Docker Desktop se detuvo; dos corridas de `verify` fallaron por eso, sin llegar a las pruebas. El `.venv` conservaba rutas de la carpeta anterior y se regeneró.
 - **EV-09:** `verify` OK en `54185bd` (sql=359, unit=295, integration=785, blackbox=91). `deploy/comprobar.py`, 15 de 15 contra producción. Tareas sin fallas y respaldo en S3. No se probó la restauración en producción. KG v1.56.0.
+
+## 2026-11-29 · D-52 y hotfix 1.2.1
+- **D-52 (v1.2.0):** despliegue automático con `servidor.sh vigilar` cada 2 minutos. PR #39 y #40 fusionados por el asistente a pedido del usuario. Cron activo en el servidor.
+- **Hallazgo:** el frontend agregó un BFF con rutas `/api/session`, `/api/notice` y `/api/my-data`, y variables propias. En producción Caddy las mandaba a la API (404) y el contenedor no tenía `BACKEND_URL`. Hotfix 1.2.1: solo `/api/v1/*` va a la API y la interfaz recibe su configuración. Su proveedor de Cognito sigue pendiente en el frontend. KG v1.58.0.

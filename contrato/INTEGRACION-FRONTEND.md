@@ -224,9 +224,11 @@ Desde el backend 1.1.0 (E9), Nukyro corre en AWS:
 | Cognito, cliente web | `1b2dff4a3bdm9sj34ug2k91n00` (público, sin secreto, flujo SRP) |
 
 Qué cambia frente a local:
-- **No hay que configurar CORS ni `rewrites`.** El proxy de producción manda `/api/*` a la API en el mismo
-  origen que la interfaz. Basta con llamar rutas relativas (`/api/v1/...`) y poner `X-Nukyro-Request: 1`
-  en las escrituras.
+- **BFF:** en producción, el proxy manda solo `/api/v1/*` a la API. Todo lo demás, incluidas las rutas
+  propias del BFF (`/api/session`, `/api/notice`, `/api/my-data`), va a Next.js. El contenedor de la
+  interfaz recibe `BACKEND_URL=http://api:8000` (red interna), `NUKYRO_ORIGIN=https://nukyro.asolo.tech`,
+  `MOCK_BACKEND=false` e `IDENTITY_PROVIDER=cognito`. Si el BFF necesita otra variable, hay que agregarla
+  en `deploy/compose.prod.yaml` del backend.
 - **Cuentas con Cognito real.** El registro, el inicio de sesión, la verificación del correo y la
   recuperación de contraseña se hacen contra el pool, por ejemplo con `aws-amplify` (Auth) o
   `amazon-cognito-identity-js` y el flujo SRP. Al registrarse se envían `email` y `nickname`, que es
