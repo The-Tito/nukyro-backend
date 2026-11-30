@@ -4,12 +4,10 @@ from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import Engine, text
 
-from nukyro.identity_provider import LocalIdentityProvider, ProviderUnavailable
+from nukyro.identity_provider import ProviderUnavailable
 
 
-def run_retention(
-    engine: Engine, provider: LocalIdentityProvider, at: datetime, ledger=None
-) -> dict[str, int]:
+def run_retention(engine: Engine, provider, at: datetime, ledger=None) -> dict[str, int]:
     if at.utcoffset() is None:
         raise ValueError("Se requiere un instante con zona horaria")
     now = at.astimezone(UTC)
