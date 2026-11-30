@@ -116,6 +116,16 @@ services:
     environment:
       NUKYO_PLAYGROUND_ENABLED: "false"
       NUKYRO_PREVIEW_ENABLED: "false"
+      # BFF del frontend: el navegador solo habla con Next y Next con la API por la red interna
+      BACKEND_URL: http://api:8000
+      NUKYRO_ORIGIN: ${NUKYRO_ORIGIN:?falta}
+      BACKEND_TIMEOUT_MS: "8000"
+      MOCK_BACKEND: "false"
+      # Cuentas: el proveedor de Cognito del frontend está pendiente; hasta entonces el login
+      # responde «no configurado» y la experiencia sin cuenta funciona completa
+      IDENTITY_PROVIDER: cognito
+    depends_on:
+      api: {condition: service_healthy}
 
   proxy:
     image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
