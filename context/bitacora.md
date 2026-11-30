@@ -385,3 +385,10 @@ Lo más reciente va al final. Formato de cada entrada:
 - **Resultado:** `contrato/INTEGRACION-FRONTEND.md`, con las reglas, la conexión en el mismo origen (CSRF y cookie `__Host-`), el mapa de vistas a rutas, los problemas y el orden sugerido. La configuración local con `rewrites` de Next.js no está probada y así se declara.
 - **Decisiones:** D-48 (frontend de otro integrante; cierra A-01) y D-49 (release 1.0.0). Versión 1.0.0 en `pyproject.toml` y `uv.lock`. KG v1.54.0.
 - **Evidencia:** `python3 context/validar_kg.py` y `python3 context/pruebas/probar_validador.py`.
+
+## 2026-11-29 · E9, despliegue en AWS
+- **Decisiones:** D-50 (solo AWS, RDS, Cognito real, Aviso v2.2 y Términos v1.1, DNS a mano y rama `dev`; Puerta A) y D-51 (ajustes por el plan gratuito). CA-04 retira CA-01.
+- **Infraestructura (T-29):** Cognito `us-east-1_Nl7Rt5Wvb`, RDS `nukyro-prod` privada con TLS, EC2 `nukyro-prod` con IP elástica y SSM sin SSH, rol `nukyro-app` de permisos mínimos, bucket de respaldos y grupos de seguridad, todo con `Project=nukyro`. El plan gratuito no permite 7 días de respaldo en RDS: se usa 1 día, más un `pg_dump` diario a S3.
+- **Backend (T-30):** `CognitoIdentityProvider` (`AdminGetUser` y `AdminDeleteUser`) con 7 pruebas unitarias; `deploy/` con Compose, Caddy, el Dockerfile del frontend, `rds-init.sql`, `servidor.sh`, `desplegar`, `nukyro.cron` y `GUIA-PRODUCCION.md`. `documents.json` y `.env` viven solo en el servidor (D-09).
+- **Hallazgos:** la red local se cortó varias veces y Docker Desktop se detuvo; dos corridas de `verify` fallaron por eso, sin llegar a las pruebas. El `.venv` conservaba rutas de la carpeta anterior y se regeneró.
+- **EV-09:** `verify` OK en `54185bd` (sql=359, unit=295, integration=785, blackbox=91). `deploy/comprobar.py`, 15 de 15 contra producción. Tareas sin fallas y respaldo en S3. No se probó la restauración en producción. KG v1.56.0.

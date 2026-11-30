@@ -6,7 +6,7 @@ Vista del KG: si difieren, manda el KG. E0 y E1 aprobadas con D-12; E2 a E8, con
 
 - **Se entrega:** el backend y la base de datos del MVP 1.0 (FUN-01 a FUN-11), funcionales en Docker local (D-15), y su documentación.
 - **Para quién:** estudiantes de TI mayores de 18 años; piloto de hasta 50 participantes y un escenario (DEC-VOLUMEN).
-- **Fuera de este plan:** FA-01 a FA-23, interfaz y panel visual (otro integrante, D-48), AWS y Cognito real (CA-01), correos (CA-02), contenido real (CA-03) y piloto.
+- **Fuera de este plan:** FA-01 a FA-23, interfaz y panel visual (otro integrante, D-48), AWS y Cognito real hasta E9 (CA-01, CA-04), correos (CA-02), contenido real (CA-03) y piloto.
 - **Sin fechas** por ahora (D-16).
 
 ## Etapas
@@ -24,6 +24,7 @@ E1 va aparte y no bloquea el backend local. Cada RF tiene una sola fase principa
 | E6 | Ciclo de datos y estadísticas | Borrar sin perder agregados ni reidentificar | 070, 072, 078-080 | E5 | cerrada |
 | E7 | Administración y ARCO | API del panel para operar sin SQL manual | 069, 081-087 | E6 | cerrada |
 | E8 | Aceptación del backend | Backend funcional demostrado de punta a punta | regresión de los 87 | E7 | cerrada |
+| E9 | Despliegue en AWS | Nukyro en producción en AWS con subdominios de asolo.tech | regresión de los 87 contra producción | E8 | en_curso |
 
 ## Control de cada fase (D-22)
 
@@ -44,6 +45,7 @@ Comando `/fase`; lo comprueba `context/validar_kg.py`. Mientras rija D-24 las pu
 | E6 | el texto del Aviso contra lo implementado, el riesgo residual de reidentificación y RN-20 | el agregado es igual antes y después de borrar, opuesto y menor no dejan copia, 9 se suprime y 10 se muestra, y los cruces por xmin u orden no identifican |
 | E7 | calendario de inhábiles, efecto de «limitación» y verificación manual sin correo, que decide el usuario | un escenario creado solo por API se juega completo, los seis derechos funcionan en sus plazos límite, al cerrar no queda documento y la bitácora no guarda respuestas |
 | E8 | los 87 RF uno por uno y toda la deuda abierta | se cumple la definición de backend funcional de este plan |
+| E9 | el mismo origen de la API, el costo en el plan gratuito y que no se publiquen datos personales | el recorrido completo funciona contra producción con Cognito real, la base es privada y el emisor simulado no está publicado |
 
 ## Definición de backend funcional
 
@@ -360,6 +362,33 @@ Del 2 al 9: reproducidos y corregidos en la base (`bd/pruebas/evidencia-rojo.md`
   - la guía funciona desde un clon limpio
   - RNF-16 tiene responsable y frecuencia
   - el asistente completa el recorrido guiado (A-14, D-46)
+
+### T-29 · Infraestructura en AWS
+- Etapa: E9
+- Estado: en_curso
+- Entregable: Cognito, RDS, EC2, IAM, S3 e IP elástica con la etiqueta Project=nukyro
+- Criterios de cierre:
+  - la base no es accesible desde internet
+  - la EC2 se administra por SSM sin SSH
+  - cada recurso lleva la etiqueta Project=nukyro
+
+### T-30 · Backend listo para producción
+- Etapa: E9
+- Estado: en_curso
+- Entregable: adaptador de Cognito, deploy/ y release 1.1.0
+- Criterios de cierre:
+  - verify pasa igual que en v1.0.0
+  - la purga borra en Cognito y no avanza si Cognito falla
+  - ningún secreto ni dato personal entra a git
+
+### T-31 · Verificación en producción
+- Etapa: E9
+- Estado: en_curso
+- Entregable: recorrido contra producción y guía de operación
+- Criterios de cierre:
+  - el recorrido anónimo y con cuenta de Cognito funciona por HTTPS
+  - el emisor simulado y la base no responden desde internet
+  - existe un respaldo en S3 y la guía explica desplegar, revertir y apagar
 
 ## Riesgos
 

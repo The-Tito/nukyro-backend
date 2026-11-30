@@ -6,7 +6,7 @@ frontend (PR #13, `6df04c5`) y el backend `v1.0.0`.
 
 - Contrato completo: [`contrato/openapi.json`](openapi.json). La API no publica `/docs`: este archivo
   es la referencia.
-- Levantar el backend: [`GUIA-LOCAL.md`](../GUIA-LOCAL.md).
+- Levantar el backend en local: [`GUIA-LOCAL.md`](../GUIA-LOCAL.md). Producción: §8.
 - Dudas o cambios en el backend: con quien lleva el backend. El backend no modifica tu repositorio.
 
 ## 1. Estado
@@ -210,3 +210,31 @@ Por orden de importancia. Las rutas de archivo son de la rama `dev`.
 Se puede considerar terminado cuando una persona sin cuenta y otra con cuenta completan DEMO-BECAS desde
 la interfaz y el resumen coincide con lo que da el backend (por ejemplo, el desenlace `OUT_SOLID` del
 recorrido de referencia en `demo/recorridos-esperados.md`), sin datos fijos en el cliente.
+
+## 8. Producción (AWS)
+
+Desde el backend 1.1.0 (E9), Nukyro corre en AWS:
+
+| Qué | Valor |
+|---|---|
+| Interfaz | `https://nukyro.asolo.tech`, construida desde la rama `dev` de `nukyro-frontend` |
+| API en el mismo origen | `https://nukyro.asolo.tech/api/v1/...`: **es la que debe usar el navegador** |
+| API sola | `https://api.asolo.tech/api/v1/...`, para pruebas desde la terminal o scripts |
+| Cognito, pool | `us-east-1_Nl7Rt5Wvb` (región `us-east-1`) |
+| Cognito, cliente web | `1b2dff4a3bdm9sj34ug2k91n00` (público, sin secreto, flujo SRP) |
+
+Qué cambia frente a local:
+- **No hay que configurar CORS ni `rewrites`.** El proxy de producción manda `/api/*` a la API en el mismo
+  origen que la interfaz. Basta con llamar rutas relativas (`/api/v1/...`) y poner `X-Nukyro-Request: 1`
+  en las escrituras.
+- **Cuentas con Cognito real.** El registro, el inicio de sesión, la verificación del correo y la
+  recuperación de contraseña se hacen contra el pool, por ejemplo con `aws-amplify` (Auth) o
+  `amazon-cognito-identity-js` y el flujo SRP. Al registrarse se envían `email` y `nickname`, que es
+  obligatorio. El backend recibe el **ID token** (no el access token) en `Authorization: Bearer`. El token
+  dura 60 minutos: se renueva con el refresh token.
+- **No hay emisor simulado.** Las cuentas de prueba se crean registrándose en la interfaz o con la CLI de AWS.
+- **Documentos legales:** `GET /api/v1/entry` devuelve el Aviso v2.2 y los Términos v1.1 vigentes, con sus
+  versiones (`2.2` y `1.1`). Son las que se envían en `POST /participants`.
+- **Para publicar cambios:** sube a `dev` y avisa a quien opera el backend, que vuelve a desplegar con
+  `deploy/desplegar actualizar main dev`. En producción, `/playground` y `/design-system` quedan
+  desactivados (`NUKYO_PLAYGROUND_ENABLED=false`, `NUKYRO_PREVIEW_ENABLED=false`).

@@ -18,7 +18,7 @@ from nukyro.config import (
     load_settings,
 )
 from nukyro.db import make_engine
-from nukyro.identity_provider import LocalIdentityProvider
+from nukyro.identity_provider import provider_from_env
 from nukyro.modules.publishing.importer import SeedFailed, seed_demo
 from nukyro.modules.publishing.service import InvalidScenario
 from nukyro.retention import run_retention
@@ -80,14 +80,12 @@ def parse_instant(value: str) -> datetime:
 
 
 def retention_command(at: datetime) -> int:
-    issuer_url = os.environ.get("NUKYRO_LOCAL_IDENTITY_URL")
-    admin_key = os.environ.get("NUKYRO_LOCAL_IDENTITY_ADMIN_KEY")
-    if not issuer_url or not admin_key:
-        print("Falta la configuración del proveedor de identidad local.", file=sys.stderr)
+    provider = provider_from_env(with_admin_key=True)
+    if provider is None:
+        print("Falta la configuración del proveedor de identidad.", file=sys.stderr)
         return 2
     engine = make_engine(load_jobs_settings(), "jobs")
     try:
-        provider = LocalIdentityProvider(issuer_url, admin_key)
         result = run_retention(engine, provider, at, erasures.from_env())
     finally:
         engine.dispose()

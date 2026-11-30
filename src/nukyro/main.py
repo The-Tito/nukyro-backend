@@ -15,7 +15,7 @@ from nukyro import erasures, security
 from nukyro.config import load_oidc_settings, load_settings, load_web_settings
 from nukyro.db import build_engines, verify_engines
 from nukyro.identity import OidcVerifier
-from nukyro.identity_provider import LocalIdentityProvider
+from nukyro.identity_provider import provider_from_env
 from nukyro.modules.account.routes import router as account_router
 from nukyro.modules.admin.access import ARCO_CODES
 from nukyro.modules.admin.arco_routes import router as arco_router
@@ -55,8 +55,8 @@ async def lifespan(app: FastAPI):
     web = load_web_settings()  # falla al arrancar si falta NUKYRO_ORIGIN
     app.state.origin = web.origin
     app.state.verifier = OidcVerifier.from_settings(load_oidc_settings())  # falla si falta
-    issuer_url = os.environ.get("NUKYRO_LOCAL_IDENTITY_URL")
-    app.state.identity_provider = LocalIdentityProvider(issuer_url) if issuer_url else None
+    # Cognito en producción (D-50) o el emisor local (D-34); None si no hay ninguno
+    app.state.identity_provider = provider_from_env()
     app.state.documents = entry_service.load_documents(web.documents_path)
     # Documentos de identidad de ARCO (A-11): sin carpeta configurada, el panel no los recibe
     arco_dir = os.environ.get("NUKYRO_ARCO_DOCUMENTS_DIR")
