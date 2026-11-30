@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.57.0",
+    "version": "1.58.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -392,6 +392,11 @@
         "version": "1.57.0",
         "fecha": "2026-11-29",
         "cambio": "D-52: despliegue automático en cada push (vigilancia desde el servidor cada 2 minutos). T-32 en curso."
+      },
+      {
+        "version": "1.58.0",
+        "fecha": "2026-11-29",
+        "cambio": "Hotfix 1.2.1 (T-30): Caddy manda solo /api/v1/* a la API, porque el BFF del frontend usa /api/<nombre>, y el contenedor de la interfaz recibe BACKEND_URL, NUKYRO_ORIGIN, MOCK_BACKEND=false e IDENTITY_PROVIDER=cognito. Producción respondía 404 en las rutas del BFF."
       }
     ]
   },
