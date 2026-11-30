@@ -396,3 +396,11 @@ Lo más reciente va al final. Formato de cada entrada:
 ## 2026-11-29 · D-52 y hotfix 1.2.1
 - **D-52 (v1.2.0):** despliegue automático con `servidor.sh vigilar` cada 2 minutos. PR #39 y #40 fusionados por el asistente a pedido del usuario. Cron activo en el servidor.
 - **Hallazgo:** el frontend agregó un BFF con rutas `/api/session`, `/api/notice` y `/api/my-data`, y variables propias. En producción Caddy las mandaba a la API (404) y el contenedor no tenía `BACKEND_URL`. Hotfix 1.2.1: solo `/api/v1/*` va a la API y la interfaz recibe su configuración. Su proveedor de Cognito sigue pendiente en el frontend. KG v1.58.0.
+
+## 2026-11-29 · Frontend F1 y F2, hotfix 1.2.2
+- **D-53:** el usuario y el asistente terminan el frontend (plan F1 a F5). El asistente fusiona los PR a `dev` cuando pasan lint, typecheck, Vitest, e2e y build.
+- **F1, Cognito (frontend PR #25, `a35fbfe`):** el BFF llama a la API JSON de Cognito con `fetch` (`USER_PASSWORD_AUTH` y `REFRESH_TOKEN_AUTH`). Agrega confirmación del registro por código, recuperación de contraseña y renovación en `src/proxy.ts`. La política del pool (10 caracteres, mayúscula, minúscula y número) se mantiene y la interfaz valida lo mismo.
+- **Hotfix 1.2.2 (PR #43 y #44):** la interfaz recibe `COGNITO_REGION` y `COGNITO_CLIENT_ID`. En producción, un usuario temporal del pool inició sesión con dos cookies httpOnly y luego se borró. Con la contraseña mala, el mensaje no revela si la cuenta existe.
+- **F2 (frontend PR #26, `a709832`):** el recorrido muestra en cada decisión el alcance de la retroalimentación y las referencias. Las leyes van limitadas a su jurisdicción (RF-048). Las consecuencias se etiquetan como causales o de riesgo (RF-041) en el resumen y en el recorrido.
+- **Hallazgos:** dos e2e fallan también en `dev` sin estos cambios, así que no los causó F2. Son `session.spec.ts` «register, sign out and sign in again» e `instructions.spec.ts` «shows the notice in force»; este último solo falla en la suite completa con `next dev`. Pasan a F5.
+- **Evidencia:** Vitest 344 de 344 y e2e 115 de 117, con 2 omitidas. KG v1.60.0, validado con `python3 context/validar_kg.py`.
