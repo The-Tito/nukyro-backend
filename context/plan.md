@@ -390,6 +390,15 @@ Del 2 al 9: reproducidos y corregidos en la base (`bd/pruebas/evidencia-rojo.md`
   - el emisor simulado y la base no responden desde internet
   - existe un respaldo en S3 y la guía explica desplegar, revertir y apagar
 
+### T-32 · Despliegue automático
+- Etapa: E9
+- Estado: en_curso
+- Entregable: servidor.sh vigilar y cron cada 2 minutos
+- Criterios de cierre:
+  - un push a main o a dev llega a producción sin intervención
+  - un build fallido deja la versión anterior y no se reintenta en bucle
+  - dos despliegues no se enciman
+
 ## Riesgos
 
 | Riesgo | Impacto | Mitigación |

@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.56.0",
+    "version": "1.57.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -387,6 +387,11 @@
         "version": "1.56.0",
         "fecha": "2026-11-29",
         "cambio": "EV-09: producción comprobada (verify y deploy/comprobar.py 15 de 15). T-29 a T-31 con criterios cumplidos, a la espera del cierre del usuario y de la Puerta B de E9."
+      },
+      {
+        "version": "1.57.0",
+        "fecha": "2026-11-29",
+        "cambio": "D-52: despliegue automático en cada push (vigilancia desde el servidor cada 2 minutos). T-32 en curso."
       }
     ]
   },
@@ -537,8 +542,8 @@
     ]
   },
   "estadisticas": {
-    "nodos": 539,
-    "aristas": 932,
+    "nodos": 541,
+    "aristas": 934,
     "conflictos": 21,
     "conflictos_por_estado": {
       "resuelto": 19,
@@ -558,7 +563,7 @@
       "ConjuntoPrincipios": 1,
       "Contacto": 1,
       "Cookie": 2,
-      "Decision": 80,
+      "Decision": 81,
       "Degradado": 2,
       "Descargo": 4,
       "DisenoEvaluacion": 1,
@@ -604,7 +609,7 @@
       "RequerimientoNoFuncional": 19,
       "Rol": 2,
       "Supuesto": 5,
-      "Tarea": 31,
+      "Tarea": 32,
       "Tipografia": 1,
       "TonoVoz": 1
     }
@@ -9352,6 +9357,45 @@
           "seccion": "E9"
         }
       ]
+    },
+    {
+      "id": "D-52",
+      "tipo": "Decision",
+      "nombre": "Despliegue automático en cada push",
+      "texto": "El usuario pide que producción se despliegue sola en cada push. El asistente declara el método: el servidor revisa cada 2 minutos main del backend y dev del frontend (git ls-remote) y despliega si cambiaron, con un candado y sin reintentar un par de commits que falló. No requiere credenciales de AWS en GitHub ni cambios en el repositorio del frontend (D-48).",
+      "quien": "usuario",
+      "estado": "tomada",
+      "fecha": "2026-11-29",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-52 |",
+      "cita": "puedes dejar que se auto despliegue en cada push o cambio?",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "T-32",
+      "tipo": "Tarea",
+      "nombre": "Despliegue automático",
+      "texto": "servidor.sh vigilar y cron cada 2 minutos",
+      "criterios": [
+        "un push a main o a dev llega a producción sin intervención",
+        "un build fallido deja la versión anterior y no se reintenta en bucle",
+        "dos despliegues no se enciman"
+      ],
+      "fuente": [
+        {
+          "doc": "D-52",
+          "seccion": "E9"
+        }
+      ],
+      "estado": "en_curso",
+      "fecha": "2026-11-29",
+      "ruta": "context/plan.md",
+      "buscar": "### T-32 ·"
     }
   ],
   "aristas": [
@@ -14032,6 +14076,16 @@
     {
       "origen": "EV-09",
       "relacion": "respalda",
+      "destino": "E9"
+    },
+    {
+      "origen": "D-52",
+      "relacion": "afecta",
+      "destino": "E9"
+    },
+    {
+      "origen": "T-32",
+      "relacion": "pertenece_a",
       "destino": "E9"
     }
   ],
