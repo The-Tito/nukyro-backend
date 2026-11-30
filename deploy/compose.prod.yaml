@@ -121,9 +121,10 @@ services:
       NUKYRO_ORIGIN: ${NUKYRO_ORIGIN:?falta}
       BACKEND_TIMEOUT_MS: "8000"
       MOCK_BACKEND: "false"
-      # Cuentas: el proveedor de Cognito del frontend está pendiente; hasta entonces el login
-      # responde «no configurado» y la experiencia sin cuenta funciona completa
+      # Cuentas con Cognito desde el BFF (F1): el mismo cliente público que valida el backend
       IDENTITY_PROVIDER: cognito
+      COGNITO_REGION: us-east-1
+      COGNITO_CLIENT_ID: ${NUKYRO_OIDC_AUDIENCE:?falta}
     depends_on:
       api: {condition: service_healthy}
 
