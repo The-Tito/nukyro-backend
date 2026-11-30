@@ -383,7 +383,7 @@ Del 2 al 9: reproducidos y corregidos en la base (`bd/pruebas/evidencia-rojo.md`
 
 ### T-31 · Verificación en producción
 - Etapa: E9
-- Estado: pendiente
+- Estado: en_curso
 - Entregable: recorrido contra producción y guía de operación
 - Criterios de cierre:
   - el recorrido anónimo y con cuenta de Cognito funciona por HTTPS

@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.55.0",
+    "version": "1.56.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -382,6 +382,11 @@
         "version": "1.55.0",
         "fecha": "2026-11-29",
         "cambio": "E9 (despliegue en AWS) en curso con Puerta A aprobada (D-50). D-51 declara los ajustes por el plan gratuito. CA-04 retira CA-01. T-29 a T-31."
+      },
+      {
+        "version": "1.56.0",
+        "fecha": "2026-11-29",
+        "cambio": "EV-09: producción comprobada (verify y deploy/comprobar.py 15 de 15). T-29 a T-31 con criterios cumplidos, a la espera del cierre del usuario y de la Puerta B de E9."
       }
     ]
   },
@@ -532,8 +537,8 @@
     ]
   },
   "estadisticas": {
-    "nodos": 538,
-    "aristas": 931,
+    "nodos": 539,
+    "aristas": 932,
     "conflictos": 21,
     "conflictos_por_estado": {
       "resuelto": 19,
@@ -562,7 +567,7 @@
       "Escenario": 1,
       "Etapa": 10,
       "Evaluacion": 1,
-      "Evidencia": 8,
+      "Evidencia": 9,
       "Finalidad": 14,
       "FlujoExperiencia": 1,
       "FueraDeAlcance": 23,
@@ -9279,7 +9284,9 @@
       "estado": "en_curso",
       "fecha": "2026-11-29",
       "ruta": "context/plan.md",
-      "buscar": "### T-29 ·"
+      "buscar": "### T-29 ·",
+      "evidencia": "deploy/comprobar.py",
+      "nota": "Criterios cumplidos con EV-09; el cierre lo hace el usuario (D-24 ya no rige)."
     },
     {
       "id": "T-30",
@@ -9300,7 +9307,9 @@
       "estado": "en_curso",
       "fecha": "2026-11-29",
       "ruta": "context/plan.md",
-      "buscar": "### T-30 ·"
+      "buscar": "### T-30 ·",
+      "evidencia": "deploy/comprobar.py",
+      "nota": "Criterios cumplidos con EV-09; el cierre lo hace el usuario (D-24 ya no rige)."
     },
     {
       "id": "T-31",
@@ -9318,10 +9327,31 @@
           "seccion": "context/etapas/etapa-9.md"
         }
       ],
-      "estado": "pendiente",
+      "estado": "en_curso",
       "fecha": "2026-11-29",
       "ruta": "context/plan.md",
-      "buscar": "### T-31 ·"
+      "buscar": "### T-31 ·",
+      "evidencia": "deploy/comprobar.py",
+      "nota": "Criterios cumplidos con EV-09; el cierre lo hace el usuario (D-24 ya no rige)."
+    },
+    {
+      "id": "EV-09",
+      "tipo": "Evidencia",
+      "nombre": "E9 comprobada en producción",
+      "estado": "vigente",
+      "fecha": "2026-11-29",
+      "commit": "54185bd",
+      "comando": "./scripts/verify y uv run --frozen python deploy/comprobar.py contra https://nukyro.asolo.tech",
+      "texto": "Producción en AWS: EC2 con Caddy, API v1.1.0 e interfaz de la rama dev; RDS PostgreSQL 16 privada con TLS; Cognito real.",
+      "resultado": "verify OK: sql=359, unit=295, integration=785, blackbox=91. comprobar.py 15 de 15: HTTPS con HSTS, anti-CSRF, token ajeno 401, emisor (8080), SSH (22) y RDS (5432) cerrados desde internet; recorrido anónimo hasta OUT_SOLID con Aviso 2.2 y Términos 1.1; cuenta con token real de Cognito; panel con el grupo admins. Tareas sin fallas de identidad y respaldo en S3 de 408 493 bytes. No probada la restauración en producción.",
+      "ruta": "context/bitacora.md",
+      "buscar": "EV-09",
+      "fuente": [
+        {
+          "doc": "D-50",
+          "seccion": "E9"
+        }
+      ]
     }
   ],
   "aristas": [
@@ -13997,6 +14027,11 @@
     {
       "origen": "T-31",
       "relacion": "pertenece_a",
+      "destino": "E9"
+    },
+    {
+      "origen": "EV-09",
+      "relacion": "respalda",
       "destino": "E9"
     }
   ],
