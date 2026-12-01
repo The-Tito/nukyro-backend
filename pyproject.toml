@@ -6,7 +6,7 @@ requires-python = ">=3.12,<3.13"
 # Versiones exactas (D-15). PyJWT llega en E5.
 dependencies = [
     "fastapi==0.165.0",
-    "uvicorn==0.54.0",
+    "uvicorn==0.55.0",
     "sqlalchemy==2.1.9",
     "alembic==1.20.1",
     "psycopg[binary]==3.3.9",
