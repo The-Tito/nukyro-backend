@@ -6,7 +6,7 @@
 en el desarrollo de software**
 
 [![CI](https://github.com/The-Tito/nukyro-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/The-Tito/nukyro-backend/actions/workflows/ci.yml)
-[![Versión](https://img.shields.io/badge/versión-1.2.2-4737FF)](https://github.com/The-Tito/nukyro-backend/releases)
+[![Versión](https://img.shields.io/badge/versión-1.2.3-4737FF)](https://github.com/The-Tito/nukyro-backend/releases)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.165-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
@@ -222,7 +222,7 @@ ia/             registro del uso de IA en el desarrollo
 
 ## Estado y licencia
 
-Versión **1.2.2**: el backend está completo y desplegado. Las versiones están en
+Versión **1.2.3**: el backend está completo y desplegado. Las versiones están en
 [Releases](https://github.com/The-Tito/nukyro-backend/releases).
 
 Proyecto académico de la asignatura de Ética. Este repositorio no declara una licencia de uso.
