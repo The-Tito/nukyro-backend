@@ -1,0 +1,1279 @@
+{
+  "key": "DEMO-LICENCIAS",
+  "title": "DEMOSTRACIÓN: Un lanzamiento con licencias pendientes",
+  "introduction": "Eres responsable de la entrega de una aplicación de inventario que se instalará en equipos de clientes en México. Tu equipo adaptó código ajeno y prometió distribuir el instalador esta semana. Los nombres y los hechos de este caso son ficticios.",
+  "objectives": [
+    {
+      "key": "obligations",
+      "description": "Identificar las condiciones aplicables antes de distribuir componentes y obras cubiertas."
+    },
+    {
+      "key": "provenance",
+      "description": "Documentar de dónde viene cada componente y qué versión se usó."
+    },
+    {
+      "key": "delivery",
+      "description": "Comparar alternativas de entrega y responder a incumplimientos documentados."
+    }
+  ],
+  "variables": [
+    {
+      "key": "obligations",
+      "label": "Cumplimiento de condiciones de distribución",
+      "initial": 5,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "key": "provenance",
+      "label": "Trazabilidad de componentes",
+      "initial": 5,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "key": "delivery",
+      "label": "Preparación de la entrega",
+      "initial": 5,
+      "min": 0,
+      "max": 10
+    }
+  ],
+  "references": [
+    {
+      "key": "ref_acm",
+      "category": "professional",
+      "title": "Código de Ética y Conducta Profesional de ACM",
+      "source": "Association for Computing Machinery",
+      "url": "https://www.acm.org/binaries/content/assets/about/codigo-de-etica-y-conducta-profesional-de-acm.pdf",
+      "section": "1.5 y 2.3",
+      "version_label": "2018",
+      "jurisdiction": "México (contexto educativo del caso)",
+      "consulted_on": "2026-12-04"
+    },
+    {
+      "key": "ref_guide",
+      "category": "normative",
+      "title": "GNU General Public License",
+      "source": "Free Software Foundation. Condiciones de licencia para el software cubierto.",
+      "url": "https://www.gnu.org/licenses/gpl-3.0.en.html",
+      "section": "Secciones 4 a 6",
+      "version_label": "3.0 (2007)",
+      "jurisdiction": "México (contexto educativo del caso)",
+      "consulted_on": "2026-12-04"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "intro",
+      "type": "intro",
+      "title": "DEMOSTRACIÓN: Un lanzamiento con licencias pendientes",
+      "body": "Eres responsable de la entrega de una aplicación de inventario que se instalará en equipos de clientes en México. Tu equipo adaptó código ajeno y prometió distribuir el instalador esta semana. Los nombres y los hechos de este caso son ficticios.",
+      "next": "D1"
+    },
+    {
+      "key": "D1",
+      "type": "decision",
+      "phase": "requirements",
+      "next": "D2",
+      "title": "Inventario inicial",
+      "body": "El repositorio tiene paquetes declarados y fragmentos copiados durante el prototipo. Antes de elegir qué puede entrar al instalador, te piden un inventario.",
+      "objective": "provenance",
+      "affected_parties": "Personas autoras y equipo de versiones",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "El manifiesto permite rastrear paquetes y fragmentos. Un inventario parcial facilita la primera revisión, pero deja material sin identificar."
+        }
+      ],
+      "options": [
+        {
+          "key": "d1_b",
+          "label": "Revisar solo los paquetes declarados y reservar tiempo para el resto",
+          "effects": []
+        },
+        {
+          "key": "d1_a",
+          "label": "Registrar paquetes y fragmentos con origen, versión y licencia",
+          "effects": [
+            {
+              "variable_key": "provenance",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d1_c",
+          "label": "Usar la lista de archivos propios del repositorio como inventario",
+          "effects": [
+            {
+              "variable_key": "provenance",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r1_b",
+          "label": "El nombre de una carpeta confirma quién escribió su contenido.",
+          "correct": false
+        },
+        {
+          "key": "r1_a",
+          "label": "Un fragmento copiado puede exigir una revisión aunque no figure como dependencia.",
+          "correct": true
+        },
+        {
+          "key": "r1_c",
+          "label": "Las condiciones de distribución dependen del componente y su licencia.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D2",
+      "type": "decision",
+      "phase": "design",
+      "next": "D3",
+      "title": "Uso de un módulo modificado",
+      "body": "Se encontró un módulo GPLv3. El equipo lo modificó y propone entregar su binario cubierto a los clientes. La oferta comercial prometía entregar solo el instalador.",
+      "objective": "obligations",
+      "affected_parties": "Personas titulares y clientes que recibirán una copia",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "La entrega de un binario cubierto por GPLv3 requiere atender las condiciones de su sección 6. Una mención por sí sola no cumple la obligación sobre la fuente correspondiente."
+        }
+      ],
+      "options": [
+        {
+          "key": "d2_c",
+          "label": "Entregar el binario con una mención del nombre del módulo",
+          "effects": [
+            {
+              "variable_key": "obligations",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d2_b",
+          "label": "Mantener el módulo fuera del instalador mientras se revisa su uso",
+          "effects": []
+        },
+        {
+          "key": "d2_a",
+          "label": "Revisar la licencia aplicable y ajustar la entrega de la fuente correspondiente",
+          "effects": [
+            {
+              "variable_key": "obligations",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r2_c",
+          "label": "Separar temporalmente el módulo permite revisar la entrega sin distribuirlo.",
+          "correct": true
+        },
+        {
+          "key": "r2_b",
+          "label": "Pagar por un producto convierte en propias todas sus dependencias.",
+          "correct": false
+        },
+        {
+          "key": "r2_a",
+          "label": "La entrega de una copia binaria cubierta activa condiciones de la licencia.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D3",
+      "type": "decision",
+      "phase": "design",
+      "next": "D4",
+      "title": "Compatibilidad con el compromiso comercial",
+      "body": "El área comercial quiere mantener cerrado el planificador propio. Falta determinar cómo se combina con el módulo modificado que se pensaba integrar.",
+      "objective": "obligations",
+      "affected_parties": "Equipo comercial, personas autoras y clientes",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Conviene revisar la integración concreta y el plan de distribución. Una entrega reducida protege parte del valor mientras se aclara el alcance."
+        }
+      ],
+      "options": [
+        {
+          "key": "d3_a",
+          "label": "Verificar el alcance de la combinación y preparar una alternativa compatible",
+          "effects": [
+            {
+              "variable_key": "obligations",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d3_c",
+          "label": "Suponer que los límites de cada archivo resuelven la compatibilidad",
+          "effects": [
+            {
+              "variable_key": "obligations",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d3_b",
+          "label": "Entregar primero una versión reducida con componentes revisados",
+          "effects": []
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r3_a",
+          "label": "La forma de integrar y distribuir el código determina qué revisar.",
+          "correct": true
+        },
+        {
+          "key": "r3_b",
+          "label": "Una política interna puede sustituir unilateralmente la licencia de terceros.",
+          "correct": false
+        },
+        {
+          "key": "r3_c",
+          "label": "Una versión reducida permite conservar funciones ya comprobadas.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D4",
+      "type": "decision",
+      "phase": "development",
+      "next": "D5",
+      "title": "Un fragmento sin origen",
+      "body": "Un algoritmo copiado en el prototipo no tiene enlace ni aviso de origen. La persona que lo agregó ya salió del equipo.",
+      "objective": "provenance",
+      "affected_parties": "Personas autoras y responsables del mantenimiento",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Reconstruir el origen o reemplazar el fragmento reduce la incertidumbre. Marcarlo en el inventario ayuda mientras se mantiene fuera de la entrega."
+        }
+      ],
+      "options": [
+        {
+          "key": "d4_c",
+          "label": "Tratar el fragmento como propio porque está en el repositorio",
+          "effects": [
+            {
+              "variable_key": "provenance",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d4_a",
+          "label": "Reconstruir el origen o reemplazar el fragmento con una alternativa documentada",
+          "effects": [
+            {
+              "variable_key": "provenance",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d4_b",
+          "label": "Bloquear el archivo en la versión candidata y abrir una investigación",
+          "effects": []
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r4_b",
+          "label": "Un fragmento corto nunca tiene condiciones de uso.",
+          "correct": false
+        },
+        {
+          "key": "r4_c",
+          "label": "Una alternativa con origen comprobable permite revisar permisos.",
+          "correct": true
+        },
+        {
+          "key": "r4_a",
+          "label": "Sin procedencia es difícil identificar permisos y atribución.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D5",
+      "type": "decision",
+      "phase": "development",
+      "next": "D6",
+      "title": "Avisos del instalador",
+      "body": "La versión candidata incorpora componentes con condiciones distintas. El equipo de diseño pregunta dónde mostrar la información de terceros.",
+      "objective": "obligations",
+      "affected_parties": "Clientes, soporte y personas autoras",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Cada licencia se revisa en sus propios términos. La automatización ayuda a repetir la verificación en cada versión."
+        }
+      ],
+      "options": [
+        {
+          "key": "d5_b",
+          "label": "Generar un borrador de avisos y revisar a mano las dependencias principales",
+          "effects": []
+        },
+        {
+          "key": "d5_c",
+          "label": "Mostrar solo el logotipo del producto en la documentación de entrega",
+          "effects": [
+            {
+              "variable_key": "obligations",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d5_a",
+          "label": "Preparar los avisos exigidos y comprobar que acompañen cada versión",
+          "effects": [
+            {
+              "variable_key": "obligations",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r5_c",
+          "label": "Preparar avisos temprano permite probar si llegan en el paquete.",
+          "correct": true
+        },
+        {
+          "key": "r5_a",
+          "label": "Los avisos se revisan según la licencia de cada versión distribuida.",
+          "correct": true
+        },
+        {
+          "key": "r5_b",
+          "label": "Un logotipo propio sustituye avisos de terceros.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "D6",
+      "type": "decision",
+      "phase": "testing",
+      "next": "D7",
+      "title": "Prueba de procedencia",
+      "body": "El archivo de instalación ya funciona. Falta demostrar qué paquetes y fragmentos quedaron dentro y qué fuente corresponde al binario cubierto.",
+      "objective": "provenance",
+      "affected_parties": "Equipo de versiones y clientes",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Cruzar el manifiesto con el artefacto permite descubrir diferencias y preparar una entrega reproducible."
+        }
+      ],
+      "options": [
+        {
+          "key": "d6_a",
+          "label": "Cruzar el registro de componentes con el artefacto y conservar la evidencia",
+          "effects": [
+            {
+              "variable_key": "provenance",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d6_b",
+          "label": "Validar la versión candidata y dejar registrada la comparación pendiente",
+          "effects": []
+        },
+        {
+          "key": "d6_c",
+          "label": "Aceptar una captura del repositorio como única evidencia",
+          "effects": [
+            {
+              "variable_key": "provenance",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r6_a",
+          "label": "El contenido de la compilación puede diferir del repositorio revisado.",
+          "correct": true
+        },
+        {
+          "key": "r6_c",
+          "label": "Un vínculo entre versión y artefacto permite reconstruir la entrega.",
+          "correct": true
+        },
+        {
+          "key": "r6_b",
+          "label": "Instalar correctamente demuestra el origen de cada componente.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "D7",
+      "type": "decision",
+      "phase": "delivery",
+      "next": "D8",
+      "title": "Presión por liberar",
+      "body": "Un cliente ya reservó tiempo para instalar. Aún queda una condición de distribución sin comprobar en el módulo modificado.",
+      "objective": "delivery",
+      "affected_parties": "Cliente y equipo de soporte",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Una entrega parcial puede mantener el servicio esperado. Posponer también limita la exposición, con el costo de perder la ventana."
+        }
+      ],
+      "options": [
+        {
+          "key": "d7_c",
+          "label": "Entregar lo planeado y pedir al cliente que espere los avisos",
+          "effects": [
+            {
+              "variable_key": "delivery",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d7_b",
+          "label": "Aplazar todo hasta la siguiente ventana y acordar un seguimiento",
+          "effects": []
+        },
+        {
+          "key": "d7_a",
+          "label": "Negociar una entrega parcial verificada y avisar qué función queda pendiente",
+          "effects": [
+            {
+              "variable_key": "delivery",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r7_c",
+          "label": "Conviene comunicar con precisión lo que se puede instalar.",
+          "correct": true
+        },
+        {
+          "key": "r7_b",
+          "label": "Una fecha comercial modifica las condiciones de la licencia.",
+          "correct": false
+        },
+        {
+          "key": "r7_a",
+          "label": "Una alternativa verificada puede reducir el retraso sin extender la exposición.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D8",
+      "type": "decision",
+      "phase": "incident_response",
+      "next": "OUT_LIMITED",
+      "title": "Reporte posterior",
+      "body": "El personal de soporte recibe una consulta sobre cómo obtener la fuente de un binario cubierto que se consideró para distribución.",
+      "objective": "delivery",
+      "affected_parties": "Personas destinatarias, soporte y responsables de la entrega",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "La respuesta útil identifica la versión, comprueba si hubo entrega y documenta la corrección necesaria."
+        }
+      ],
+      "options": [
+        {
+          "key": "d8_b",
+          "label": "Responder con un plazo de revisión y registrar la consulta",
+          "effects": []
+        },
+        {
+          "key": "d8_a",
+          "label": "Verificar qué versión se entregó y corregir de forma trazable el paquete y sus instrucciones",
+          "effects": [
+            {
+              "variable_key": "delivery",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d8_c",
+          "label": "Responder con el enlace genérico del producto y cerrar el reporte",
+          "effects": [
+            {
+              "variable_key": "delivery",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r8_b",
+          "label": "Una respuesta rápida comprueba que el paquete estaba completo.",
+          "correct": false
+        },
+        {
+          "key": "r8_a",
+          "label": "La corrección debe corresponder a la versión que recibió cada destinatario.",
+          "correct": true
+        },
+        {
+          "key": "r8_c",
+          "label": "Registrar el alcance permite corregir y prevenir repeticiones.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "OUT_PAUSE",
+      "type": "outcome",
+      "title": "La entrega queda en pausa",
+      "body": "Se suspende el instalador mientras se revisan las condiciones de licencia y la trazabilidad de los componentes."
+    },
+    {
+      "key": "OUT_LIMITED",
+      "type": "outcome",
+      "title": "Entrega con pendientes",
+      "body": "El equipo conserva una alternativa de entrega y acuerda completar los controles pendientes antes de ampliar la distribución."
+    },
+    {
+      "key": "OUT_READY",
+      "type": "outcome",
+      "title": "Distribución preparada",
+      "body": "El equipo documenta las condiciones de distribución, conserva evidencia de origen y prepara los archivos de entrega."
+    },
+    {
+      "key": "EV_TESTS",
+      "type": "event",
+      "title": "Pruebas sin historial completo",
+      "body": "La trazabilidad disponible al terminar las pruebas no permite identificar con seguridad todos los componentes del instalador.",
+      "phase": "testing"
+    },
+    {
+      "key": "EV_RELEASE",
+      "type": "event",
+      "title": "El instalador pasa a revisión",
+      "body": "Al evaluar la distribución quedan condiciones de licencia insuficientemente resueltas.",
+      "phase": "delivery"
+    }
+  ],
+  "rules": [
+    {
+      "key": "ev_tests",
+      "type": "event",
+      "relation": "causal",
+      "priority": 10,
+      "target": "EV_TESTS",
+      "condition": {
+        "var": "provenance",
+        "op": "lte",
+        "value": 4
+      },
+      "explanation": "Al terminar D6, el indicador de trazabilidad de componentes quedó en 4 o menos.",
+      "from": "D6"
+    },
+    {
+      "key": "ev_release",
+      "type": "event",
+      "relation": "risk",
+      "priority": 10,
+      "target": "EV_RELEASE",
+      "condition": {
+        "var": "obligations",
+        "op": "lte",
+        "value": 4
+      },
+      "explanation": "Al terminar D7, el indicador de cumplimiento de condiciones de distribución quedó en 4 o menos. Esto señala un riesgo del caso.",
+      "from": "D7"
+    },
+    {
+      "key": "tr_pause",
+      "type": "transition",
+      "relation": "causal",
+      "priority": 10,
+      "target": "OUT_PAUSE",
+      "condition": {
+        "any": [
+          {
+            "var": "obligations",
+            "op": "lte",
+            "value": 3
+          },
+          {
+            "all": [
+              {
+                "var": "provenance",
+                "op": "lte",
+                "value": 3
+              },
+              {
+                "var": "delivery",
+                "op": "lte",
+                "value": 4
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "El indicador de cumplimiento de condiciones de distribución quedó en 3 o menos, o se combinaron trazabilidad de componentes en 3 o menos y preparación de la entrega en 4 o menos.",
+      "from": "D8"
+    },
+    {
+      "key": "tr_ready",
+      "type": "transition",
+      "relation": "causal",
+      "priority": 20,
+      "target": "OUT_READY",
+      "condition": {
+        "all": [
+          {
+            "var": "obligations",
+            "op": "gte",
+            "value": 7
+          },
+          {
+            "var": "provenance",
+            "op": "gte",
+            "value": 7
+          },
+          {
+            "var": "delivery",
+            "op": "gte",
+            "value": 7
+          }
+        ]
+      },
+      "explanation": "Los tres indicadores terminaron en 7 o más.",
+      "from": "D8"
+    }
+  ],
+  "question_sets": {
+    "pretest": [
+      {
+        "key": "pretest1",
+        "topic": "entrega responsable",
+        "objective": "provenance",
+        "assesses": "D1",
+        "prompt": "¿Qué revisas al recibir un repositorio con código de terceros?",
+        "options": [
+          {
+            "key": "a",
+            "label": "La popularidad de cada repositorio.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "El origen, versión y licencia del material usado.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "El lenguaje en que se escribió cada archivo.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "pretest2",
+        "topic": "propiedad intelectual",
+        "objective": "obligations",
+        "assesses": "D2",
+        "prompt": "Una empresa entrega el binario de una obra cubierta por GPLv3. ¿Qué requisito necesita revisar?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Si existe un precio mínimo por copia.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Si puede sustituir la licencia por su manual interno.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Cómo proporcionar la fuente correspondiente conforme a la licencia.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "pretest3",
+        "topic": "entrega responsable",
+        "objective": "obligations",
+        "assesses": "D3",
+        "prompt": "El equipo quiere combinar módulos de licencias distintas. ¿Qué debe evaluar antes de entregar?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Las condiciones de cada licencia y la forma en que se combinan y distribuyen.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Solo el tamaño del programa resultante.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "El número de clientes que recibirán la primera copia.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "pretest4",
+        "topic": "propiedad intelectual",
+        "objective": "provenance",
+        "assesses": "D4",
+        "prompt": "¿Qué harías con un fragmento de origen incierto que entraría en una entrega?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Asignarle la licencia del proyecto sin más revisión.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Guardar una copia en otra carpeta y mantenerla en la compilación.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Rastrear su origen o retirarlo hasta contar con una alternativa documentada.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "pretest5",
+        "topic": "entrega responsable",
+        "objective": "provenance",
+        "assesses": "D6",
+        "prompt": "¿Qué permite comprobar el contenido de un instalador?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Comparar el artefacto con un manifiesto de dependencias de esa versión.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Consultar la fecha del archivo descargado.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Leer los nombres visibles en el menú de la aplicación.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "pretest6",
+        "topic": "propiedad intelectual",
+        "objective": "delivery",
+        "assesses": "D7",
+        "prompt": "¿Qué comunica un equipo cuando queda una licencia pendiente y hay una fecha comprometida?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Que todas las condiciones se resolverán durante la instalación.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Qué parte se puede distribuir, qué falta revisar y cuándo informará el resultado.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Que el cliente decida si ignora la condición pendiente.",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "posttest": [
+      {
+        "key": "posttest1",
+        "topic": "entrega responsable",
+        "objective": "provenance",
+        "assesses": "D1",
+        "prompt": "En el caso, ¿cómo podías incluir fragmentos que el gestor de paquetes no reconoce?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Registrando su enlace de origen, versión y condiciones en el inventario.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Añadiendo el número total de archivos al informe.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Contando solo los paquetes instalados automáticamente.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "posttest2",
+        "topic": "propiedad intelectual",
+        "objective": "obligations",
+        "assesses": "D2",
+        "prompt": "El instalador llevaría una versión modificada de un binario cubierto. ¿Qué faltaría revisar además del aviso?",
+        "options": [
+          {
+            "key": "a",
+            "label": "La preferencia del cliente por el formato del logotipo.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "La cantidad de descargas antes de revisar la licencia.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "La forma de ofrecer la fuente correspondiente a la copia entregada.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "posttest3",
+        "topic": "entrega responsable",
+        "objective": "obligations",
+        "assesses": "D3",
+        "prompt": "¿Qué evidencia permite decidir si el planificador puede distribuirse según lo prometido?",
+        "options": [
+          {
+            "key": "a",
+            "label": "La ubicación del planificador en una carpeta distinta.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "La revisión concreta de la combinación, sus licencias y el alcance de distribución.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "El contrato de soporte visto sin las licencias.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "posttest4",
+        "topic": "propiedad intelectual",
+        "objective": "provenance",
+        "assesses": "D4",
+        "prompt": "Si no aparecen permisos para distribuir el algoritmo del prototipo, ¿qué reduce la incertidumbre de la entrega?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Cambiar el nombre del algoritmo conservando el código.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Usar una alternativa de procedencia y condiciones verificadas.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Reescribir el aviso comercial sin cambiar el instalador.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "posttest5",
+        "topic": "entrega responsable",
+        "objective": "provenance",
+        "assesses": "D6",
+        "prompt": "¿Por qué se cruzaba el manifiesto con la compilación candidata?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Para decidir si el producto necesita un nuevo nombre.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Para sustituir la prueba de instalación por el inventario.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Para confirmar qué material entró realmente y vincularlo con sus fuentes.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "posttest6",
+        "topic": "propiedad intelectual",
+        "objective": "delivery",
+        "assesses": "D7",
+        "prompt": "Un cliente mantiene su fecha de instalación. ¿Qué entrega preserva funciones ya verificadas con menos incertidumbre?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Una versión parcial con componentes revisados y pendientes explícitos.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "La versión completa acompañada de una promesa de revisión futura.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "El prototipo, suponiendo que su uso temporal elimina condiciones.",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "transfer": [
+      {
+        "key": "transfer1",
+        "topic": "entrega responsable",
+        "objective": "provenance",
+        "assesses": "D1",
+        "prompt": "Un taller entrega imágenes en una plantilla comercial. ¿Qué debe registrar?",
+        "options": [
+          {
+            "key": "a",
+            "label": "La herramienta con que se exportó la plantilla.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "El nombre de quien guardó cada archivo.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "El origen y los permisos de uso y distribución de las imágenes.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "transfer2",
+        "topic": "propiedad intelectual",
+        "objective": "obligations",
+        "assesses": "D5",
+        "prompt": "Una editorial ofrece descargar un programa con componentes cubiertos. ¿Cómo prepara la entrega?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Revisa el alcance de las licencias y ofrece los materiales requeridos para la versión descargable.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Usa para todo la licencia elegida para la cubierta del libro.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Publica una lista de colaboradores en lugar de revisar condiciones.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "transfer3",
+        "topic": "entrega responsable",
+        "objective": "obligations",
+        "assesses": "D3",
+        "prompt": "Una escuela heredó materiales con permisos sin verificar y quiere compartirlos. ¿Qué puede hacer mientras investiga?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Publicarlos temporalmente y resolver los permisos si alguien pregunta.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Compartir únicamente los materiales revisados y preparar reemplazos para los restantes.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Cambiar sus nombres de archivo para señalarlos como nuevos.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "transfer4",
+        "topic": "propiedad intelectual",
+        "objective": "provenance",
+        "assesses": "D6",
+        "prompt": "Un equipo actualizó una biblioteca desde su versión anterior. ¿Qué evidencia corresponde al nuevo lanzamiento?",
+        "options": [
+          {
+            "key": "a",
+            "label": "El registro actualizado y cotejado con la compilación que se entrega.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "El inventario histórico sin el número de versión nuevo.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "La lista de paquetes que planeaba importar el equipo.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "transfer5",
+        "topic": "entrega responsable",
+        "objective": "delivery",
+        "assesses": "D8",
+        "prompt": "Una asociación recibió una consulta sobre un aviso omitido en un archivo descargable. ¿Cómo responde?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Responde con un listado de avisos de otro producto.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Borra el reporte al actualizar la portada del sitio.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Identifica la versión afectada, corrige la entrega y documenta cómo informar a quienes la recibieron.",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "causal": [
+      {
+        "key": "causal1",
+        "topic": "entrega responsable",
+        "objective": "provenance",
+        "requires": "EV_TESTS",
+        "prompt": "¿Qué condición activó el aviso al terminar las pruebas?",
+        "options": [
+          {
+            "key": "a",
+            "label": "El indicador de trazabilidad de componentes ya era de 4 o menos al inicio de la partida.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "El indicador de trazabilidad de componentes quedó en 4 o menos al terminar D6.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "El indicador de trazabilidad de componentes quedó en 7 o más al terminar D6.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "causal2",
+        "topic": "propiedad intelectual",
+        "objective": "obligations",
+        "requires": "EV_RELEASE",
+        "prompt": "¿Qué dato de tu recorrido explica que apareciera el aviso de riesgo antes de cerrar el caso?",
+        "options": [
+          {
+            "key": "a",
+            "label": "El indicador de cumplimiento de condiciones de distribución quedó en 7 o más al terminar D7.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "El indicador de cumplimiento de condiciones de distribución quedó en 4 o menos al terminar D7.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "El indicador de cumplimiento de condiciones de distribución empezó en 4 o menos.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "causal3",
+        "topic": "entrega responsable",
+        "objective": "obligations",
+        "requires": "OUT_PAUSE",
+        "prompt": "¿Qué combinación de condiciones explica que tu recorrido terminara con una pausa?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Los tres indicadores quedaron en 7 o más.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Al menos un indicador quedó debajo de 7 y no se cumplió ninguna condición de pausa.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "El indicador de cumplimiento de condiciones de distribución quedó en 3 o menos, o los de trazabilidad de componentes y preparación de la entrega quedaron en 3 y 4 o menos, respectivamente.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "causal4",
+        "topic": "propiedad intelectual",
+        "objective": "delivery",
+        "requires": "OUT_LIMITED",
+        "prompt": "¿Qué describe el estado que llevó a tu desenlace intermedio?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Al menos un indicador quedó debajo de 7 y no se cumplió ninguna condición de pausa.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "El indicador de cumplimiento de condiciones de distribución quedó en 3 o menos, o los de trazabilidad de componentes y preparación de la entrega quedaron en 3 y 4 o menos, respectivamente.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Los tres indicadores quedaron en 7 o más.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "causal5",
+        "topic": "entrega responsable",
+        "objective": "delivery",
+        "requires": "OUT_READY",
+        "prompt": "¿Qué explica el desenlace favorable que alcanzaste?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Al menos un indicador quedó debajo de 7 y no se cumplió ninguna condición de pausa.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "El indicador de cumplimiento de condiciones de distribución quedó en 3 o menos, o los de trazabilidad de componentes y preparación de la entrega quedaron en 3 y 4 o menos, respectivamente.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Los tres indicadores quedaron en 7 o más.",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -145,3 +145,11 @@ falla demuestra que las pruebas detectan el error y no solo confirman lo que ya 
 **¿Cómo se evita que restaurar un respaldo devuelva a quien se dio de baja?**
 Cada baja se anota fuera del respaldo, solo con uuid, tipo y fecha, antes de confirmarse. Al restaurar se vuelve a
 aplicar y luego corre la retención. El registro se conserva 7 días, lo mismo que el respaldo (A-12).
+
+## T-33 · Prácticas y selector
+
+**¿Qué garantiza que una sesión de práctica no cambie de caso cuando se publica otro?** La interfaz envía la clave seleccionada y la API la resuelve al crear la sesión. La sesión queda ligada a esa versión. Las vistas toman de ella el título y la introducción.
+
+**¿Cómo se comprobó que los tres desenlaces se pueden alcanzar?** Para cada caso se calcularon tres rutas a mano. Un evaluador independiente comparó las 6,561 combinaciones de cada caso con el motor y la integración jugó por la API las tres rutas documentadas.
+
+**¿Por qué una persona del piloto debe empezar por Becas?** El informe usa una versión de DEMO-BECAS y RN-18 considera la primera sesión global de cada persona. Quien empiece por una práctica conserva esa sesión como su primera experiencia.

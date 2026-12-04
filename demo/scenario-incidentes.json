@@ -1,0 +1,1279 @@
+{
+  "key": "DEMO-INCIDENTES",
+  "title": "DEMOSTRACIÓN: Una alerta antes de habilitar citas",
+  "introduction": "Coordinas la respuesta a un incidente en un portal ficticio para solicitar citas de salud en México. A horas de abrir, llega una alerta interna sobre la posible exposición de registros de prueba. Tu equipo debe verificar el alcance, proteger a las personas y decidir cuándo reanudar.",
+  "objectives": [
+    {
+      "key": "protection",
+      "description": "Elegir medidas de contención y minimización ante una alerta."
+    },
+    {
+      "key": "evidence",
+      "description": "Preservar evidencia, reconstruir el alcance y comunicar la incertidumbre."
+    },
+    {
+      "key": "readiness",
+      "description": "Definir criterios de recuperación y evitar que el incidente se repita."
+    }
+  ],
+  "variables": [
+    {
+      "key": "protection",
+      "label": "Protección de la información",
+      "initial": 5,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "key": "evidence",
+      "label": "Evidencia para decidir",
+      "initial": 5,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "key": "readiness",
+      "label": "Preparación para reanudar",
+      "initial": 5,
+      "min": 0,
+      "max": 10
+    }
+  ],
+  "references": [
+    {
+      "key": "ref_acm",
+      "category": "professional",
+      "title": "Código de Ética y Conducta Profesional de ACM",
+      "source": "Association for Computing Machinery",
+      "url": "https://www.acm.org/binaries/content/assets/about/codigo-de-etica-y-conducta-profesional-de-acm.pdf",
+      "section": "1.2, 1.6, 1.7 y 2.9",
+      "version_label": "2018",
+      "jurisdiction": "México (contexto educativo del caso)",
+      "consulted_on": "2026-12-04"
+    },
+    {
+      "key": "ref_guide",
+      "category": "normative",
+      "title": "NIST SP 800-61 Rev. 3",
+      "source": "National Institute of Standards and Technology. Recomendaciones para gestionar incidentes.",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "section": "Tabla 1, Detect, Respond y Recover",
+      "version_label": "Rev. 3 (2025)",
+      "jurisdiction": "México (contexto educativo del caso)",
+      "consulted_on": "2026-12-04"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "intro",
+      "type": "intro",
+      "title": "DEMOSTRACIÓN: Una alerta antes de habilitar citas",
+      "body": "Coordinas la respuesta a un incidente en un portal ficticio para solicitar citas de salud en México. A horas de abrir, llega una alerta interna sobre la posible exposición de registros de prueba. Tu equipo debe verificar el alcance, proteger a las personas y decidir cuándo reanudar.",
+      "next": "D1"
+    },
+    {
+      "key": "D1",
+      "type": "decision",
+      "phase": "requirements",
+      "next": "D2",
+      "title": "Primer aviso",
+      "body": "Una alerta interna indica que cierto personal pudo ver registros de prueba fuera de su función. Todavía no se confirma cuáles ni cuándo.",
+      "objective": "protection",
+      "affected_parties": "Personal de soporte y personas que usarán el portal",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Limitar la función afectada reduce el riesgo. Una restricción parcial mantiene operación, pero depende de identificar bien el alcance."
+        }
+      ],
+      "options": [
+        {
+          "key": "d1_b",
+          "label": "Restringir la operación más sensible y pedir una revisión inmediata",
+          "effects": []
+        },
+        {
+          "key": "d1_a",
+          "label": "Restringir temporalmente el acceso afectado y abrir un incidente con responsable",
+          "effects": [
+            {
+              "variable_key": "protection",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d1_c",
+          "label": "Esperar la siguiente reunión antes de cambiar accesos",
+          "effects": [
+            {
+              "variable_key": "protection",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r1_b",
+          "label": "Sin un incidente confirmado no se puede tomar una medida reversible.",
+          "correct": false
+        },
+        {
+          "key": "r1_a",
+          "label": "Una contención focalizada reduce la exposición mientras se investiga.",
+          "correct": true
+        },
+        {
+          "key": "r1_c",
+          "label": "Asignar responsable y registrar el momento facilita el seguimiento.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D2",
+      "type": "decision",
+      "phase": "design",
+      "next": "D3",
+      "title": "Conservar lo necesario",
+      "body": "El sistema va a rotar registros de operación en unas horas. Pueden contener metadatos útiles y detalles innecesarios de las pruebas.",
+      "objective": "evidence",
+      "affected_parties": "Equipo de respuesta y responsables de privacidad",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Preservar evidencia pertinente permite investigar, con controles de acceso para evitar nuevas exposiciones."
+        }
+      ],
+      "options": [
+        {
+          "key": "d2_c",
+          "label": "Borrar los registros antes de abrir la investigación",
+          "effects": [
+            {
+              "variable_key": "evidence",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d2_b",
+          "label": "Guardar un resumen con tiempo y alcance mientras se revisa el resto",
+          "effects": []
+        },
+        {
+          "key": "d2_a",
+          "label": "Conservar registros pertinentes con acceso restringido y registrar su origen",
+          "effects": [
+            {
+              "variable_key": "evidence",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r2_c",
+          "label": "Limitar el acceso protege a las personas durante la revisión.",
+          "correct": true
+        },
+        {
+          "key": "r2_b",
+          "label": "Copiar cualquier dato a un canal amplio es la forma más segura de conservarlo.",
+          "correct": false
+        },
+        {
+          "key": "r2_a",
+          "label": "La evidencia debe permitir reconstruir qué ocurrió y cuándo.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D3",
+      "type": "decision",
+      "phase": "design",
+      "next": "D4",
+      "title": "Conocer el alcance",
+      "body": "El primer reporte mezcla datos ficticios de prueba con sospechas sobre otros entornos. Se necesita aclarar qué está respaldado.",
+      "objective": "evidence",
+      "affected_parties": "Personas usuarias y responsables del portal",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "El alcance se confirma con evidencia. Registrar pendientes ayuda a que una hipótesis no se convierta en conclusión."
+        }
+      ],
+      "options": [
+        {
+          "key": "d3_a",
+          "label": "Separar hechos e hipótesis y verificar entornos, periodos y registros afectados",
+          "effects": [
+            {
+              "variable_key": "evidence",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d3_c",
+          "label": "Afirmar que no hubo impacto porque el reporte menciona pruebas",
+          "effects": [
+            {
+              "variable_key": "evidence",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d3_b",
+          "label": "Registrar inicialmente los entornos confirmados y priorizar el resto",
+          "effects": []
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r3_a",
+          "label": "Distinguir evidencia de hipótesis evita omitir áreas pendientes.",
+          "correct": true
+        },
+        {
+          "key": "r3_b",
+          "label": "Mencionar un entorno de pruebas garantiza que todo el incidente ocurrió allí.",
+          "correct": false
+        },
+        {
+          "key": "r3_c",
+          "label": "Una lista de incógnitas orienta las siguientes verificaciones.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D4",
+      "type": "decision",
+      "phase": "development",
+      "next": "D5",
+      "title": "Coordinar la comunicación",
+      "body": "El centro de atención recibe preguntas y el equipo no sabe todavía si la alerta afecta a personas externas.",
+      "objective": "readiness",
+      "affected_parties": "Personal de atención y posibles personas afectadas",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Un mensaje útil distingue hechos, medidas y verificaciones en curso. La coordinación reduce respuestas contradictorias."
+        }
+      ],
+      "options": [
+        {
+          "key": "d4_c",
+          "label": "Usar un mensaje de incidente resuelto mientras se investiga",
+          "effects": [
+            {
+              "variable_key": "readiness",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d4_a",
+          "label": "Acordar un mensaje con hechos confirmados, medidas y fecha de actualización",
+          "effects": [
+            {
+              "variable_key": "readiness",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d4_b",
+          "label": "Dar un aviso interno provisional y fijar una revisión cercana",
+          "effects": []
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r4_b",
+          "label": "Una fecha tentativa equivale a confirmar el resultado de la investigación.",
+          "correct": false
+        },
+        {
+          "key": "r4_c",
+          "label": "Un siguiente punto de contacto ayuda si aparecen datos nuevos.",
+          "correct": true
+        },
+        {
+          "key": "r4_a",
+          "label": "La comunicación responsable permite actuar aun con incertidumbre.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D5",
+      "type": "decision",
+      "phase": "development",
+      "next": "D6",
+      "title": "Corregir y revisar accesos",
+      "body": "El equipo propone un ajuste de roles. Todavía hay cuentas de prueba y permisos heredados que quizá no sean necesarios.",
+      "objective": "protection",
+      "affected_parties": "Personal autorizado y responsables de datos",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Verificar permisos y revisar cuentas de prueba reduce exposición. Una corrección local deja pendientes de revisión."
+        }
+      ],
+      "options": [
+        {
+          "key": "d5_b",
+          "label": "Aplicar el ajuste a la función señalada y programar revisión amplia",
+          "effects": []
+        },
+        {
+          "key": "d5_c",
+          "label": "Mantener permisos heredados mientras coincidan con los de producción",
+          "effects": [
+            {
+              "variable_key": "protection",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d5_a",
+          "label": "Reducir permisos a lo necesario y comprobar los casos permitidos y denegados",
+          "effects": [
+            {
+              "variable_key": "protection",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r5_c",
+          "label": "Reducir permisos limita el daño si otro control falla.",
+          "correct": true
+        },
+        {
+          "key": "r5_a",
+          "label": "Las pruebas deberían cubrir usos permitidos y bloqueos esperados.",
+          "correct": true
+        },
+        {
+          "key": "r5_b",
+          "label": "Copiar permisos heredados elimina el riesgo de privilegios innecesarios.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "D6",
+      "type": "decision",
+      "phase": "testing",
+      "next": "D7",
+      "title": "Probar la respuesta",
+      "body": "Antes de abrir, el equipo propone un simulacro. La ventana disponible obliga a elegir qué validar.",
+      "objective": "evidence",
+      "affected_parties": "Equipo de respuesta, soporte y operación",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Una prueba de respuesta mide coordinación y capacidad de reconstruir el alcance. La revisión de escritorio es parcial."
+        }
+      ],
+      "options": [
+        {
+          "key": "d6_a",
+          "label": "Probar detección, contacto, preservación de evidencia y recuperación con registros ficticios",
+          "effects": [
+            {
+              "variable_key": "evidence",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d6_b",
+          "label": "Hacer una revisión de escritorio y registrar las pruebas pendientes",
+          "effects": []
+        },
+        {
+          "key": "d6_c",
+          "label": "Dar por aprobado el proceso porque hay un documento de respuesta",
+          "effects": [
+            {
+              "variable_key": "evidence",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r6_a",
+          "label": "Un simulacro revela vacíos entre los procedimientos y la operación.",
+          "correct": true
+        },
+        {
+          "key": "r6_c",
+          "label": "Usar registros ficticios permite probar el proceso sin exponer información real.",
+          "correct": true
+        },
+        {
+          "key": "r6_b",
+          "label": "Un plan escrito demuestra que todas las personas pueden ejecutarlo.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "D7",
+      "type": "decision",
+      "phase": "delivery",
+      "next": "D8",
+      "title": "Decidir si se abre el portal",
+      "body": "El calendario prevé muchas citas para esta semana. Hay que decidir qué hacer mientras se valida el último control.",
+      "objective": "protection",
+      "affected_parties": "Personas que necesitan una cita y equipo de operación",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "La operación limitada conserva acceso a las citas con menos riesgo. Posponer protege el portal si no hay alternativa segura."
+        }
+      ],
+      "options": [
+        {
+          "key": "d7_c",
+          "label": "Abrir el servicio completo y vigilar los reportes de usuarios",
+          "effects": [
+            {
+              "variable_key": "protection",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d7_b",
+          "label": "Posponer la apertura y comunicar el horario de nueva revisión",
+          "effects": []
+        },
+        {
+          "key": "d7_a",
+          "label": "Mantener el servicio afectado limitado y habilitar una alternativa de citas verificada",
+          "effects": [
+            {
+              "variable_key": "protection",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r7_c",
+          "label": "Un criterio de reapertura ayuda a equilibrar servicio y protección.",
+          "correct": true
+        },
+        {
+          "key": "r7_b",
+          "label": "Vigilar reportes sustituye validar la contención.",
+          "correct": false
+        },
+        {
+          "key": "r7_a",
+          "label": "La continuidad puede mantenerse con una alternativa de riesgo acotado.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D8",
+      "type": "decision",
+      "phase": "incident_response",
+      "next": "OUT_LIMITED",
+      "title": "Seguimiento del incidente",
+      "body": "Tras aplicar medidas, el equipo debe entregar el caso a operación y decidir cómo confirmar que se mantiene la corrección.",
+      "objective": "readiness",
+      "affected_parties": "Equipo de guardia, atención y personas usuarias",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "La recuperación requiere criterios comprobables y un seguimiento que permita detectar recurrencia."
+        }
+      ],
+      "options": [
+        {
+          "key": "d8_b",
+          "label": "Documentar medidas y dejar agendada la verificación de recuperación",
+          "effects": []
+        },
+        {
+          "key": "d8_a",
+          "label": "Asignar responsables, probar criterios de reapertura y revisar seguimiento",
+          "effects": [
+            {
+              "variable_key": "readiness",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d8_c",
+          "label": "Cerrar el incidente cuando disminuyan los reportes",
+          "effects": [
+            {
+              "variable_key": "readiness",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r8_b",
+          "label": "El registro puede eliminarse en cuanto se comunique el cierre.",
+          "correct": false
+        },
+        {
+          "key": "r8_a",
+          "label": "Que bajen los reportes no comprueba que se eliminó la causa.",
+          "correct": true
+        },
+        {
+          "key": "r8_c",
+          "label": "Definir un responsable y pruebas permite evaluar si el riesgo sigue controlado.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "OUT_PAUSE",
+      "type": "outcome",
+      "title": "Portal en pausa",
+      "body": "El portal continúa sin abrir al público mientras el equipo resuelve fallas en protección o en la preparación para recuperar el servicio."
+    },
+    {
+      "key": "OUT_LIMITED",
+      "type": "outcome",
+      "title": "Restablecimiento por etapas",
+      "body": "El equipo mantiene un alcance limitado y registra qué controles quedan por validar antes de ampliar el servicio."
+    },
+    {
+      "key": "OUT_READY",
+      "type": "outcome",
+      "title": "Recuperación con controles",
+      "body": "El equipo tiene protección, evidencia y condiciones de recuperación verificadas para abrir por etapas."
+    },
+    {
+      "key": "EV_TESTS",
+      "type": "event",
+      "title": "Alcance incompleto",
+      "body": "En las pruebas de respuesta, la evidencia disponible quedó en nivel bajo y dificulta acotar el incidente.",
+      "phase": "testing"
+    },
+    {
+      "key": "EV_RELEASE",
+      "type": "event",
+      "title": "Riesgo pendiente",
+      "body": "Al preparar la salida a producción, el nivel de protección sigue bajo y requiere una medida de contención.",
+      "phase": "delivery"
+    }
+  ],
+  "rules": [
+    {
+      "key": "ev_tests",
+      "type": "event",
+      "relation": "causal",
+      "priority": 10,
+      "target": "EV_TESTS",
+      "condition": {
+        "var": "evidence",
+        "op": "lte",
+        "value": 4
+      },
+      "explanation": "Al terminar D6, el indicador de evidencia para decidir quedó en 4 o menos.",
+      "from": "D6"
+    },
+    {
+      "key": "ev_release",
+      "type": "event",
+      "relation": "risk",
+      "priority": 10,
+      "target": "EV_RELEASE",
+      "condition": {
+        "var": "protection",
+        "op": "lte",
+        "value": 4
+      },
+      "explanation": "Al terminar D7, el indicador de protección de la información quedó en 4 o menos. Esto señala un riesgo del caso.",
+      "from": "D7"
+    },
+    {
+      "key": "tr_pause",
+      "type": "transition",
+      "relation": "causal",
+      "priority": 10,
+      "target": "OUT_PAUSE",
+      "condition": {
+        "any": [
+          {
+            "var": "protection",
+            "op": "lte",
+            "value": 3
+          },
+          {
+            "all": [
+              {
+                "var": "evidence",
+                "op": "lte",
+                "value": 3
+              },
+              {
+                "var": "readiness",
+                "op": "lte",
+                "value": 4
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "El indicador de protección de la información quedó en 3 o menos, o se combinaron evidencia para decidir en 3 o menos y preparación para reanudar en 4 o menos.",
+      "from": "D8"
+    },
+    {
+      "key": "tr_ready",
+      "type": "transition",
+      "relation": "causal",
+      "priority": 20,
+      "target": "OUT_READY",
+      "condition": {
+        "all": [
+          {
+            "var": "protection",
+            "op": "gte",
+            "value": 7
+          },
+          {
+            "var": "evidence",
+            "op": "gte",
+            "value": 7
+          },
+          {
+            "var": "readiness",
+            "op": "gte",
+            "value": 7
+          }
+        ]
+      },
+      "explanation": "Los tres indicadores terminaron en 7 o más.",
+      "from": "D8"
+    }
+  ],
+  "question_sets": {
+    "pretest": [
+      {
+        "key": "pretest1",
+        "topic": "privacidad y seguridad",
+        "objective": "protection",
+        "assesses": "D1",
+        "prompt": "¿Cuál es una primera respuesta proporcional ante una alerta de acceso indebido?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Esperar a tener un informe final antes de contener.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Restringir el acceso afectado y asignar una investigación.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Suspender todos los canales de atención sin revisar impacto.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "pretest2",
+        "topic": "respuesta a incidentes",
+        "objective": "evidence",
+        "assesses": "D2",
+        "prompt": "¿Qué conviene hacer con los registros pertinentes durante una investigación?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Copiarlos a todo el personal para agilizar consultas.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Borrarlos después de leer la primera alerta.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Conservarlos con acceso restringido y registrar origen y momento.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "pretest3",
+        "topic": "privacidad y seguridad",
+        "objective": "evidence",
+        "assesses": "D3",
+        "prompt": "¿Cómo se comunica un alcance todavía incierto?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Separando hechos, hipótesis y lo que queda por comprobar.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Presentando la primera hipótesis como conclusión.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Esperando confirmación de cada dato antes de coordinar al equipo.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "pretest4",
+        "topic": "respuesta a incidentes",
+        "objective": "protection",
+        "assesses": "D5",
+        "prompt": "¿Cómo limita exposición una revisión de accesos?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Duplica para todas las cuentas los permisos de la cuenta principal.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Limita únicamente los permisos que nunca se han utilizado.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Permite solo lo que requiere cada función y comprueba las restricciones.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "pretest5",
+        "topic": "privacidad y seguridad",
+        "objective": "protection",
+        "assesses": "D7",
+        "prompt": "¿Qué ofrece un plan de continuidad durante una revisión de seguridad?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Un servicio alternativo verificado con alcance limitado.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "La apertura completa mientras se recopilan reportes.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "El cierre sin instrucciones de atención alternativa.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "pretest6",
+        "topic": "respuesta a incidentes",
+        "objective": "readiness",
+        "assesses": "D8",
+        "prompt": "¿Qué permite declarar que una recuperación está lista?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Una reducción de mensajes de queja durante unas horas.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Criterios comprobados de corrección, responsables y seguimiento.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Un comunicado de prensa con fecha de reapertura.",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "posttest": [
+      {
+        "key": "posttest1",
+        "topic": "privacidad y seguridad",
+        "objective": "protection",
+        "assesses": "D1",
+        "prompt": "¿Por qué se proponía limitar el acceso antes de conocer el alcance final?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Para reducir exposición mientras se reunía evidencia verificable.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Para dar por comprobada una filtración real.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Para conservar los permisos heredados durante el análisis.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "posttest2",
+        "topic": "respuesta a incidentes",
+        "objective": "evidence",
+        "assesses": "D2",
+        "prompt": "¿Qué debía quedar registrado antes de que rotaran las bitácoras?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Solo la identidad de la primera persona que reportó.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Únicamente un enlace que después apuntaría a registros nuevos.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "La evidencia pertinente, su origen y los controles de acceso.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "posttest3",
+        "topic": "privacidad y seguridad",
+        "objective": "readiness",
+        "assesses": "D4",
+        "prompt": "¿Qué debía decir el primer mensaje al centro de atención?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Una garantía de que el caso se resolvió antes de verificarlo.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Los hechos respaldados, las medidas y cuándo habría actualización.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Detalles de todos los registros disponibles para cualquier consulta.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "posttest4",
+        "topic": "respuesta a incidentes",
+        "objective": "protection",
+        "assesses": "D5",
+        "prompt": "¿Para qué se prueban accesos permitidos y denegados tras el ajuste?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Para estimar la duración de la investigación a partir del número de roles.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Para comprobar que el portal permite las tareas autorizadas y limita las demás.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Para liberar los permisos de todas las cuentas heredadas.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "posttest5",
+        "topic": "privacidad y seguridad",
+        "objective": "protection",
+        "assesses": "D7",
+        "prompt": "¿Por qué ofrecer un canal de citas alternativo durante la revisión?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Para confirmar automáticamente que la alerta fue falsa.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Para descartar la necesidad de examinar el portal principal.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Para mantener el acceso a citas con un alcance y riesgo controlados.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "posttest6",
+        "topic": "respuesta a incidentes",
+        "objective": "readiness",
+        "assesses": "D8",
+        "prompt": "¿Qué información necesita operación al recibir el caso?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Qué comprobar para reabrir, quién responde y qué señales vigilar.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Solo cuántos reportes llegaron y la duración de la reunión.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "El nombre de la medida aplicada sin criterios de verificación.",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "transfer": [
+      {
+        "key": "transfer1",
+        "topic": "privacidad y seguridad",
+        "objective": "protection",
+        "assesses": "D1",
+        "prompt": "Una biblioteca detecta permisos excesivos en un catálogo interno. ¿Qué medida reduce exposición mientras verifica el caso?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Esperar al cierre mensual para comparar reportes.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Compartir con todo el personal una copia de los archivos observados.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Limitar la función afectada y asignar quién reconstruirá el alcance.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "transfer2",
+        "topic": "respuesta a incidentes",
+        "objective": "evidence",
+        "assesses": "D2",
+        "prompt": "Una cooperativa recibe una alerta y sus bitácoras rotan rápido. ¿Qué conserva?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Evidencia pertinente con origen y acceso restringido.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Capturas sin fecha enviadas a todos los canales.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Solo copias de los manuales de operación.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "transfer3",
+        "topic": "privacidad y seguridad",
+        "objective": "readiness",
+        "assesses": "D4",
+        "prompt": "Un taller informa que podría haber envíos a destinatarios incorrectos. ¿Qué comunicación es apropiada al inicio?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Confirmar que afecta a todos los clientes de inmediato.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Confirmar lo verificable, indicar medidas y fijar una próxima actualización.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Anunciar un cierre antes de revisar envíos y evidencia.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "transfer4",
+        "topic": "respuesta a incidentes",
+        "objective": "evidence",
+        "assesses": "D6",
+        "prompt": "Un centro de asesoría suspende su portal por revisión. ¿Cómo mantiene el servicio?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Habilita un canal alternativo verificado y comunica su alcance.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Reabre toda la plataforma antes de comprobar ajustes.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Pide a cada persona que resuelva por su cuenta dónde solicitar atención.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "transfer5",
+        "topic": "privacidad y seguridad",
+        "objective": "readiness",
+        "assesses": "D8",
+        "prompt": "Una tienda quiere cerrar un incidente tras aplicar un ajuste. ¿Qué necesita operación?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Una captura del sistema antes del cambio.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Un listado de personas que recibieron el primer aviso.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Una prueba de recuperación, responsables y seguimiento de recurrencia.",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "causal": [
+      {
+        "key": "causal1",
+        "topic": "privacidad y seguridad",
+        "objective": "evidence",
+        "requires": "EV_TESTS",
+        "prompt": "¿Qué condición activó el aviso al terminar las pruebas?",
+        "options": [
+          {
+            "key": "a",
+            "label": "El indicador de evidencia para decidir ya era de 4 o menos al inicio de la partida.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "El indicador de evidencia para decidir quedó en 4 o menos al terminar D6.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "El indicador de evidencia para decidir quedó en 7 o más al terminar D6.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "causal2",
+        "topic": "respuesta a incidentes",
+        "objective": "protection",
+        "requires": "EV_RELEASE",
+        "prompt": "¿Qué dato de tu recorrido explica que apareciera el aviso de riesgo antes de cerrar el caso?",
+        "options": [
+          {
+            "key": "a",
+            "label": "El indicador de protección de la información quedó en 7 o más al terminar D7.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "El indicador de protección de la información quedó en 4 o menos al terminar D7.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "El indicador de protección de la información empezó en 4 o menos.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "causal3",
+        "topic": "privacidad y seguridad",
+        "objective": "protection",
+        "requires": "OUT_PAUSE",
+        "prompt": "¿Qué combinación de condiciones explica que tu recorrido terminara con una pausa?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Los tres indicadores quedaron en 7 o más.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Al menos un indicador quedó debajo de 7 y no se cumplió ninguna condición de pausa.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "El indicador de protección de la información quedó en 3 o menos, o los de evidencia para decidir y preparación para reanudar quedaron en 3 y 4 o menos, respectivamente.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "causal4",
+        "topic": "respuesta a incidentes",
+        "objective": "readiness",
+        "requires": "OUT_LIMITED",
+        "prompt": "¿Qué describe el estado que llevó a tu desenlace intermedio?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Al menos un indicador quedó debajo de 7 y no se cumplió ninguna condición de pausa.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "El indicador de protección de la información quedó en 3 o menos, o los de evidencia para decidir y preparación para reanudar quedaron en 3 y 4 o menos, respectivamente.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Los tres indicadores quedaron en 7 o más.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "causal5",
+        "topic": "privacidad y seguridad",
+        "objective": "readiness",
+        "requires": "OUT_READY",
+        "prompt": "¿Qué explica el desenlace favorable que alcanzaste?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Al menos un indicador quedó debajo de 7 y no se cumplió ninguna condición de pausa.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "El indicador de protección de la información quedó en 3 o menos, o los de evidencia para decidir y preparación para reanudar quedaron en 3 y 4 o menos, respectivamente.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Los tres indicadores quedaron en 7 o más.",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  }
+}

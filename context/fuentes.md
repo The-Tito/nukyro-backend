@@ -12,5 +12,7 @@ Vista del KG: los documentos son material de origen y, si difieren, manda el KG.
 | 2026-11-01 | equipo | Reporte Técnico de la Base de Datos (LaTeX) | REPORTE-BD-V2 (ruta en el KG) | sustituido por REPORTE-BD-V21 |
 | 2026-11-28 | equipo | Reporte Técnico de la Base de Datos v2.1 (LaTeX) | REPORTE-BD-V21 (ruta en el KG) | Esquema de E6 y evidencia EV-06 |
 | desconocida | docente (PER-DOCENTE) | Reporte técnico según su plantilla | `docs/entregables/plantillas/` | REPORTE-BD-V2 |
+| 2026-12-04 | equipo | Manual de usuario de Nukyro v1.1 | DOC-MAN11 (ruta en el KG) | Elección de caso. Sustituye a DOC-MAN. |
+| 2026-12-04 | referencias educativas | Licencias, equidad y respuesta a incidentes | REF-16 a REF-18 | Versiones y secciones en las fichas de T-33. |
 
 Sin registrar: rúbrica y fechas de entrega.

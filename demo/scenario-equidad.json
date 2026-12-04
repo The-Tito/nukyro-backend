@@ -1,0 +1,1279 @@
+{
+  "key": "DEMO-EQUIDAD",
+  "title": "DEMOSTRACIÓN: Un filtro de contratación bajo revisión",
+  "introduction": "Revisas un sistema ficticio que ordena postulaciones para un programa de formación laboral en México. El equipo detecta que la clasificación deja rezagadas a personas de algunas zonas y que una decisión automática podría cerrar su oportunidad de revisión.",
+  "objectives": [
+    {
+      "key": "fairness",
+      "description": "Detectar criterios indirectos y medir diferencias de acceso entre grupos."
+    },
+    {
+      "key": "recourse",
+      "description": "Diseñar revisión humana, explicaciones y correcciones con datos pertinentes."
+    },
+    {
+      "key": "reliability",
+      "description": "Usar evidencia representativa y definir condiciones de despliegue."
+    }
+  ],
+  "variables": [
+    {
+      "key": "fairness",
+      "label": "Equidad del proceso de selección",
+      "initial": 5,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "key": "recourse",
+      "label": "Protección y revisión de postulaciones",
+      "initial": 5,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "key": "reliability",
+      "label": "Calidad verificable del proceso",
+      "initial": 5,
+      "min": 0,
+      "max": 10
+    }
+  ],
+  "references": [
+    {
+      "key": "ref_acm",
+      "category": "professional",
+      "title": "Código de Ética y Conducta Profesional de ACM",
+      "source": "Association for Computing Machinery",
+      "url": "https://www.acm.org/binaries/content/assets/about/codigo-de-etica-y-conducta-profesional-de-acm.pdf",
+      "section": "1.2, 1.4, 1.6 y 2.5",
+      "version_label": "2018",
+      "jurisdiction": "México (contexto educativo del caso)",
+      "consulted_on": "2026-12-04"
+    },
+    {
+      "key": "ref_guide",
+      "category": "normative",
+      "title": "NIST AI Risk Management Framework",
+      "source": "National Institute of Standards and Technology. Pauta para valorar riesgos de sistemas de clasificación.",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "section": "3.7 y función MEASURE",
+      "version_label": "1.0 (2023)",
+      "jurisdiction": "México (contexto educativo del caso)",
+      "consulted_on": "2026-12-04"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "intro",
+      "type": "intro",
+      "title": "DEMOSTRACIÓN: Un filtro de contratación bajo revisión",
+      "body": "Revisas un sistema ficticio que ordena postulaciones para un programa de formación laboral en México. El equipo detecta que la clasificación deja rezagadas a personas de algunas zonas y que una decisión automática podría cerrar su oportunidad de revisión.",
+      "next": "D1"
+    },
+    {
+      "key": "D1",
+      "type": "decision",
+      "phase": "requirements",
+      "next": "D2",
+      "title": "Definir qué cuenta como mérito",
+      "body": "El equipo de reclutamiento pide usar el código postal y el puntaje de una prueba práctica para ordenar postulaciones.",
+      "objective": "fairness",
+      "affected_parties": "Personas postulantes y responsables de selección",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Un criterio debe estar relacionado con el puesto. Revisar varios criterios evita que una proxy se sustituya por otra."
+        }
+      ],
+      "options": [
+        {
+          "key": "d1_b",
+          "label": "Quitar el código postal y dejar pendiente la revisión de la prueba",
+          "effects": []
+        },
+        {
+          "key": "d1_a",
+          "label": "Usar criterios ligados a tareas y examinar barreras de la prueba",
+          "effects": [
+            {
+              "variable_key": "fairness",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d1_c",
+          "label": "Mantener ambos criterios porque ambos están disponibles",
+          "effects": [
+            {
+              "variable_key": "fairness",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r1_b",
+          "label": "Disponer de una variable prueba que mide mérito.",
+          "correct": false
+        },
+        {
+          "key": "r1_a",
+          "label": "El código postal puede sustituir indirectamente características ajenas al trabajo.",
+          "correct": true
+        },
+        {
+          "key": "r1_c",
+          "label": "Quitar un criterio indirecto ayuda, aunque se deben revisar los demás.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D2",
+      "type": "decision",
+      "phase": "design",
+      "next": "D3",
+      "title": "Preparar datos de prueba",
+      "body": "Algunos grupos aparecen poco en los ejemplos históricos. La base también contiene información de contacto que no interviene en la decisión.",
+      "objective": "recourse",
+      "affected_parties": "Personas postulantes y equipo de análisis",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "La cobertura y la minimización se pueden revisar a la vez. Compartir todo amplía la exposición sin garantizar representatividad."
+        }
+      ],
+      "options": [
+        {
+          "key": "d2_c",
+          "label": "Usar el archivo completo de postulantes como conjunto compartido",
+          "effects": [
+            {
+              "variable_key": "recourse",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d2_b",
+          "label": "Ampliar la muestra manteniendo por ahora el acceso de todo el equipo",
+          "effects": []
+        },
+        {
+          "key": "d2_a",
+          "label": "Preparar una muestra pertinente, con acceso limitado y datos minimizados",
+          "effects": [
+            {
+              "variable_key": "recourse",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r2_c",
+          "label": "Separar información de contacto reduce la exposición sin perder evidencia.",
+          "correct": true
+        },
+        {
+          "key": "r2_b",
+          "label": "El volumen de datos elimina por sí mismo el sesgo.",
+          "correct": false
+        },
+        {
+          "key": "r2_a",
+          "label": "La evaluación necesita ejemplos pertinentes y protección para sus datos.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D3",
+      "type": "decision",
+      "phase": "design",
+      "next": "D4",
+      "title": "Diseñar el mecanismo de revisión",
+      "body": "Personas que cumplen el requisito mínimo pueden quedar por debajo del corte. El proceso debe informarles qué pueden hacer.",
+      "objective": "recourse",
+      "affected_parties": "Personas descartadas y responsables de revisión",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Un canal con plazo sirve durante la selección. El correo genérico aporta contacto, con mayor riesgo de que la respuesta llegue tarde."
+        }
+      ],
+      "options": [
+        {
+          "key": "d3_a",
+          "label": "Dar un motivo comprensible y un canal con plazo para corregir o pedir revisión",
+          "effects": [
+            {
+              "variable_key": "recourse",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d3_c",
+          "label": "Ocultar el criterio y enviar solo un estado de descarte",
+          "effects": [
+            {
+              "variable_key": "recourse",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d3_b",
+          "label": "Dar un canal general que se atienda cuando haya capacidad",
+          "effects": []
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r3_a",
+          "label": "Corregir un dato erróneo requiere una ruta de revisión accesible.",
+          "correct": true
+        },
+        {
+          "key": "r3_b",
+          "label": "El silencio sobre los motivos evita todos los errores.",
+          "correct": false
+        },
+        {
+          "key": "r3_c",
+          "label": "Un plazo ayuda a que la revisión llegue antes de cerrar la convocatoria.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D4",
+      "type": "decision",
+      "phase": "development",
+      "next": "D5",
+      "title": "Evaluar por grupos",
+      "body": "La precisión total parece alta. En una revisión inicial, algunos grupos reúnen menos postulaciones recomendadas pese a tener resultados prácticos comparables.",
+      "objective": "fairness",
+      "affected_parties": "Personas de grupos con menor representación y analistas",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Las métricas agregadas sirven como contexto. Comparar errores por grupo y revisar muestras pequeñas señala qué requiere más datos."
+        }
+      ],
+      "options": [
+        {
+          "key": "d4_c",
+          "label": "Usar únicamente la precisión total para aprobar la entrega",
+          "effects": [
+            {
+              "variable_key": "fairness",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d4_a",
+          "label": "Comparar tasas y errores por grupo con tamaños de muestra y contexto",
+          "effects": [
+            {
+              "variable_key": "fairness",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d4_b",
+          "label": "Revisar manualmente una muestra pequeña de los grupos afectados",
+          "effects": []
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r4_b",
+          "label": "Si el promedio es alto, las desviaciones desaparecen.",
+          "correct": false
+        },
+        {
+          "key": "r4_c",
+          "label": "Las comparaciones deben interpretar denominadores y contexto.",
+          "correct": true
+        },
+        {
+          "key": "r4_a",
+          "label": "Un promedio puede esconder errores concentrados.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D5",
+      "type": "decision",
+      "phase": "development",
+      "next": "D6",
+      "title": "Ajustar el corte de selección",
+      "body": "El ajuste que eleva la precisión global deja a más personas calificadas fuera de una de las sedes del programa.",
+      "objective": "reliability",
+      "affected_parties": "Postulantes de cada sede y coordinación del programa",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Comparar con la misma rúbrica hace visibles las pérdidas y ganancias. El seguimiento supervisado acota el alcance mientras se mide."
+        }
+      ],
+      "options": [
+        {
+          "key": "d5_b",
+          "label": "Conservar el corte para una prueba supervisada y reunir evidencia",
+          "effects": []
+        },
+        {
+          "key": "d5_c",
+          "label": "Cambiar a ese corte y registrar únicamente la ganancia global",
+          "effects": [
+            {
+              "variable_key": "reliability",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d5_a",
+          "label": "Comparar alternativas con la misma rúbrica y medir a quién se excluye",
+          "effects": [
+            {
+              "variable_key": "reliability",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r5_c",
+          "label": "Una prueba supervisada permite observar efectos antes de ampliar.",
+          "correct": true
+        },
+        {
+          "key": "r5_a",
+          "label": "Los errores tienen costos distintos para quienes quedan fuera.",
+          "correct": true
+        },
+        {
+          "key": "r5_b",
+          "label": "Mejorar la precisión total garantiza un efecto equitativo.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "D6",
+      "type": "decision",
+      "phase": "testing",
+      "next": "D7",
+      "title": "Probar explicaciones y correcciones",
+      "body": "Los resultados agregados están listos. Falta verificar si un error en la calificación puede corregirse antes de que se cierre una convocatoria.",
+      "objective": "recourse",
+      "affected_parties": "Personas postulantes y personal revisor",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Verificar el recorrido completo permite descubrir errores entre equipos y sistemas."
+        }
+      ],
+      "options": [
+        {
+          "key": "d6_a",
+          "label": "Probar de extremo a extremo el aviso, la corrección y la nueva revisión",
+          "effects": [
+            {
+              "variable_key": "recourse",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d6_b",
+          "label": "Comprobar que se recibe el aviso y dejar documentada la prueba pendiente",
+          "effects": []
+        },
+        {
+          "key": "d6_c",
+          "label": "Cerrar la prueba cuando se genere el primer reporte automático",
+          "effects": [
+            {
+              "variable_key": "recourse",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r6_a",
+          "label": "Es posible entregar el aviso y que la corrección nunca llegue a la decisión.",
+          "correct": true
+        },
+        {
+          "key": "r6_c",
+          "label": "Conviene comprobar qué ocurre antes y después de corregir el dato.",
+          "correct": true
+        },
+        {
+          "key": "r6_b",
+          "label": "Un reporte sin errores prueba que el proceso acepta cambios.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "D7",
+      "type": "decision",
+      "phase": "delivery",
+      "next": "D8",
+      "title": "Decidir el alcance inicial",
+      "body": "El calendario del programa es corto y los resultados de equidad todavía dependen de grupos con pocos ejemplos.",
+      "objective": "fairness",
+      "affected_parties": "Personas postulantes y coordinación de sedes",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Las decisiones de descarte son difíciles de corregir al cierre. Definir umbrales y supervisión antes del lanzamiento reduce ese riesgo."
+        }
+      ],
+      "options": [
+        {
+          "key": "d7_c",
+          "label": "Automatizar los descartes y revisar un informe al final de la convocatoria",
+          "effects": [
+            {
+              "variable_key": "fairness",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d7_b",
+          "label": "Mantener temporalmente la revisión manual para todos mientras se mide",
+          "effects": []
+        },
+        {
+          "key": "d7_a",
+          "label": "Iniciar con recomendación supervisada y un criterio explícito para suspender",
+          "effects": [
+            {
+              "variable_key": "fairness",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r7_c",
+          "label": "La revisión manual limita el impacto mientras se reúne evidencia.",
+          "correct": true
+        },
+        {
+          "key": "r7_b",
+          "label": "Revisar después devuelve automáticamente las oportunidades perdidas.",
+          "correct": false
+        },
+        {
+          "key": "r7_a",
+          "label": "Un alcance acotado da tiempo de detectar daños antes de una ampliación.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D8",
+      "type": "decision",
+      "phase": "incident_response",
+      "next": "OUT_LIMITED",
+      "title": "Responder a un reclamo",
+      "body": "Una persona señala que una calificación registrada no coincide con el comprobante que recibió durante la prueba.",
+      "objective": "reliability",
+      "affected_parties": "Persona afectada, personal revisor y responsables del sistema",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "La revisión debe verificar la evidencia y considerar si otras decisiones pudieron verse afectadas."
+        }
+      ],
+      "options": [
+        {
+          "key": "d8_b",
+          "label": "Resolver la solicitud individual e iniciar seguimiento por separado",
+          "effects": []
+        },
+        {
+          "key": "d8_a",
+          "label": "Preservar el registro, verificar el dato y revisar casos con el mismo origen del error",
+          "effects": [
+            {
+              "variable_key": "reliability",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d8_c",
+          "label": "Cerrar la solicitud porque la clasificación se generó de forma automática",
+          "effects": [
+            {
+              "variable_key": "reliability",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r8_b",
+          "label": "El sistema automático elimina la necesidad de revisión humana.",
+          "correct": false
+        },
+        {
+          "key": "r8_a",
+          "label": "Un error reproducido por el proceso puede afectar más de una decisión.",
+          "correct": true
+        },
+        {
+          "key": "r8_c",
+          "label": "Documentar la corrección permite comprobar su alcance.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "OUT_PAUSE",
+      "type": "outcome",
+      "title": "Proceso en pausa",
+      "body": "El equipo detiene la clasificación porque la equidad quedó en nivel crítico o faltan revisión y calidad a la vez."
+    },
+    {
+      "key": "OUT_LIMITED",
+      "type": "outcome",
+      "title": "Proceso con seguimiento",
+      "body": "El programa limita el uso de la clasificación mientras atiende las condiciones pendientes."
+    },
+    {
+      "key": "OUT_READY",
+      "type": "outcome",
+      "title": "Selección verificable",
+      "body": "El programa puede usar la clasificación con controles de equidad, revisión y calidad documentados."
+    },
+    {
+      "key": "EV_TESTS",
+      "type": "event",
+      "title": "Diferencias en las pruebas",
+      "body": "En las pruebas, el indicador de revisión y protección de postulaciones quedó bajo.",
+      "phase": "testing"
+    },
+    {
+      "key": "EV_RELEASE",
+      "type": "event",
+      "title": "Revisión antes de ampliar",
+      "body": "La medición de equidad al preparar la entrega indica un nivel bajo.",
+      "phase": "delivery"
+    }
+  ],
+  "rules": [
+    {
+      "key": "ev_tests",
+      "type": "event",
+      "relation": "causal",
+      "priority": 10,
+      "target": "EV_TESTS",
+      "condition": {
+        "var": "recourse",
+        "op": "lte",
+        "value": 4
+      },
+      "explanation": "Al terminar D6, el indicador de protección y revisión de postulaciones quedó en 4 o menos.",
+      "from": "D6"
+    },
+    {
+      "key": "ev_release",
+      "type": "event",
+      "relation": "risk",
+      "priority": 10,
+      "target": "EV_RELEASE",
+      "condition": {
+        "var": "fairness",
+        "op": "lte",
+        "value": 4
+      },
+      "explanation": "Al terminar D7, el indicador de equidad del proceso de selección quedó en 4 o menos. Esto señala un riesgo del caso.",
+      "from": "D7"
+    },
+    {
+      "key": "tr_pause",
+      "type": "transition",
+      "relation": "causal",
+      "priority": 10,
+      "target": "OUT_PAUSE",
+      "condition": {
+        "any": [
+          {
+            "var": "fairness",
+            "op": "lte",
+            "value": 3
+          },
+          {
+            "all": [
+              {
+                "var": "recourse",
+                "op": "lte",
+                "value": 3
+              },
+              {
+                "var": "reliability",
+                "op": "lte",
+                "value": 4
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "El indicador de equidad del proceso de selección quedó en 3 o menos, o se combinaron protección y revisión de postulaciones en 3 o menos y calidad verificable del proceso en 4 o menos.",
+      "from": "D8"
+    },
+    {
+      "key": "tr_ready",
+      "type": "transition",
+      "relation": "causal",
+      "priority": 20,
+      "target": "OUT_READY",
+      "condition": {
+        "all": [
+          {
+            "var": "fairness",
+            "op": "gte",
+            "value": 7
+          },
+          {
+            "var": "recourse",
+            "op": "gte",
+            "value": 7
+          },
+          {
+            "var": "reliability",
+            "op": "gte",
+            "value": 7
+          }
+        ]
+      },
+      "explanation": "Los tres indicadores terminaron en 7 o más.",
+      "from": "D8"
+    }
+  ],
+  "question_sets": {
+    "pretest": [
+      {
+        "key": "pretest1",
+        "topic": "revisión de decisiones",
+        "objective": "fairness",
+        "assesses": "D1",
+        "prompt": "¿Qué hace pertinente un criterio de selección?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Que esté disponible en la base histórica.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Que se relacione con la capacidad requerida para las tareas.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Que el valor se pueda convertir a un número.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "pretest2",
+        "topic": "equidad algorítmica",
+        "objective": "recourse",
+        "assesses": "D2",
+        "prompt": "¿Qué reduce la exposición al preparar una prueba de equidad?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Copiar toda la base a una carpeta de análisis.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Mantener los datos de contacto en cada reporte.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Conservar solo datos pertinentes con acceso limitado.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "pretest3",
+        "topic": "revisión de decisiones",
+        "objective": "recourse",
+        "assesses": "D3",
+        "prompt": "¿Qué hace que una revisión de descarte sea accionable?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Un motivo comprensible y una vía con plazo antes de cerrar el proceso.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "La publicación del puntaje promedio del grupo.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Confirmar que el sistema recibió la postulación.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "pretest4",
+        "topic": "equidad algorítmica",
+        "objective": "fairness",
+        "assesses": "D4",
+        "prompt": "Un clasificador tiene alta precisión total. ¿Qué permite detectar problemas concentrados?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Repetir el promedio total en tramos de tiempo iguales.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Cambiar el orden del reporte para mostrar la precisión primero.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Examinar tasas de error por grupo y el tamaño de las muestras.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "pretest5",
+        "topic": "revisión de decisiones",
+        "objective": "recourse",
+        "assesses": "D6",
+        "prompt": "¿Cómo compruebas que una corrección afecta la selección?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Probar que el dato corregido modifica la revisión antes del cierre.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Comprobar únicamente que se envía el correo de recepción.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Contar las solicitudes cerradas sin leer el resultado.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "pretest6",
+        "topic": "equidad algorítmica",
+        "objective": "fairness",
+        "assesses": "D7",
+        "prompt": "¿Qué reduce el daño durante un piloto con evidencia incompleta?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Aprobar descartes definitivos para ganar tiempo.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Uso supervisado y un criterio acordado para suspender.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Reservar la revisión humana para cuando termine el piloto.",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "posttest": [
+      {
+        "key": "posttest1",
+        "topic": "revisión de decisiones",
+        "objective": "fairness",
+        "assesses": "D1",
+        "prompt": "¿Por qué se cuestionó el código postal como criterio del caso?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Porque podía influir en la selección sin medir capacidades del puesto.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Porque los números de cinco dígitos no se pueden ordenar.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Porque la clasificación ya tenía una prueba práctica.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "posttest2",
+        "topic": "equidad algorítmica",
+        "objective": "recourse",
+        "assesses": "D2",
+        "prompt": "¿Qué muestra permite auditar el orden de postulaciones con menor exposición?",
+        "options": [
+          {
+            "key": "a",
+            "label": "El archivo completo compartido con toda la organización.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Solo los expedientes correspondientes al puntaje máximo.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Ejemplos suficientes y datos pertinentes, con acceso limitado.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "posttest3",
+        "topic": "revisión de decisiones",
+        "objective": "recourse",
+        "assesses": "D3",
+        "prompt": "¿Qué debía ofrecer el canal para una calificación incorrecta?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Un acuse general que no identifique cuál dato revisar.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Explicación, oportunidad de corrección y revisión a tiempo.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Una lista pública de quienes presentaron una solicitud.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "posttest4",
+        "topic": "equidad algorítmica",
+        "objective": "fairness",
+        "assesses": "D4",
+        "prompt": "¿Qué análisis complementa la caída de recomendaciones en una sede?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Cambiar la sede de cada persona en la tabla de resultados.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Contrastar errores y tamaños de muestra entre grupos y revisar el contexto.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Mostrar solo cuántas recomendaciones produjo todo el sistema.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "posttest5",
+        "topic": "revisión de decisiones",
+        "objective": "recourse",
+        "assesses": "D6",
+        "prompt": "La prueba envió avisos correctamente. ¿Qué queda por verificar?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Que el aviso tenga el mismo color en cada pantalla.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Que se pueda imprimir la lista de avisos enviados.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Que una corrección se considere en la selección antes del cierre.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "posttest6",
+        "topic": "equidad algorítmica",
+        "objective": "fairness",
+        "assesses": "D7",
+        "prompt": "¿Qué criterio ayuda a decidir si el uso supervisado puede continuar?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Condiciones medibles de suspensión y revisión de errores observados.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Únicamente el número total de solicitudes completadas.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "La cantidad de personal que leyó el manual.",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "transfer": [
+      {
+        "key": "transfer1",
+        "topic": "revisión de decisiones",
+        "objective": "fairness",
+        "assesses": "D1",
+        "prompt": "Una biblioteca prioriza préstamos de equipo por barrio. ¿Qué conviene comprobar?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Que todos los códigos de barrio tengan la misma longitud.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Que el listado final se pueda ordenar alfabéticamente.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Que el criterio corresponda a la necesidad real y no sustituya otra característica.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "transfer2",
+        "topic": "equidad algorítmica",
+        "objective": "recourse",
+        "assesses": "D2",
+        "prompt": "Una plataforma de becas deportivas compara grupos en una prueba nueva. ¿Qué debe cuidar en los datos?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Representación pertinente y uso de los datos estrictamente necesarios.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Combinar todas las bases aunque se duplique información de contacto.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Excluir del análisis los casos que tengan resultados atípicos.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "transfer3",
+        "topic": "revisión de decisiones",
+        "objective": "recourse",
+        "assesses": "D3",
+        "prompt": "Una lista de cursos deja fuera a quien corrigió a tiempo su historial. ¿Qué control falta?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Pedir a la persona que vuelva a enviar exactamente los mismos datos.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Verificar que la corrección se aplica antes de la decisión definitiva.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Limitar el aviso a un resumen general de la convocatoria.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "transfer4",
+        "topic": "equidad algorítmica",
+        "objective": "reliability",
+        "assesses": "D5",
+        "prompt": "Un sistema de préstamo es preciso en promedio y falla repetidamente en una zona. ¿Qué evidencia agrega el equipo?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Resultados por zona, tamaño de muestra y revisión de los errores observados.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "El mismo promedio presentado en otro formato.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "El ranking nacional sin casos desglosados.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "transfer5",
+        "topic": "revisión de decisiones",
+        "objective": "reliability",
+        "assesses": "D8",
+        "prompt": "Una fundación empieza con un recomendador sin suficiente evidencia. ¿Qué reduce el riesgo de excluir personas?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Descartes automáticos para acelerar la recopilación de datos.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Una encuesta al cierre como único control.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Prueba supervisada con criterios de suspensión y corrección.",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "causal": [
+      {
+        "key": "causal1",
+        "topic": "revisión de decisiones",
+        "objective": "recourse",
+        "requires": "EV_TESTS",
+        "prompt": "¿Qué condición activó el aviso al terminar las pruebas?",
+        "options": [
+          {
+            "key": "a",
+            "label": "El indicador de protección y revisión de postulaciones ya era de 4 o menos al inicio de la partida.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "El indicador de protección y revisión de postulaciones quedó en 4 o menos al terminar D6.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "El indicador de protección y revisión de postulaciones quedó en 7 o más al terminar D6.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "causal2",
+        "topic": "equidad algorítmica",
+        "objective": "fairness",
+        "requires": "EV_RELEASE",
+        "prompt": "¿Qué dato de tu recorrido explica que apareciera el aviso de riesgo antes de cerrar el caso?",
+        "options": [
+          {
+            "key": "a",
+            "label": "El indicador de equidad del proceso de selección quedó en 7 o más al terminar D7.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "El indicador de equidad del proceso de selección quedó en 4 o menos al terminar D7.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "El indicador de equidad del proceso de selección empezó en 4 o menos.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "causal3",
+        "topic": "revisión de decisiones",
+        "objective": "fairness",
+        "requires": "OUT_PAUSE",
+        "prompt": "¿Qué combinación de condiciones explica que tu recorrido terminara con una pausa?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Los tres indicadores quedaron en 7 o más.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Al menos un indicador quedó debajo de 7 y no se cumplió ninguna condición de pausa.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "El indicador de equidad del proceso de selección quedó en 3 o menos, o los de protección y revisión de postulaciones y calidad verificable del proceso quedaron en 3 y 4 o menos, respectivamente.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "causal4",
+        "topic": "equidad algorítmica",
+        "objective": "reliability",
+        "requires": "OUT_LIMITED",
+        "prompt": "¿Qué describe el estado que llevó a tu desenlace intermedio?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Al menos un indicador quedó debajo de 7 y no se cumplió ninguna condición de pausa.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "El indicador de equidad del proceso de selección quedó en 3 o menos, o los de protección y revisión de postulaciones y calidad verificable del proceso quedaron en 3 y 4 o menos, respectivamente.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Los tres indicadores quedaron en 7 o más.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "causal5",
+        "topic": "revisión de decisiones",
+        "objective": "reliability",
+        "requires": "OUT_READY",
+        "prompt": "¿Qué explica el desenlace favorable que alcanzaste?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Al menos un indicador quedó debajo de 7 y no se cumplió ninguna condición de pausa.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "El indicador de equidad del proceso de selección quedó en 3 o menos, o los de protección y revisión de postulaciones y calidad verificable del proceso quedaron en 3 y 4 o menos, respectivamente.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Los tres indicadores quedaron en 7 o más.",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  }
+}

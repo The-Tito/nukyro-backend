@@ -218,3 +218,13 @@ verificación local y auditoría de criterios en `tests/trazabilidad-e7.md`.
 - Inicio de sesión real comprobado en producción. KG v1.60.0.
 
 **Revisión humana:** el usuario aprobó el plan y pidió las fusiones. Pendientes: revisar los textos de F2 («Consecuencia causal», «Riesgo», «Aplica solo en …»), D-52 y D-53, y la Puerta B de E9.
+
+## 2026-12-04 · Cuatro prácticas en producción (T-33)
+
+**Modelo:** GPT-6 (Codex)
+
+**Prompt (resumen):** Implementar en producción los casos de `context/planes/plan-casos-adicionales.md` y agregar uno más elegido por el asistente.
+
+**Resultado:** Casos de licencias, equidad, incidentes y accesibilidad, con diseño, pruebas exhaustivas y de API, selector en la interfaz, scripts de operación y manual 1.1.
+
+**Revisión humana:** Puerta B pendiente.

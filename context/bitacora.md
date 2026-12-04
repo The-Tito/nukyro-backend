@@ -410,3 +410,11 @@ Lo más reciente va al final. Formato de cada entrada:
 - **README (frontend PR #29 y este cambio):** índice, insignias, diagrama de arquitectura, modelo de datos y tabla de ADR en el backend; capturas del recorrido en el frontend, tomadas con DEMO-BECAS contra el backend en Docker, sin datos de producción ni personales.
 - **Pendiente:** ensayo completo en producción y sesión con personas sordas (D-6 y D-7 del plan). El README del backend solo aparece en la portada de GitHub cuando llegue a `main` con un release.
 - **Release 1.2.3 (a pedido del usuario, 2026-12-04):** solo documentación, para que el README presentable aparezca en la portada de GitHub. Versión en `pyproject.toml`, `uv.lock` y el README; etiqueta `v1.2.3`.
+
+## 2026-12-04 · T-33, cuatro prácticas en producción
+
+- D-54 y CA-05 registran la ampliación. Becas permanece como caso del piloto y se muestra primero. El informe del piloto sigue pendiente de cierre y el selector orienta a sus participantes a empezar por Becas (RN-18).
+- Las cuatro prácticas se documentaron en las fichas de investigación. Se validaron 26 244 combinaciones localmente. Las pruebas de integración publicaron los cuatro archivos y completaron las cuatro evaluaciones en los tres desenlaces de cada caso.
+- `./scripts/verify` pasó con 359 pruebas SQL, 299 unitarias, 789 integraciones y 91 de caja negra. El frontend pasó lint, TypeScript, compilación, 345 pruebas unitarias, 118 pruebas de navegador de la suite base y dos para el selector con varios casos.
+- El frontend `a82a27a` se desplegó con Becas como único caso y se comprobó el inicio. Se respaldó la base antes de cargar. La API de administración validó y publicó los cuatro borradores en versión 1.
+- En producción, el navegador inició los cinco casos y mostró el selector en escritorio y móvil. `uv run --frozen python deploy/comprobar.py` pasó sus 23 comprobaciones, incluidas sesiones anónimas y con Cognito en las cuatro prácticas. Una sesión preliminar de comprobación sin respuestas sigue sujeta a la caducidad anónima. La Puerta B humana sigue pendiente.
