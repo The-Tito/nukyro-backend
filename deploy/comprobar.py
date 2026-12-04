@@ -6,6 +6,7 @@ para la prueba (correo @example.com, sin envío de correos):
 1. Seguridad: TLS y cabeceras, anti-CSRF, token ajeno, emisor simulado y base no expuestos.
 2. Recorrido anónimo completo de DEMO-BECAS, con el desenlace esperado, y baja al final.
 3. Cuenta con Cognito: login, aceptación, cuenta y sesión.
+   En ambos modos se completa el pretest y se abre la primera decisión de cada práctica.
 4. Administración con un usuario del grupo `admins`.
 Los usuarios de prueba se borran de Cognito al terminar; su cuenta en la base queda sin token
 válido y la retención la purga por inactividad. Se detiene en el primer fallo.
@@ -149,6 +150,41 @@ def seguridad() -> None:
     ok("RDS privada", f"{RDS_HOST} resuelve a {ip}, sin acceso al 5432")
 
 
+def practica(p: httpx.Client, scenario: dict, headers: dict) -> None:
+    key = scenario["key"]
+    body = {"scenario_key": key, "self_reported_first": False}
+    session = expect(p.post("/api/v1/sessions", json=body, headers=headers), 201, key)
+    if session["scenario"]["key"] != key or session["scenario"]["title"] != scenario["title"]:
+        falla(key, "la sesión corresponde a otro caso")
+    resource = f"/api/v1/sessions/{session['id']}"
+    pretest = f"{resource}/assessments/pretest"
+    questions = expect(p.get(pretest, headers=headers), 200, key)["questions"]
+    for question in questions:
+        expect(
+            p.put(
+                f"{pretest}/answers/{question['key']}",
+                json={"option_key": question["options"][0]["key"]},
+                headers=headers,
+            ),
+            200,
+            key,
+        )
+    expect(p.post(f"{pretest}/submit", headers=headers), 200, key)
+    expect(
+        p.post(
+            f"{resource}/advance",
+            json={"from_node_key": session["current_node"]["key"]},
+            headers=headers,
+        ),
+        200,
+        key,
+    )
+    node = expect(p.get(resource, headers=headers), 200, key)["current_node"]
+    if node["type"] != "decision":
+        falla(key, f"se esperaba una decisión, llegó {node['type']}")
+    ok(key, "pretest enviado y primera decisión disponible")
+
+
 def anonimo() -> None:
     print("== Recorrido anónimo")
     with client(WEB) as p:
@@ -171,7 +207,7 @@ def anonimo() -> None:
         if not any(c.name == "__Host-nukyro_participant" for c in p.cookies.jar):
             falla("Cookie", "no llegó la cookie __Host-")
         ok("Tres casillas y cookie __Host-; sin la de edad responde 422")
-        body = {"scenario_key": "DEMO-BECAS", "self_reported_first": True}
+        body = {"scenario_key": "DEMO-BECAS", "self_reported_first": False}
         sid = expect(p.post("/api/v1/sessions", json=body, headers=WRITE), 201, "Sesión")["id"]
         answers, _ = EVALUACIONES[OUTCOME]["pretest"]
         for q, o in answers.items():
@@ -219,10 +255,13 @@ def anonimo() -> None:
             201,
             "Encuesta",
         )
+        for scenario in entry["scenarios"]:
+            if scenario["key"] != "DEMO-BECAS":
+                practica(p, scenario, WRITE)
         data = expect(p.get("/api/v1/participants/me/data"), 200, "Descarga")
         expect(p.delete("/api/v1/participants/me/data", headers=WRITE), 204, "Baja")
         expect(p.get("/api/v1/sessions"), 401, "Tras la baja")
-        ok("Encuesta, descarga y baja", f"{len(data['sessions'])} sesión; después 401")
+        ok("Encuesta, descarga y baja", f"{len(data['sessions'])} sesiones; después 401")
 
 
 def cuenta() -> None:
@@ -242,12 +281,15 @@ def cuenta() -> None:
             c.post("/api/v1/participants", json=accept, headers=creds), 201, "Aceptación con cuenta"
         )
         account = expect(c.get("/api/v1/account", headers=creds), 200, "Cuenta")
-        body = {"scenario_key": "DEMO-BECAS", "self_reported_first": True}
+        body = {"scenario_key": "DEMO-BECAS", "self_reported_first": False}
         expect(c.post("/api/v1/sessions", json=body, headers=creds), 201, "Sesión con cuenta")
         ok(
             "Token real de Cognito: login, aceptación, cuenta y sesión",
             f"nickname «{account['nickname']}», nueva={not login['has_participant']}",
         )
+        for scenario in entry["scenarios"]:
+            if scenario["key"] != "DEMO-BECAS":
+                practica(c, scenario, creds)
 
 
 def administracion() -> None:

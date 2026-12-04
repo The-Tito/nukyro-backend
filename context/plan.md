@@ -399,6 +399,12 @@ Del 2 al 9: reproducidos y corregidos en la base (`bd/pruebas/evidencia-rojo.md`
   - un build fallido deja la versión anterior y no se reintenta en bucle
   - dos despliegues no se enciman
 
+### T-33 · Cuatro casos de práctica en producción
+
+- Estado: en curso hasta la revisión humana.
+- Entregable: [fichas de investigación](planes/investigacion-casos/README.md), cuatro escenarios de práctica, selector, manual 1.1 y comprobación de producción.
+- Criterios de cierre: ejercicios completos y validados por el servidor, título del caso de cada sesión, publicación después de verificar el selector y Puerta B con cuenta y sin cuenta.
+
 ## Riesgos
 
 | Riesgo | Impacto | Mitigación |

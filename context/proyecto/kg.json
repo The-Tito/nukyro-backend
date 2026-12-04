@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.60.0",
+    "version": "1.61.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -26,7 +26,7 @@
       "seguimiento": "Los ids E0, T-01, D-01, A-01, S-01, EV-01 y CA-01 son de seguimiento y llevan estado, ruta y buscar (context/README.md). No confundir con D1–D7 ni S1–S6 del modelo de datos.",
       "privacidad": "Repositorio público (D-09, ADR-006): personas por seudónimo, sin correo ni matrícula; en las rutas, * sustituye al dato personal. docs/, versiones/ y bd/presentacion/*.docx son solo locales."
     },
-    "actualizado": "2026-11-29",
+    "actualizado": "2026-12-04",
     "historial": [
       {
         "version": "1.0.0",
@@ -407,6 +407,11 @@
         "version": "1.60.0",
         "fecha": "2026-11-29",
         "cambio": "Avance del plan de D-53. Hotfix 1.2.2 fusionado (PR #43 a main y #44 a develop) y desplegado; inicio de sesión real con Cognito comprobado en producción con un usuario temporal, borrado después. F1 Cognito (frontend PR #25) y F2 referencias y causal/riesgo (frontend PR #26, a709832) fusionados en dev y desplegados: la interfaz cubre RF-041 (consecuencia causal frente a riesgo) y RF-048 (ley limitada a su jurisdicción). Siguen F3, F4a, F4b y F5."
+      },
+      {
+        "version": "1.61.0",
+        "fecha": "2026-12-04",
+        "cambio": "D-54, CA-05 y T-33. Cuatro prácticas, referencias, selector y manual 1.1. DEMO-BECAS conserva la medición del piloto."
       }
     ]
   },
@@ -557,8 +562,8 @@
     ]
   },
   "estadisticas": {
-    "nodos": 542,
-    "aristas": 936,
+    "nodos": 554,
+    "aristas": 958,
     "conflictos": 21,
     "conflictos_por_estado": {
       "resuelto": 19,
@@ -570,7 +575,7 @@
       "Aplicacion": 2,
       "Arquitectura": 1,
       "Artefacto": 4,
-      "CambioAlcance": 4,
+      "CambioAlcance": 5,
       "CategoriaDatos": 7,
       "ClaseUsuario": 2,
       "Color": 6,
@@ -578,13 +583,13 @@
       "ConjuntoPrincipios": 1,
       "Contacto": 1,
       "Cookie": 2,
-      "Decision": 82,
+      "Decision": 83,
       "Degradado": 2,
       "Descargo": 4,
       "DisenoEvaluacion": 1,
-      "Documento": 11,
+      "Documento": 13,
       "EntidadDominio": 18,
-      "Escenario": 1,
+      "Escenario": 5,
       "Etapa": 10,
       "Evaluacion": 1,
       "Evidencia": 9,
@@ -616,7 +621,7 @@
       "PropiedadIntelectual": 1,
       "Proveedor": 3,
       "Proyecto": 1,
-      "Referencia": 15,
+      "Referencia": 18,
       "ReglaAccesibilidad": 1,
       "ReglaNegocio": 21,
       "RequerimientoFuncional": 87,
@@ -624,7 +629,7 @@
       "RequerimientoNoFuncional": 19,
       "Rol": 2,
       "Supuesto": 5,
-      "Tarea": 32,
+      "Tarea": 33,
       "Tipografia": 1,
       "TonoVoz": 1
     }
@@ -866,7 +871,7 @@
       "id": "ESC-BECAS",
       "tipo": "Escenario",
       "nombre": "Plataforma gubernamental para gestionar becas universitarias",
-      "descripcion": "Único escenario completo del MVP. Proyecto ficticio que recorre requerimientos, diseño, desarrollo, pruebas, entrega y respuesta a incidentes.",
+      "descripcion": "Escenario original y caso del piloto del MVP. Proyecto ficticio que recorre requerimientos, diseño, desarrollo, pruebas, entrega y respuesta a incidentes.",
       "dimensionamiento": {
         "decisiones": "8–12",
         "variables_estado": "3–5",
@@ -1044,8 +1049,13 @@
         {
           "doc": "DOC-REQ",
           "seccion": "2, 6, 9.3"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-12-04"
         }
-      ]
+      ],
+      "nota": "El selector lista casos publicados. La biblioteca con búsqueda, categorías, favoritos o edición queda fuera del alcance."
     },
     {
       "id": "FA-11",
@@ -3334,12 +3344,16 @@
       "id": "OR-04",
       "tipo": "OtroRequerimiento",
       "nombre": "El motor deberá poder reutilizarse con contenido diferente sin duplicar la lógica de simul…",
-      "texto": "El motor deberá poder reutilizarse con contenido diferente sin duplicar la lógica de simulación. La entrega del MVP incluirá un único escenario; la capacidad de ampliación no implica una biblioteca o editor en esta versión.",
+      "texto": "El motor deberá poder reutilizarse con contenido diferente sin duplicar la lógica de simulación. El piloto del MVP usa DEMO-BECAS. La ampliación de producción ofrece cuatro prácticas ficticias en un selector de casos publicados. La biblioteca y el editor siguen fuera del alcance.",
       "mvp": true,
       "fuente": [
         {
           "doc": "DOC-REQ",
           "seccion": "11"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-12-04"
         }
       ]
     },
@@ -5804,11 +5818,15 @@
       "id": "DEC-VOLUMEN",
       "tipo": "Decision",
       "nombre": "Volumen del piloto",
-      "texto": "Se esperan como máximo 50 participantes; un solo escenario. No hace falta particionar tablas.",
+      "texto": "Se esperan como máximo 50 participantes en el piloto, con DEMO-BECAS como escenario de medición. Las cuatro prácticas amplían el catálogo de producción. El dimensionamiento del piloto sigue vigente.",
       "fuente": [
         {
           "doc": "DECISION-USUARIO",
           "seccion": "2026-11-01"
+        },
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-12-04"
         }
       ]
     },
@@ -7343,7 +7361,8 @@
           "doc": "DECISION-USUARIO",
           "seccion": "2026-11-22"
         }
-      ]
+      ],
+      "nota": "D-54 extiende la ficción y la etiqueta de demostración a cuatro prácticas. Los códigos profesionales, las pautas y las licencias se citan como fuentes educativas según POL-REFERENCIAS."
     },
     {
       "id": "D-18",
@@ -9427,6 +9446,245 @@
         {
           "doc": "DECISION-USUARIO",
           "seccion": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "D-54",
+      "tipo": "Decision",
+      "nombre": "Cuatro prácticas en producción",
+      "texto": "El usuario pide implementar los tres casos del plan en producción y delega la selección de un cuarto. Se elige accesibilidad digital. La implementación conserva DEMO-BECAS como caso del piloto para H02 a H07 y usa una lista simple de casos publicados. Se pueden iniciar sesiones para casos distintos. Reanudar vuelve a la sesión vigente más reciente y RN-18 sigue siendo global por participante. El selector orienta a las personas del piloto a comenzar por Becas. Los cuatro casos se validan antes de publicar.",
+      "estado": "tomada",
+      "quien": "usuario",
+      "fecha": "2026-12-04",
+      "ruta": "context/decisiones.md",
+      "buscar": "| D-54 |",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "CA-05",
+      "tipo": "CambioAlcance",
+      "nombre": "Cuatro prácticas y un caso del piloto",
+      "texto": "Producción pasa de un caso a cinco. DEMO-BECAS es el caso del piloto. Se añaden licencias, equidad, incidentes y accesibilidad. El selector es una lista corta y el alcance de medición y retención del piloto se conserva.",
+      "estado": "vigente",
+      "fecha": "2026-12-04",
+      "ruta": "context/cambios-alcance.md",
+      "buscar": "| CA-05 |",
+      "fuente": [
+        {
+          "doc": "DECISION-USUARIO",
+          "seccion": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "T-33",
+      "tipo": "Tarea",
+      "nombre": "Publicar cuatro casos de práctica",
+      "texto": "Contenido, selector, pruebas de API, publicación y comprobación de producción.",
+      "criterios": [
+        "Cuatro casos ficticios con tres finales y las cuatro evaluaciones.",
+        "El servidor valida cada caso y la API reproduce sus tres desenlaces.",
+        "La selección y las pantallas muestran el caso iniciado.",
+        "El selector se verifica en producción antes de publicar y el usuario revisa la Puerta B."
+      ],
+      "estado": "en_curso",
+      "fecha": "2026-12-04",
+      "ruta": "context/plan.md",
+      "buscar": "### T-33 ·",
+      "fuente": [
+        {
+          "doc": "D-54",
+          "seccion": "ampliación"
+        }
+      ]
+    },
+    {
+      "id": "REF-16",
+      "tipo": "Referencia",
+      "nombre": "GNU General Public License",
+      "texto": "GNU General Public License. Referencia educativa para los ejercicios en México.",
+      "categoria": "licencia",
+      "url": "https://www.gnu.org/licenses/gpl-3.0.en.html",
+      "seccion": "§§ 4 a 6",
+      "version": "3.0 (2007)",
+      "consulta": "2026-12-04",
+      "fuente": [
+        {
+          "doc": "T-33",
+          "seccion": "context/planes/investigacion-casos/README.md"
+        }
+      ]
+    },
+    {
+      "id": "REF-17",
+      "tipo": "Referencia",
+      "nombre": "NIST AI Risk Management Framework",
+      "texto": "NIST AI Risk Management Framework. Referencia educativa para los ejercicios en México.",
+      "categoria": "normativa",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "seccion": "§ 3.7 y función MEASURE",
+      "version": "1.0 (2023)",
+      "consulta": "2026-12-04",
+      "fuente": [
+        {
+          "doc": "T-33",
+          "seccion": "context/planes/investigacion-casos/README.md"
+        }
+      ]
+    },
+    {
+      "id": "REF-18",
+      "tipo": "Referencia",
+      "nombre": "NIST SP 800-61 Rev. 3",
+      "texto": "NIST SP 800-61 Rev. 3. Referencia educativa para los ejercicios en México.",
+      "categoria": "normativa",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "seccion": "Tabla 1, Detect, Respond y Recover",
+      "version": "Rev. 3 (2025)",
+      "consulta": "2026-12-04",
+      "fuente": [
+        {
+          "doc": "T-33",
+          "seccion": "context/planes/investigacion-casos/README.md"
+        }
+      ]
+    },
+    {
+      "id": "ESC-LICENCIAS",
+      "tipo": "Escenario",
+      "nombre": "DEMOSTRACIÓN: Un lanzamiento con licencias pendientes",
+      "descripcion": "Eres responsable de la entrega de una aplicación de inventario que se instalará en equipos de clientes en México. Tu equipo adaptó código ajeno y prometió distribuir el instalador esta semana. Los nombres y los hechos de este caso son ficticios.",
+      "clave": "DEMO-LICENCIAS",
+      "archivo": "demo/scenario-licencias.json",
+      "temas": [
+        "Propiedad intelectual y distribución de software"
+      ],
+      "ficticio": true,
+      "jurisdiccion": "México",
+      "uso": "práctica",
+      "dimensionamiento": {
+        "decisiones": 8,
+        "variables_estado": 3,
+        "eventos_condicionados": 2,
+        "desenlaces": 3
+      },
+      "fuente": [
+        {
+          "doc": "T-33",
+          "seccion": "demo/scenario-licencias.json"
+        }
+      ]
+    },
+    {
+      "id": "ESC-EQUIDAD",
+      "tipo": "Escenario",
+      "nombre": "DEMOSTRACIÓN: Un filtro de contratación bajo revisión",
+      "descripcion": "Revisas un sistema ficticio que ordena postulaciones para un programa de formación laboral en México. El equipo detecta que la clasificación deja rezagadas a personas de algunas zonas y que una decisión automática podría cerrar su oportunidad de revisión.",
+      "clave": "DEMO-EQUIDAD",
+      "archivo": "demo/scenario-equidad.json",
+      "temas": [
+        "Equidad y revisión de decisiones de selección"
+      ],
+      "ficticio": true,
+      "jurisdiccion": "México",
+      "uso": "práctica",
+      "dimensionamiento": {
+        "decisiones": 8,
+        "variables_estado": 3,
+        "eventos_condicionados": 2,
+        "desenlaces": 3
+      },
+      "fuente": [
+        {
+          "doc": "T-33",
+          "seccion": "demo/scenario-equidad.json"
+        }
+      ]
+    },
+    {
+      "id": "ESC-INCIDENTES",
+      "tipo": "Escenario",
+      "nombre": "DEMOSTRACIÓN: Una alerta antes de habilitar citas",
+      "descripcion": "Coordinas la respuesta a un incidente en un portal ficticio para solicitar citas de salud en México. A horas de abrir, llega una alerta interna sobre la posible exposición de registros de prueba. Tu equipo debe verificar el alcance, proteger a las personas y decidir cuándo reanudar.",
+      "clave": "DEMO-INCIDENTES",
+      "archivo": "demo/scenario-incidentes.json",
+      "temas": [
+        "Respuesta a incidentes y gestión del riesgo"
+      ],
+      "ficticio": true,
+      "jurisdiccion": "México",
+      "uso": "práctica",
+      "dimensionamiento": {
+        "decisiones": 8,
+        "variables_estado": 3,
+        "eventos_condicionados": 2,
+        "desenlaces": 3
+      },
+      "fuente": [
+        {
+          "doc": "T-33",
+          "seccion": "demo/scenario-incidentes.json"
+        }
+      ]
+    },
+    {
+      "id": "ESC-ACCESIBILIDAD",
+      "tipo": "Escenario",
+      "nombre": "DEMOSTRACIÓN: Un portal que todas las personas puedan usar",
+      "descripcion": "Formas parte de un equipo que prepara un portal municipal ficticio para reservar talleres en México. Personas que usan lector de pantalla, teclado o conexión limitada descubren que no todas pueden completar la reserva. Debes priorizar las correcciones antes de abrir.",
+      "clave": "DEMO-PORTAL-ACCESIBLE",
+      "archivo": "demo/scenario-accesibilidad.json",
+      "temas": [
+        "Accesibilidad e inclusión digital"
+      ],
+      "ficticio": true,
+      "jurisdiccion": "México",
+      "uso": "práctica",
+      "dimensionamiento": {
+        "decisiones": 8,
+        "variables_estado": 3,
+        "eventos_condicionados": 2,
+        "desenlaces": 3
+      },
+      "fuente": [
+        {
+          "doc": "T-33",
+          "seccion": "demo/scenario-accesibilidad.json"
+        }
+      ]
+    },
+    {
+      "id": "DOC-MAN",
+      "tipo": "Documento",
+      "nombre": "Manual de usuario de Nukyro",
+      "archivo": "../Manual_de_Usuario_Nukyro_v1.0.docx",
+      "version": "1.0",
+      "estado": "reemplazado",
+      "sha256": "4725bb05b8c0eeb027cf4a1c019f8b07f805850e19021ba33dab89d89b59986a",
+      "fuente": []
+    },
+    {
+      "id": "DOC-MAN11",
+      "tipo": "Documento",
+      "nombre": "Manual de usuario de Nukyro",
+      "archivo": "../Manual_de_Usuario_Nukyro_v1.1.docx",
+      "version": "1.1",
+      "estado": "vigente",
+      "sha256": "bd1044b07157fb01d27a6f227c74cf2954f790b24b4b66e4797ae792b6ea1a53",
+      "fuente": [
+        {
+          "doc": "DOC-MAN",
+          "seccion": "v1.0"
+        },
+        {
+          "doc": "T-33",
+          "seccion": "elección de caso"
         }
       ]
     }
@@ -14130,6 +14388,116 @@
       "origen": "D-53",
       "relacion": "depende_de",
       "destino": "D-52"
+    },
+    {
+      "origen": "ESC-LICENCIAS",
+      "relacion": "cita",
+      "destino": "REF-12"
+    },
+    {
+      "origen": "ESC-LICENCIAS",
+      "relacion": "cita",
+      "destino": "REF-16"
+    },
+    {
+      "origen": "CA-05",
+      "relacion": "incluye",
+      "destino": "ESC-LICENCIAS"
+    },
+    {
+      "origen": "T-33",
+      "relacion": "produce",
+      "destino": "ESC-LICENCIAS"
+    },
+    {
+      "origen": "ESC-EQUIDAD",
+      "relacion": "cita",
+      "destino": "REF-12"
+    },
+    {
+      "origen": "ESC-EQUIDAD",
+      "relacion": "cita",
+      "destino": "REF-17"
+    },
+    {
+      "origen": "CA-05",
+      "relacion": "incluye",
+      "destino": "ESC-EQUIDAD"
+    },
+    {
+      "origen": "T-33",
+      "relacion": "produce",
+      "destino": "ESC-EQUIDAD"
+    },
+    {
+      "origen": "ESC-INCIDENTES",
+      "relacion": "cita",
+      "destino": "REF-12"
+    },
+    {
+      "origen": "ESC-INCIDENTES",
+      "relacion": "cita",
+      "destino": "REF-18"
+    },
+    {
+      "origen": "CA-05",
+      "relacion": "incluye",
+      "destino": "ESC-INCIDENTES"
+    },
+    {
+      "origen": "T-33",
+      "relacion": "produce",
+      "destino": "ESC-INCIDENTES"
+    },
+    {
+      "origen": "ESC-ACCESIBILIDAD",
+      "relacion": "cita",
+      "destino": "REF-12"
+    },
+    {
+      "origen": "ESC-ACCESIBILIDAD",
+      "relacion": "cita",
+      "destino": "REF-10"
+    },
+    {
+      "origen": "CA-05",
+      "relacion": "incluye",
+      "destino": "ESC-ACCESIBILIDAD"
+    },
+    {
+      "origen": "T-33",
+      "relacion": "produce",
+      "destino": "ESC-ACCESIBILIDAD"
+    },
+    {
+      "origen": "D-54",
+      "relacion": "modifica",
+      "destino": "OR-04"
+    },
+    {
+      "origen": "D-54",
+      "relacion": "modifica",
+      "destino": "DEC-VOLUMEN"
+    },
+    {
+      "origen": "D-54",
+      "relacion": "declara",
+      "destino": "CA-05"
+    },
+    {
+      "origen": "T-33",
+      "relacion": "implementa",
+      "destino": "OR-04"
+    },
+    {
+      "origen": "T-33",
+      "relacion": "pertenece_a",
+      "destino": "E9"
+    },
+    {
+      "origen": "DOC-MAN11",
+      "relacion": "reemplaza",
+      "destino": "DOC-MAN"
     }
   ],
   "conflictos": [

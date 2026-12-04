@@ -1,0 +1,1279 @@
+{
+  "key": "DEMO-PORTAL-ACCESIBLE",
+  "title": "DEMOSTRACIÓN: Un portal que todas las personas puedan usar",
+  "introduction": "Formas parte de un equipo que prepara un portal municipal ficticio para reservar talleres en México. Personas que usan lector de pantalla, teclado o conexión limitada descubren que no todas pueden completar la reserva. Debes priorizar las correcciones antes de abrir.",
+  "objectives": [
+    {
+      "key": "access",
+      "description": "Reconocer barreras de teclado, etiquetas, contraste y mensajes."
+    },
+    {
+      "key": "coverage",
+      "description": "Combinar pruebas automáticas, manuales y con personas usuarias."
+    },
+    {
+      "key": "delivery",
+      "description": "Priorizar correcciones y ofrecer alternativas dignas durante la entrega."
+    }
+  ],
+  "variables": [
+    {
+      "key": "access",
+      "label": "Acceso independiente al trámite",
+      "initial": 5,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "key": "coverage",
+      "label": "Cobertura de las pruebas",
+      "initial": 5,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "key": "delivery",
+      "label": "Continuidad del servicio",
+      "initial": 5,
+      "min": 0,
+      "max": 10
+    }
+  ],
+  "references": [
+    {
+      "key": "ref_acm",
+      "category": "professional",
+      "title": "Código de Ética y Conducta Profesional de ACM",
+      "source": "Association for Computing Machinery",
+      "url": "https://www.acm.org/binaries/content/assets/about/codigo-de-etica-y-conducta-profesional-de-acm.pdf",
+      "section": "1.2, 1.4 y 2.1",
+      "version_label": "2018",
+      "jurisdiction": "México (contexto educativo del caso)",
+      "consulted_on": "2026-12-04"
+    },
+    {
+      "key": "ref_guide",
+      "category": "normative",
+      "title": "Web Content Accessibility Guidelines",
+      "source": "World Wide Web Consortium. Pauta técnica de accesibilidad web.",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "section": "1.3.1, 1.4.1, 1.4.3, 2.1.1, 2.1.2, 2.4.7, 3.3.1 y 4.1.3",
+      "version_label": "2.2 (2024)",
+      "jurisdiction": "México (contexto educativo del caso)",
+      "consulted_on": "2026-12-04"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "intro",
+      "type": "intro",
+      "title": "DEMOSTRACIÓN: Un portal que todas las personas puedan usar",
+      "body": "Formas parte de un equipo que prepara un portal municipal ficticio para reservar talleres en México. Personas que usan lector de pantalla, teclado o conexión limitada descubren que no todas pueden completar la reserva. Debes priorizar las correcciones antes de abrir.",
+      "next": "D1"
+    },
+    {
+      "key": "D1",
+      "type": "decision",
+      "phase": "requirements",
+      "next": "D2",
+      "title": "Definir cómo se mide el acceso",
+      "body": "El contrato interno solo pide que la reserva se pueda completar con un teléfono reciente. El equipo recibe comentarios sobre otras formas de uso.",
+      "objective": "access",
+      "affected_parties": "Personas que usan teclado o tecnología de apoyo y responsables del portal",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Criterios observables de acceso permiten probar el mismo trámite con distintas formas de interacción."
+        }
+      ],
+      "options": [
+        {
+          "key": "d1_b",
+          "label": "Añadir criterios de teclado y acordar cómo revisar los demás",
+          "effects": []
+        },
+        {
+          "key": "d1_a",
+          "label": "Incluir recorrido por teclado, lector de pantalla y conexión limitada en los criterios",
+          "effects": [
+            {
+              "variable_key": "access",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d1_c",
+          "label": "Conservar solo el criterio de teléfono reciente para cumplir el plazo",
+          "effects": [
+            {
+              "variable_key": "access",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r1_b",
+          "label": "Una versión móvil garantiza el acceso por teclado y lector de pantalla.",
+          "correct": false
+        },
+        {
+          "key": "r1_a",
+          "label": "La capacidad de reservar depende de más de un dispositivo o forma de interacción.",
+          "correct": true
+        },
+        {
+          "key": "r1_c",
+          "label": "Definir recorridos verificables permite evaluar barreras reales.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D2",
+      "type": "decision",
+      "phase": "design",
+      "next": "D3",
+      "title": "Elegir formato para horarios",
+      "body": "El calendario de talleres se entrega como imagen con texto pequeño. Hay cupos que cambian varias veces al día.",
+      "objective": "access",
+      "affected_parties": "Personas con baja visión, lector de pantalla o conexión lenta",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "El formato debe comunicar horarios y cupos en las herramientas disponibles para cada persona. Separar dos fuentes aumenta el trabajo de actualización."
+        }
+      ],
+      "options": [
+        {
+          "key": "d2_c",
+          "label": "Aumentar la resolución de la imagen y mantenerla como única fuente",
+          "effects": [
+            {
+              "variable_key": "access",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d2_b",
+          "label": "Agregar una lista textual provisional con responsables de actualizarla",
+          "effects": []
+        },
+        {
+          "key": "d2_a",
+          "label": "Ofrecer los horarios como texto estructurado y actualizado",
+          "effects": [
+            {
+              "variable_key": "access",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r2_c",
+          "label": "Una alternativa provisional necesita actualizaciones para ser equivalente.",
+          "correct": true
+        },
+        {
+          "key": "r2_b",
+          "label": "Una imagen más nítida garantiza que la información se pueda recorrer.",
+          "correct": false
+        },
+        {
+          "key": "r2_a",
+          "label": "El texto estructurado puede leerse y actualizarse junto con los cupos.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D3",
+      "type": "decision",
+      "phase": "design",
+      "next": "D4",
+      "title": "Operar el selector de talleres",
+      "body": "El selector se cierra al pulsar una opción con el ratón. Quien usa teclado pierde el foco y queda atrapado en el componente.",
+      "objective": "access",
+      "affected_parties": "Personas que navegan con teclado o dispositivos de apoyo",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "La prueba debe cubrir abrir, elegir, cerrar y continuar desde una posición coherente del foco."
+        }
+      ],
+      "options": [
+        {
+          "key": "d3_a",
+          "label": "Usar un control con teclado y comprobar el foco al abrirlo y cerrarlo",
+          "effects": [
+            {
+              "variable_key": "access",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d3_c",
+          "label": "Ocultar el indicador de foco para conservar el diseño",
+          "effects": [
+            {
+              "variable_key": "access",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d3_b",
+          "label": "Mantener un listado alternativo enlazado mientras se corrige el selector",
+          "effects": []
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r3_a",
+          "label": "El foco indica dónde se ejecutará la próxima acción del teclado.",
+          "correct": true
+        },
+        {
+          "key": "r3_b",
+          "label": "Si el contenido se ve con el ratón, funcionará igual con teclado.",
+          "correct": false
+        },
+        {
+          "key": "r3_c",
+          "label": "Un listado alternativo debe permitir completar la misma tarea.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D4",
+      "type": "decision",
+      "phase": "development",
+      "next": "D5",
+      "title": "Guiar la corrección de errores",
+      "body": "El formulario marca con borde rojo los campos incorrectos y devuelve el foco al inicio de la página sin identificar el problema.",
+      "objective": "delivery",
+      "affected_parties": "Personas con daltonismo, baja visión o lector de pantalla",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Los mensajes junto al campo y un foco predecible facilitan recuperarse de un error."
+        }
+      ],
+      "options": [
+        {
+          "key": "d4_c",
+          "label": "Cambiar el rojo a un tono más saturado como único ajuste",
+          "effects": [
+            {
+              "variable_key": "delivery",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d4_a",
+          "label": "Dar mensajes asociados a los campos y ubicar el foco donde pueda corregirse",
+          "effects": [
+            {
+              "variable_key": "delivery",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d4_b",
+          "label": "Agregar un resumen textual general y corregir después cada asociación",
+          "effects": []
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r4_b",
+          "label": "Todos los lectores de pantalla interpretan el borde de color.",
+          "correct": false
+        },
+        {
+          "key": "r4_c",
+          "label": "Un mensaje general mejora el aviso, aunque obliga a buscar el campo.",
+          "correct": true
+        },
+        {
+          "key": "r4_a",
+          "label": "Describir el error permite identificar el campo y saber cómo corregirlo.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D5",
+      "type": "decision",
+      "phase": "development",
+      "next": "D6",
+      "title": "Confirmar sin depender del color",
+      "body": "La pantalla de confirmación distingue reservas activas y rechazadas con indicadores verde y rojo, pero sin texto equivalente.",
+      "objective": "access",
+      "affected_parties": "Personas que no distinguen los colores y personal de atención",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Un texto explícito acompaña el estado y puede leerse con distintas herramientas. Los iconos requieren una etiqueta comprensible."
+        }
+      ],
+      "options": [
+        {
+          "key": "d5_b",
+          "label": "Agregar iconos distintos y preparar revisión con lectores de pantalla",
+          "effects": []
+        },
+        {
+          "key": "d5_c",
+          "label": "Usar colores más intensos sin texto ni símbolos",
+          "effects": [
+            {
+              "variable_key": "access",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d5_a",
+          "label": "Agregar estados en texto y verificar contraste de los elementos",
+          "effects": [
+            {
+              "variable_key": "access",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r5_c",
+          "label": "El contraste y el significado de un estado se comprueban por separado.",
+          "correct": true
+        },
+        {
+          "key": "r5_a",
+          "label": "Los estados necesitan una señal comprensible además del color.",
+          "correct": true
+        },
+        {
+          "key": "r5_b",
+          "label": "Con mayor saturación todos pueden identificar el estado.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "D6",
+      "type": "decision",
+      "phase": "testing",
+      "next": "D7",
+      "title": "Comprobar una reserva completa",
+      "body": "La herramienta automática encontró algunos avisos y el equipo corrigió los primeros. La apertura depende de la prueba final.",
+      "objective": "coverage",
+      "affected_parties": "Personas usuarias con distintas formas de interacción y equipo de pruebas",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "Combinar métodos detecta barreras que un solo reporte deja fuera, en especial al completar toda la reserva."
+        }
+      ],
+      "options": [
+        {
+          "key": "d6_a",
+          "label": "Combinar análisis automático con reserva manual por teclado y lector de pantalla",
+          "effects": [
+            {
+              "variable_key": "coverage",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d6_b",
+          "label": "Revisar de manera manual los controles que la herramienta señaló",
+          "effects": []
+        },
+        {
+          "key": "d6_c",
+          "label": "Cerrar las pruebas cuando el reporte automático se vea en verde",
+          "effects": [
+            {
+              "variable_key": "coverage",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r6_a",
+          "label": "Un análisis automático no comprueba toda la experiencia de reserva.",
+          "correct": true
+        },
+        {
+          "key": "r6_c",
+          "label": "Probar principio y fin permite ver cómo interactúan controles y mensajes.",
+          "correct": true
+        },
+        {
+          "key": "r6_b",
+          "label": "Una herramienta sin avisos demuestra conformidad completa.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "D7",
+      "type": "decision",
+      "phase": "delivery",
+      "next": "D8",
+      "title": "Abrir con barreras pendientes",
+      "body": "El portal anuncia fecha de apertura y todavía se detecta una barrera en el registro. Operación propone habilitar un canal temporal.",
+      "objective": "access",
+      "affected_parties": "Personas que podrían perder su cupo y personal de atención",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "La prioridad es que las personas puedan reservar con los mismos plazos y cupos mientras se corrige la barrera."
+        }
+      ],
+      "options": [
+        {
+          "key": "d7_c",
+          "label": "Abrir todo y recomendar que otra persona haga la reserva",
+          "effects": [
+            {
+              "variable_key": "access",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "key": "d7_b",
+          "label": "Limitar la apertura a la parte verificada y vigilar la equivalencia del canal",
+          "effects": []
+        },
+        {
+          "key": "d7_a",
+          "label": "Corregir el bloqueo antes de abrir y garantizar un canal alternativo con el mismo plazo",
+          "effects": [
+            {
+              "variable_key": "access",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r7_c",
+          "label": "Limitar temporalmente el alcance puede evitar que una barrera defina quién llega a tiempo.",
+          "correct": true
+        },
+        {
+          "key": "r7_b",
+          "label": "Pedir ayuda a otra persona mantiene la misma autonomía y privacidad.",
+          "correct": false
+        },
+        {
+          "key": "r7_a",
+          "label": "Un canal alternativo debe conservar plazos y acceso al mismo beneficio.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "D8",
+      "type": "decision",
+      "phase": "incident_response",
+      "next": "OUT_LIMITED",
+      "title": "Responder a una barrera reportada",
+      "body": "Una persona dice que el lector de pantalla no anuncia si la reserva se completó. El equipo va a decidir qué investigar y cómo responder.",
+      "objective": "delivery",
+      "affected_parties": "Persona que reportó y equipo de soporte",
+      "requires_justification": true,
+      "min_correct": 1,
+      "references": [
+        "ref_acm",
+        "ref_guide"
+      ],
+      "feedback": [
+        {
+          "category": "professional",
+          "body": "El reporte orienta una prueba del recorrido real. Responder con una alternativa temporal ayuda mientras se valida la corrección."
+        }
+      ],
+      "options": [
+        {
+          "key": "d8_b",
+          "label": "Ofrecer atención directa y registrar la barrera para la siguiente revisión",
+          "effects": []
+        },
+        {
+          "key": "d8_a",
+          "label": "Reproducir el recorrido, avisar la medida temporal y añadir una prueba de regresión",
+          "effects": [
+            {
+              "variable_key": "delivery",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "d8_c",
+          "label": "Cerrar el reporte porque el sistema muestra un cambio visual",
+          "effects": [
+            {
+              "variable_key": "delivery",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "key": "r8_b",
+          "label": "Un cambio visible se anuncia automáticamente en cualquier herramienta.",
+          "correct": false
+        },
+        {
+          "key": "r8_a",
+          "label": "Revisar la interacción y confirmar su corrección protege futuras reservas.",
+          "correct": true
+        },
+        {
+          "key": "r8_c",
+          "label": "Un mecanismo de reporte ayuda si existe seguimiento y una respuesta utilizable.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "OUT_PAUSE",
+      "type": "outcome",
+      "title": "Reservas suspendidas",
+      "body": "Se detiene la apertura general hasta corregir barreras críticas y comprobar que las reservas se pueden completar."
+    },
+    {
+      "key": "OUT_LIMITED",
+      "type": "outcome",
+      "title": "Portal con alcance limitado",
+      "body": "El municipio habilita una parte revisada del portal y fija plazos para los trámites pendientes."
+    },
+    {
+      "key": "OUT_READY",
+      "type": "outcome",
+      "title": "Reservas accesibles",
+      "body": "El municipio abre la experiencia revisada con condiciones de acceso, pruebas y continuidad verificadas."
+    },
+    {
+      "key": "EV_TESTS",
+      "type": "event",
+      "title": "Pruebas con cobertura baja",
+      "body": "La cobertura disponible después de las pruebas deja dudas sobre cómo se completa la reserva con distintas formas de interacción.",
+      "phase": "testing"
+    },
+    {
+      "key": "EV_RELEASE",
+      "type": "event",
+      "title": "Barreras al preparar la apertura",
+      "body": "El acceso independiente sigue en nivel bajo al decidir la entrega. El municipio necesita una respuesta para las personas afectadas.",
+      "phase": "delivery"
+    }
+  ],
+  "rules": [
+    {
+      "key": "ev_tests",
+      "type": "event",
+      "relation": "causal",
+      "priority": 10,
+      "target": "EV_TESTS",
+      "condition": {
+        "var": "coverage",
+        "op": "lte",
+        "value": 4
+      },
+      "explanation": "Al terminar D6, el indicador de cobertura de las pruebas quedó en 4 o menos.",
+      "from": "D6"
+    },
+    {
+      "key": "ev_release",
+      "type": "event",
+      "relation": "risk",
+      "priority": 10,
+      "target": "EV_RELEASE",
+      "condition": {
+        "var": "access",
+        "op": "lte",
+        "value": 4
+      },
+      "explanation": "Al terminar D7, el indicador de acceso independiente al trámite quedó en 4 o menos. Esto señala un riesgo del caso.",
+      "from": "D7"
+    },
+    {
+      "key": "tr_pause",
+      "type": "transition",
+      "relation": "causal",
+      "priority": 10,
+      "target": "OUT_PAUSE",
+      "condition": {
+        "any": [
+          {
+            "var": "access",
+            "op": "lte",
+            "value": 3
+          },
+          {
+            "all": [
+              {
+                "var": "coverage",
+                "op": "lte",
+                "value": 3
+              },
+              {
+                "var": "delivery",
+                "op": "lte",
+                "value": 4
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "El indicador de acceso independiente al trámite quedó en 3 o menos, o se combinaron cobertura de las pruebas en 3 o menos y continuidad del servicio en 4 o menos.",
+      "from": "D8"
+    },
+    {
+      "key": "tr_ready",
+      "type": "transition",
+      "relation": "causal",
+      "priority": 20,
+      "target": "OUT_READY",
+      "condition": {
+        "all": [
+          {
+            "var": "access",
+            "op": "gte",
+            "value": 7
+          },
+          {
+            "var": "coverage",
+            "op": "gte",
+            "value": 7
+          },
+          {
+            "var": "delivery",
+            "op": "gte",
+            "value": 7
+          }
+        ]
+      },
+      "explanation": "Los tres indicadores terminaron en 7 o más.",
+      "from": "D8"
+    }
+  ],
+  "question_sets": {
+    "pretest": [
+      {
+        "key": "pretest1",
+        "topic": "inclusión",
+        "objective": "access",
+        "assesses": "D1",
+        "prompt": "¿Qué criterio comprueba acceso a una reserva por teclado?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Confirmar que haya teclado conectado a la computadora.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Completar cada paso, revisar el foco y salir de cada control.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Medir solo el tamaño de la pantalla en que se abre.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "pretest2",
+        "topic": "accesibilidad digital",
+        "objective": "access",
+        "assesses": "D2",
+        "prompt": "¿Cómo publicarías una tabla de horarios para que se pueda recorrer con lector de pantalla?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Como imagen ampliada sin contenido equivalente.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Como un fondo con mejor definición de color.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Como texto estructurado con encabezados y datos actualizados.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "pretest3",
+        "topic": "inclusión",
+        "objective": "delivery",
+        "assesses": "D4",
+        "prompt": "¿Qué hace útil un aviso de error de formulario?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Identificar el campo y explicar cómo corregirlo.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Mostrar un borde de advertencia en todos los campos.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Volver al inicio sin indicar dónde ocurrió.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "pretest4",
+        "topic": "accesibilidad digital",
+        "objective": "access",
+        "assesses": "D5",
+        "prompt": "¿Cómo se presenta un estado sin depender del color?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Con dos tonos más saturados de la misma familia.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Con una animación distinta para cada estado, sin etiquetas.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Con una etiqueta de texto que indique el estado.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "pretest5",
+        "topic": "inclusión",
+        "objective": "coverage",
+        "assesses": "D6",
+        "prompt": "¿Qué hace falta además de un análisis automático?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Probar manualmente tareas completas con formas de interacción relevantes.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Repetir el mismo análisis con una cuenta distinta.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Revisar capturas de la página sin operar los controles.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "pretest6",
+        "topic": "accesibilidad digital",
+        "objective": "access",
+        "assesses": "D7",
+        "prompt": "¿Qué característica conserva oportunidades en un canal alternativo temporal?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Abre después del cierre de la reserva en línea.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Ofrece la misma posibilidad de reservar en los mismos plazos.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Permite preguntar por cupos sin confirmar una reserva.",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "posttest": [
+      {
+        "key": "posttest1",
+        "topic": "inclusión",
+        "objective": "access",
+        "assesses": "D3",
+        "prompt": "En el selector del caso, ¿cómo se comprueba que ya no hay un bloqueo por teclado?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Se abre, se elige y se cierra solo con teclado, siguiendo el foco.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Se hace una captura después de hacer clic en una opción.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Se verifica que el nombre del primer taller sea visible.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "posttest2",
+        "topic": "accesibilidad digital",
+        "objective": "access",
+        "assesses": "D2",
+        "prompt": "¿Qué cambio facilita consultar horarios y cupos con distintos medios?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Cambiar el tipo de archivo de la imagen y ampliar su resolución.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Conservar solo el horario de una de las sesiones en texto.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Convertirlos en contenido estructurado que se actualiza junto al registro.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "posttest3",
+        "topic": "inclusión",
+        "objective": "delivery",
+        "assesses": "D4",
+        "prompt": "Si la validación devuelve un error, ¿qué guía a la corrección?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Un borde más grueso sin explicación del problema.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Un mensaje vinculado al campo con instrucciones y foco verificable.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Una notificación genérica que desaparece antes de leerla.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "posttest4",
+        "topic": "accesibilidad digital",
+        "objective": "access",
+        "assesses": "D5",
+        "prompt": "¿Cómo distingues una reserva rechazada sin ver el color?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Por el orden de los colores en el manual del portal.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Por el texto del estado y una presentación que pueda percibirse.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Por una sombra distinta que acompaña al indicador.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "posttest5",
+        "topic": "inclusión",
+        "objective": "coverage",
+        "assesses": "D6",
+        "prompt": "¿Por qué se probó la reserva completa con tecnologías de apoyo?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Para demostrar que los reportes automáticos ya no tienen utilidad.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Para sustituir las pruebas de los mensajes de error.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Para encontrar barreras de interacción que un reporte automático puede omitir.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "posttest6",
+        "topic": "accesibilidad digital",
+        "objective": "access",
+        "assesses": "D7",
+        "prompt": "¿Qué debía conservar el canal temporal mientras seguía el bloqueo?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Los mismos plazos y una oportunidad equivalente de obtener un cupo.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "El mismo nombre del portal aunque tuviera cupos distintos.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Un horario posterior reservado para resolver dudas.",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "transfer": [
+      {
+        "key": "transfer1",
+        "topic": "inclusión",
+        "objective": "access",
+        "assesses": "D2",
+        "prompt": "Una cooperativa publica avisos de préstamos como carteles en imagen. ¿Cómo hace accesible el contenido?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Cambia los carteles a un formato de imagen distinto.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Añade una animación para llamar la atención sobre la imagen.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Publica información equivalente como texto estructurado y actualizado.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "transfer2",
+        "topic": "accesibilidad digital",
+        "objective": "access",
+        "assesses": "D3",
+        "prompt": "Un formulario para una biblioteca usa un menú que atrapa el foco. ¿Qué verifica la corrección?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Que el teclado permita entrar, elegir, salir y seguir el recorrido.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Que el ratón pueda seleccionar todos los elementos.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Que el menú quepa en la pantalla más grande.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "transfer3",
+        "topic": "inclusión",
+        "objective": "delivery",
+        "assesses": "D4",
+        "prompt": "Un portal de pagos señala errores por color y no explica dónde corregir. ¿Qué cambio ayuda?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Intensificar el color y reducir el tiempo del mensaje.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Asociar mensajes comprensibles a los campos y hacer disponible el aviso.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "Volver a cargar la página y borrar los datos introducidos.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "transfer4",
+        "topic": "accesibilidad digital",
+        "objective": "coverage",
+        "assesses": "D6",
+        "prompt": "Un centro comunitario obtuvo cero avisos automáticos. ¿Qué prueba sigue siendo necesaria?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Completar una tarea real por teclado y con tecnologías de apoyo relevantes.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "Repetir el análisis automático cambiando de resolución.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Confirmar que el primer elemento de cada pantalla es una imagen.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "transfer5",
+        "topic": "inclusión",
+        "objective": "delivery",
+        "assesses": "D8",
+        "prompt": "Un servicio mantiene un trámite bloqueado para algunas personas. ¿Cómo reduce el daño durante la corrección?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Pide que el trámite se complete después de que se cierren las solicitudes.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Abre un canal que responde dudas pero no admite solicitudes.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Ofrece un canal equivalente y comprueba que las dos vías mantengan la misma oportunidad.",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "causal": [
+      {
+        "key": "causal1",
+        "topic": "inclusión",
+        "objective": "coverage",
+        "requires": "EV_TESTS",
+        "prompt": "¿Qué condición activó el aviso al terminar las pruebas?",
+        "options": [
+          {
+            "key": "a",
+            "label": "El indicador de cobertura de las pruebas ya era de 4 o menos al inicio de la partida.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "El indicador de cobertura de las pruebas quedó en 4 o menos al terminar D6.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "El indicador de cobertura de las pruebas quedó en 7 o más al terminar D6.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "causal2",
+        "topic": "accesibilidad digital",
+        "objective": "access",
+        "requires": "EV_RELEASE",
+        "prompt": "¿Qué dato de tu recorrido explica que apareciera el aviso de riesgo antes de cerrar el caso?",
+        "options": [
+          {
+            "key": "a",
+            "label": "El indicador de acceso independiente al trámite quedó en 7 o más al terminar D7.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "El indicador de acceso independiente al trámite quedó en 4 o menos al terminar D7.",
+            "correct": true
+          },
+          {
+            "key": "c",
+            "label": "El indicador de acceso independiente al trámite empezó en 4 o menos.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "causal3",
+        "topic": "inclusión",
+        "objective": "access",
+        "requires": "OUT_PAUSE",
+        "prompt": "¿Qué combinación de condiciones explica que tu recorrido terminara con una pausa?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Los tres indicadores quedaron en 7 o más.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "Al menos un indicador quedó debajo de 7 y no se cumplió ninguna condición de pausa.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "El indicador de acceso independiente al trámite quedó en 3 o menos, o los de cobertura de las pruebas y continuidad del servicio quedaron en 3 y 4 o menos, respectivamente.",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "key": "causal4",
+        "topic": "accesibilidad digital",
+        "objective": "delivery",
+        "requires": "OUT_LIMITED",
+        "prompt": "¿Qué describe el estado que llevó a tu desenlace intermedio?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Al menos un indicador quedó debajo de 7 y no se cumplió ninguna condición de pausa.",
+            "correct": true
+          },
+          {
+            "key": "b",
+            "label": "El indicador de acceso independiente al trámite quedó en 3 o menos, o los de cobertura de las pruebas y continuidad del servicio quedaron en 3 y 4 o menos, respectivamente.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Los tres indicadores quedaron en 7 o más.",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "key": "causal5",
+        "topic": "inclusión",
+        "objective": "delivery",
+        "requires": "OUT_READY",
+        "prompt": "¿Qué explica el desenlace favorable que alcanzaste?",
+        "options": [
+          {
+            "key": "a",
+            "label": "Al menos un indicador quedó debajo de 7 y no se cumplió ninguna condición de pausa.",
+            "correct": false
+          },
+          {
+            "key": "b",
+            "label": "El indicador de acceso independiente al trámite quedó en 3 o menos, o los de cobertura de las pruebas y continuidad del servicio quedaron en 3 y 4 o menos, respectivamente.",
+            "correct": false
+          },
+          {
+            "key": "c",
+            "label": "Los tres indicadores quedaron en 7 o más.",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  }
+}

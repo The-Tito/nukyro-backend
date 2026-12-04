@@ -28,7 +28,7 @@ def published_scenarios(conn: Connection):
     return (
         conn.execute(
             text(
-                "SELECT sc.key, v.title, v.version_number FROM nukyro.scenarios sc "
+                "SELECT sc.key, v.title, v.version_number, v.introduction FROM nukyro.scenarios sc "
                 "JOIN nukyro.scenario_versions v "
                 "ON v.scenario_id = sc.id AND v.status = 'published' "
                 "ORDER BY sc.key"

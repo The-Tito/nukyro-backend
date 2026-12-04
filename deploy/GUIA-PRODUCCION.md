@@ -51,6 +51,19 @@ del frontend con lo desplegado y, si alguno cambió, construye y levanta. Lo que
 Para pausarlo, comentar la línea `vigilar` de `/etc/cron.d/nukyro` en el servidor. Se restaura en el
 siguiente despliegue.
 
+### Publicar las prácticas
+
+Comprueba que la versión de `dev` con el selector ya atiende tráfico y entra a Becas con un único caso publicado. Después ejecuta:
+
+```bash
+deploy/desplegar respaldo
+PYTHONPATH=src uv run --frozen python deploy/publicar_practicas.py
+PYTHONPATH=src uv run --frozen python deploy/publicar_practicas.py --publicar
+uv run --frozen python deploy/comprobar.py
+```
+
+La primera carga conserva borradores validados. La segunda verifica que el contenido coincida con los archivos y publica los borradores uno por uno. Si alguno ya está publicado con el mismo contenido, la operación sigue con los pendientes. El verificador recorre Becas y llega a la primera decisión de cada práctica con cuenta y sin cuenta. Quienes participen en el piloto deben empezar por Becas (RN-18, D-54).
+
 ## 3. Revertir
 
 - **Código:** `deploy/desplegar actualizar <etiqueta-anterior> <commit-anterior-del-frontend>`.

@@ -11,7 +11,8 @@
     "tests/blackbox/test_entry.py::test_rf001_sin_cookie_es_401",
     "tests/integration/test_entry.py::test_rf001_la_sesion_nace_con_variables_y_primer_paso",
     "tests/integration/test_entry.py::test_rf001_los_rechazos_de_sesion_no_escriben",
-    "tests/integration/test_entry.py::test_rf001_sin_cookie_no_se_escribe"
+    "tests/integration/test_entry.py::test_rf001_sin_cookie_no_se_escribe",
+    "tests/integration/test_practice_cases.py::test_practice_cases_can_be_published_and_played"
    ]
   },
   "RF-002": {
@@ -27,7 +28,8 @@
     "tests/blackbox/test_entry.py::test_rf003_la_sesion_devuelve_escenario_y_version_publicada",
     "tests/blackbox/test_entry.py::test_rf003_un_version_id_enviado_se_rechaza_422",
     "tests/integration/test_entry.py::test_rf003_borrador_o_retirada_no_inician",
-    "tests/integration/test_entry.py::test_rf003_la_sesion_conserva_su_version_al_retirarla"
+    "tests/integration/test_entry.py::test_rf003_la_sesion_conserva_su_version_al_retirarla",
+    "tests/integration/test_practice_cases.py::test_practice_cases_can_be_published_and_played"
    ]
   },
   "RF-004": {
@@ -438,7 +440,8 @@
     "tests/integration/test_assessment.py::test_rf058_el_recorrido_b_ofrece_su_desenlace_y_no_el_evento_que_no_ocurrio",
     "tests/unit/test_assessment.py::test_rf058_causal_solo_si_el_nodo_esta_en_el_recorrido_o_es_destino_de_un_evento",
     "tests/unit/test_demo_scenario.py::test_evaluaciones_equivalentes_y_una_sola_correcta",
-    "tests/unit/test_demo_truth.py::test_toda_ruta_posible_recibe_al_menos_una_pregunta_causal"
+    "tests/unit/test_demo_truth.py::test_toda_ruta_posible_recibe_al_menos_una_pregunta_causal",
+    "tests/integration/test_practice_cases.py::test_practice_cases_can_be_published_and_played"
    ],
    "nota": "La API está probada; la pantalla depende del frontend (A-01)."
   },
@@ -514,7 +517,8 @@
    "pruebas": [
     "tests/integration/test_admin.py::test_solo_se_publica_si_supera_rf066_y_una_publicada_o_retirada_no_se_edita",
     "tests/integration/test_demo_seed.py::test_la_demo_sembrada_por_compose_cumple_conteos_y_rf_066",
-    "tests/unit/test_demo_scenario.py::test_pasa_validate_de_rf_066"
+    "tests/unit/test_demo_scenario.py::test_pasa_validate_de_rf_066",
+    "tests/integration/test_practice_cases.py::test_practice_cases_can_be_published_and_played"
    ]
   },
   "RF-067": {
@@ -658,7 +662,8 @@
    "estado": "interfaz_pendiente",
    "pruebas": [
     "tests/integration/test_admin.py::test_el_documento_exportado_se_puede_reemplazar_y_copiar_sin_perder_datos",
-    "tests/integration/test_admin.py::test_reemplazo_invalido_revierte_el_contenido_y_la_bitacora"
+    "tests/integration/test_admin.py::test_reemplazo_invalido_revierte_el_contenido_y_la_bitacora",
+    "tests/integration/test_practice_cases.py::test_practice_cases_can_be_published_and_played"
    ],
    "nota": "La API está probada; la pantalla depende del frontend (A-01)."
   },
@@ -666,7 +671,8 @@
    "estado": "interfaz_pendiente",
    "pruebas": [
     "tests/blackbox/test_admin.py::test_escenario_creado_solo_por_api_conserva_la_version_de_una_sesion_en_curso",
-    "tests/integration/test_admin.py::test_solo_se_publica_si_supera_rf066_y_una_publicada_o_retirada_no_se_edita"
+    "tests/integration/test_admin.py::test_solo_se_publica_si_supera_rf066_y_una_publicada_o_retirada_no_se_edita",
+    "tests/integration/test_practice_cases.py::test_practice_cases_can_be_published_and_played"
    ],
    "nota": "La API está probada; la pantalla depende del frontend (A-01)."
   },
@@ -674,7 +680,8 @@
    "estado": "interfaz_pendiente",
    "pruebas": [
     "tests/integration/test_admin.py::test_creacion_concurrente_de_borrador_respeta_rn16",
-    "tests/integration/test_admin.py::test_el_documento_exportado_se_puede_reemplazar_y_copiar_sin_perder_datos"
+    "tests/integration/test_admin.py::test_el_documento_exportado_se_puede_reemplazar_y_copiar_sin_perder_datos",
+    "tests/integration/test_practice_cases.py::test_practice_cases_can_be_published_and_played"
    ],
    "nota": "La API está probada; la pantalla depende del frontend (A-01)."
   },

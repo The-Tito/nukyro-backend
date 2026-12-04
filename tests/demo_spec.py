@@ -10,8 +10,9 @@ DECISIONS = [n for n in SPEC["nodes"] if n["type"] == "decision"]
 SETS = SPEC["question_sets"]
 
 
-def rows() -> dict:
+def rows(spec=SPEC) -> dict:
     """Filas con la forma de la base: sirven al validador (RF-066) y al motor."""
+    decisions = [node for node in spec["nodes"] if node["type"] == "decision"]
     return {
         "nodes": [
             {
@@ -19,19 +20,19 @@ def rows() -> dict:
                 "requires_justification": n.get("requires_justification", False),
                 "min_correct": n.get("min_correct", 1), "default_next": n.get("next"),
             }
-            for n in SPEC["nodes"]
+            for n in spec["nodes"]
         ],
         "variables": [
             {"key": v["key"], "initial_value": v["initial"], "min_value": v["min"], "max_value": v["max"]}
-            for v in SPEC["variables"]
+            for v in spec["variables"]
         ],
         "options": [
             {"key": o["key"], "node_key": n["key"], "effects": o["effects"], "next_key": o.get("next")}
-            for n in DECISIONS for o in n["options"]
+            for n in decisions for o in n["options"]
         ],
         "reasons": [
             {"key": r["key"], "node_key": n["key"], "is_correct": r["correct"]}
-            for n in DECISIONS for r in n.get("reasons", [])
+            for n in decisions for r in n.get("reasons", [])
         ],
         "rules": [
             {
@@ -39,14 +40,14 @@ def rows() -> dict:
                 "target_key": r["target"], "priority": r["priority"], "relation_type": r["relation"],
                 "explanation": r["explanation"],
             }
-            for r in SPEC["rules"]
+            for r in spec["rules"]
         ],
-        "objectives": [o["key"] for o in SPEC["objectives"]],
+        "objectives": [o["key"] for o in spec["objectives"]],
         "question_sets": [
             {"set_type": t, "questions": [
                 {"key": q["key"], "correct": sum(o["correct"] for o in q["options"])} for q in qs
             ]}
-            for t, qs in SETS.items()
+            for t, qs in spec["question_sets"].items()
         ],
     }  # fmt: skip
 
