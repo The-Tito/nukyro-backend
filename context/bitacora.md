@@ -404,3 +404,8 @@ Lo más reciente va al final. Formato de cada entrada:
 - **F2 (frontend PR #26, `a709832`):** el recorrido muestra en cada decisión el alcance de la retroalimentación y las referencias. Las leyes van limitadas a su jurisdicción (RF-048). Las consecuencias se etiquetan como causales o de riesgo (RF-041) en el resumen y en el recorrido.
 - **Hallazgos:** dos e2e fallan también en `dev` sin estos cambios, así que no los causó F2. Son `session.spec.ts` «register, sign out and sign in again» e `instructions.spec.ts` «shows the notice in force»; este último solo falla en la suite completa con `next dev`. Pasan a F5.
 - **Evidencia:** Vitest 344 de 344 y e2e 115 de 117, con 2 omitidas. KG v1.60.0, validado con `python3 context/validar_kg.py`.
+
+## 2026-12-04 · Plan de pruebas, accesibilidad AA y README presentables
+- **Plan de pruebas (frontend PR #28):** regresión, auditoría WCAG 2.2 AA y protocolo con personas sordas en `docs/testing/plan-pruebas-demo.md` del frontend. 0 violaciones AA en 26 vistas y estados y en producción. Se corrigió la caja desplazable del aviso en móvil (WCAG 2.1.1); comprobado en producción tras el despliegue automático.
+- **README (frontend PR #29 y este cambio):** índice, insignias, diagrama de arquitectura, modelo de datos y tabla de ADR en el backend; capturas del recorrido en el frontend, tomadas con DEMO-BECAS contra el backend en Docker, sin datos de producción ni personales.
+- **Pendiente:** ensayo completo en producción y sesión con personas sordas (D-6 y D-7 del plan). El README del backend solo aparece en la portada de GitHub cuando llegue a `main` con un release.
