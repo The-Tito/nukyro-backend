@@ -18,3 +18,4 @@
 | GPT-6 | Identificador exacto de la sesión no registrado | Codex, sesión principal | 2026-11-28 | Implementación y auditoría del acceso y contenido administrativos (T-23, T-24) |
 | Claude Opus 5.5 | claude-opus-5-5 | Claude Code, sesión principal (D-33) | 2026-11-29 | Investigación legal de plazos ARCO, implementación y auditoría de T-25 y cierre de E7 |
 | Claude Opus 5.5 | claude-opus-5-5 | Claude Code, sesión principal (D-33) | 2026-11-29 | Plan, aceptación y operación local del backend (E8) |
+| Claude Opus 5.5 | claude-opus-5-5 | Claude Code, sesión principal (D-33) | 2026-11-29 | Despliegue en AWS (E9), despliegue automático e implementación del frontend (F1 y F2, D-53) |

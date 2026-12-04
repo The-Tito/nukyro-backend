@@ -396,3 +396,17 @@ Lo más reciente va al final. Formato de cada entrada:
 ## 2026-11-29 · D-52 y hotfix 1.2.1
 - **D-52 (v1.2.0):** despliegue automático con `servidor.sh vigilar` cada 2 minutos. PR #39 y #40 fusionados por el asistente a pedido del usuario. Cron activo en el servidor.
 - **Hallazgo:** el frontend agregó un BFF con rutas `/api/session`, `/api/notice` y `/api/my-data`, y variables propias. En producción Caddy las mandaba a la API (404) y el contenedor no tenía `BACKEND_URL`. Hotfix 1.2.1: solo `/api/v1/*` va a la API y la interfaz recibe su configuración. Su proveedor de Cognito sigue pendiente en el frontend. KG v1.58.0.
+
+## 2026-11-29 · Frontend F1 y F2, hotfix 1.2.2
+- **D-53:** el usuario y el asistente terminan el frontend (plan F1 a F5). El asistente fusiona los PR a `dev` cuando pasan lint, typecheck, Vitest, e2e y build.
+- **F1, Cognito (frontend PR #25, `a35fbfe`):** el BFF llama a la API JSON de Cognito con `fetch` (`USER_PASSWORD_AUTH` y `REFRESH_TOKEN_AUTH`). Agrega confirmación del registro por código, recuperación de contraseña y renovación en `src/proxy.ts`. La política del pool (10 caracteres, mayúscula, minúscula y número) se mantiene y la interfaz valida lo mismo.
+- **Hotfix 1.2.2 (PR #43 y #44):** la interfaz recibe `COGNITO_REGION` y `COGNITO_CLIENT_ID`. En producción, un usuario temporal del pool inició sesión con dos cookies httpOnly y luego se borró. Con la contraseña mala, el mensaje no revela si la cuenta existe.
+- **F2 (frontend PR #26, `a709832`):** el recorrido muestra en cada decisión el alcance de la retroalimentación y las referencias. Las leyes van limitadas a su jurisdicción (RF-048). Las consecuencias se etiquetan como causales o de riesgo (RF-041) en el resumen y en el recorrido.
+- **Hallazgos:** dos e2e fallan también en `dev` sin estos cambios, así que no los causó F2. Son `session.spec.ts` «register, sign out and sign in again» e `instructions.spec.ts` «shows the notice in force»; este último solo falla en la suite completa con `next dev`. Pasan a F5.
+- **Evidencia:** Vitest 344 de 344 y e2e 115 de 117, con 2 omitidas. KG v1.60.0, validado con `python3 context/validar_kg.py`.
+
+## 2026-12-04 · Plan de pruebas, accesibilidad AA y README presentables
+- **Plan de pruebas (frontend PR #28):** regresión, auditoría WCAG 2.2 AA y protocolo con personas sordas en `docs/testing/plan-pruebas-demo.md` del frontend. 0 violaciones AA en 26 vistas y estados y en producción. Se corrigió la caja desplazable del aviso en móvil (WCAG 2.1.1); comprobado en producción tras el despliegue automático.
+- **README (frontend PR #29 y este cambio):** índice, insignias, diagrama de arquitectura, modelo de datos y tabla de ADR en el backend; capturas del recorrido en el frontend, tomadas con DEMO-BECAS contra el backend en Docker, sin datos de producción ni personales.
+- **Pendiente:** ensayo completo en producción y sesión con personas sordas (D-6 y D-7 del plan). El README del backend solo aparece en la portada de GitHub cuando llegue a `main` con un release.
+- **Release 1.2.3 (a pedido del usuario, 2026-12-04):** solo documentación, para que el README presentable aparezca en la portada de GitHub. Versión en `pyproject.toml`, `uv.lock` y el README; etiqueta `v1.2.3`.

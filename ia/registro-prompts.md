@@ -205,3 +205,16 @@ verificación local y auditoría de criterios en `tests/trazabilidad-e7.md`.
 **Prompt:** resumen: «Necesito que hagamos el despliegue de la aplicación de Nukyro […] dominio asolo.tech […] está en Cloudflare […] Yo quiero que tú lo hagas todo […] primero planéalo y después lo ejecutamos», después «solo aws», las respuestas a las preguntas del plan («RDS db.t4g.micro», «Cognito real», «Aviso v2.2 y Términos v1.1», «Los creo yo a mano», «Sí, ejecútalo», «dev») y «ya creé los registros DNS en Cloudflare».
 **Resultado:** infraestructura en AWS, `release/1.1.0` con el adaptador de Cognito y `deploy/`, producción en https://nukyro.asolo.tech y https://api.asolo.tech, y EV-09. KG v1.56.0.
 **Revisión humana:** el usuario creó los registros DNS. Pendientes: el PR del release, el cierre de T-29 a T-31, la Puerta B de E9 y la revisión de D-51.
+
+## 2026-11-29 · Despliegue automático, hotfixes y frontend F1 y F2 (D-52, D-53)
+
+**Modelo:** Claude Opus 5.5 (claude-opus-5-5), Claude Code, sesión principal sin agentes (D-33).
+**Prompt:** resumen: «puedes dejar que se auto despliegue en cada push o cambio?», «fusiona el hotfix y habilita ALLOW_USER_PASSWORD_AUTH», «necesito que hagas una auditoria al frontend, y encuentres que es lo que hace falta, para terminarlo», «nosotros lo haremos, debemos ser rapidos, haz la planeacion» y, para fusionar el hotfix 1.2.2 y seguir con F2, «hazlo».
+**Resultado:**
+- **Backend:** release 1.2.0 con `deploy/servidor.sh vigilar` (D-52) y hotfixes 1.2.1 y 1.2.2 en `deploy/compose.prod.yaml` y `deploy/Caddyfile`.
+- **Frontend:** auditoría y plan F1 a F5 (D-53).
+- **F1** (PR #25): `src/lib/server/cognito.ts`, `src/proxy.ts`, `/register/confirm` y `/forgot-password`.
+- **F2** (PR #26): `src/lib/consequences.ts` y `src/components/case/DecisionInsights.tsx`.
+- Inicio de sesión real comprobado en producción. KG v1.60.0.
+
+**Revisión humana:** el usuario aprobó el plan y pidió las fusiones. Pendientes: revisar los textos de F2 («Consecuencia causal», «Riesgo», «Aplica solo en …»), D-52 y D-53, y la Puerta B de E9.

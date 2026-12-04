@@ -2,7 +2,7 @@
   "meta": {
     "nombre": "Knowledge Graph — Nukyro",
     "descripcion": "Grafo de conocimiento del proyecto Nukyro. ÚNICA FUENTE DE VERDAD del proyecto (ver CLAUDE.md).",
-    "version": "1.59.0",
+    "version": "1.60.0",
     "generado": "2026-10-31",
     "idioma": "es",
     "fuentes": [
@@ -26,7 +26,7 @@
       "seguimiento": "Los ids E0, T-01, D-01, A-01, S-01, EV-01 y CA-01 son de seguimiento y llevan estado, ruta y buscar (context/README.md). No confundir con D1–D7 ni S1–S6 del modelo de datos.",
       "privacidad": "Repositorio público (D-09, ADR-006): personas por seudónimo, sin correo ni matrícula; en las rutas, * sustituye al dato personal. docs/, versiones/ y bd/presentacion/*.docx son solo locales."
     },
-    "actualizado": "2026-11-28",
+    "actualizado": "2026-11-29",
     "historial": [
       {
         "version": "1.0.0",
@@ -402,6 +402,11 @@
         "version": "1.59.0",
         "fecha": "2026-11-29",
         "cambio": "D-53: el frontend lo terminan el usuario y el asistente (modifica D-48). Hotfix 1.2.2: la interfaz recibe COGNITO_REGION y COGNITO_CLIENT_ID para F1."
+      },
+      {
+        "version": "1.60.0",
+        "fecha": "2026-11-29",
+        "cambio": "Avance del plan de D-53. Hotfix 1.2.2 fusionado (PR #43 a main y #44 a develop) y desplegado; inicio de sesión real con Cognito comprobado en producción con un usuario temporal, borrado después. F1 Cognito (frontend PR #25) y F2 referencias y causal/riesgo (frontend PR #26, a709832) fusionados en dev y desplegados: la interfaz cubre RF-041 (consecuencia causal frente a riesgo) y RF-048 (ley limitada a su jurisdicción). Siguen F3, F4a, F4b y F5."
       }
     ]
   },

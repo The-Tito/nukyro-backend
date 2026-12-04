@@ -1,6 +1,6 @@
 [project]
 name = "nukyro"
-version = "1.2.2"
+version = "1.2.3"
 description = "Backend de Nukyro, simulador educativo de decisiones éticas"
 requires-python = ">=3.12,<3.13"
 # Versiones exactas (D-15). PyJWT llega en E5.
